@@ -5,4 +5,4 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim().then(async(
   for(let i=0;i<n;i++){const u='d'+i+'.json';if(!await c.match(u))await c.add(u).catch(()=>{})}})));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).hostname==='api.github.com')return;const page=e.request.mode==='navigate';
   e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(page?'./':e.request);if(h&&!page)return h;
-    try{const r=await fetch(e.request);if(r.ok||r.type==='opaque')c.put(page?'./':e.request,r.clone());return r}catch(x){if(h)return h;throw x}})())});
+    try{const r=await fetch(page?new Request(e.request.url,{cache:'no-cache'}):e.request);if(r.ok||r.type==='opaque')c.put(page?'./':e.request,r.clone());return r}catch(x){if(h)return h;throw x}})())});
