@@ -15,6 +15,9 @@ Your words stay on that phone unless you turn on Progress > Automatic online bac
 ## Run it on a computer
 `python3 -m http.server` in this folder, then open http://localhost:8000
 
+## Word packs
+Learn > Word Smart opens a personal word pack file that you keep yourself. Packs are not part of this repository.
+
 ## Data and licences
 - Open English WordNet 2025 and English WordNet 2022, CC BY 4.0, derived from Princeton WordNet (LICENSE-WordNet.txt)
 - English Wiktionary (en.wiktionary.org) contributors, CC BY-SA 4.0, through kaikki.org and the @langle/en-defs package; entries were selected and shortened

@@ -1,5 +1,5 @@
 // Saves the whole dictionary on the phone, so the app opens with no connection.
-const C='wk-4',F=['./','manifest.json','icon.png','index.json','words.txt','pool.json','course.json'];
+const C='wk-4',F=['./','manifest.json','icon.png','index.json','words.txt','pool.json','course.json','exercises.json','add.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim().then(async()=>{for(const k of await caches.keys())if(k.startsWith('wk-')&&k!==C)await caches.delete(k);const c=await caches.open(C);for(const r of await c.keys())if(r.url.includes('api.github.com'))await c.delete(r);const n=(await (await c.match('index.json')).json()).b.length;
   for(let i=0;i<n;i++){const u='d'+i+'.json';if(!await c.match(u))await c.add(u).catch(()=>{})}})));

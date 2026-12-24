@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Word keeper</title>
-<meta name="claude:search" content="An English-to-English dictionary that saves the words you look up and quizzes you on them. Search a word for its meaning, IPA, audio, synonyms, antonyms and examples, then revise with spaced-repetition flashcards, multiple choice, gap-fill, listening, unscrambling, synonyms, matching and a speed round. A Learn tab has word lessons and turns a pasted word list from a book into lessons. Red and white dictionary look with bottom tabs. Also called a vocabulary builder, word list or flashcard app.">
+<meta name="claude:search" content="An English-to-English dictionary that saves the words you look up and quizzes you on them. Search a word for its meaning, IPA, audio, synonyms, antonyms and examples, then revise with spaced-repetition flashcards, multiple choice, gap-fill, listening, unscrambling, synonyms, matching and a speed round. A Learn tab has word lessons, a Word Smart section, roots, confusable words and tests, and turns a pasted word list into lessons. Red and white dictionary look with bottom tabs. Also called a vocabulary builder, word list or flashcard app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Word keeper"><meta name="theme-color" content="#cf2a27">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -40,6 +40,7 @@ nav button{font-size:15px;position:relative;background:none;border-radius:0;padd
 .chips{display:flex;gap:8px;padding:4px 0 12px}.chips button{flex:none;border-radius:22px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modes button{min-height:76px;text-align:left;line-height:1.25}.modes small{display:block;font-weight:400;margin-top:3px}
 .ls{display:grid;gap:10px}.ls button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 14px}.ls .no{font:700 30px/1 "Source Serif 4",Georgia,serif;color:var(--rt)}.ls small{display:block;font-weight:400;color:var(--mut)}
+.xq{font-size:22px;line-height:1.35}details>summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.tiles button{min-width:46px;font-size:22px;padding:6px}.ans{font:600 32px "Source Serif 4",Georgia,serif;letter-spacing:.08em;text-align:center;min-height:52px;border-bottom:3px solid var(--line);overflow-wrap:anywhere}
 .card{background:var(--soft);border-radius:18px;padding:26px 20px;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:12px;margin:14px 0;text-align:center;width:100%;font-weight:400}.card .d{font-size:22px;line-height:1.35}
 .opts{display:grid;gap:10px}.opts button{text-align:left;font-weight:400;padding:12px 14px;border:2px solid transparent}.opts .y{border-color:var(--ok)}.opts .n{border-color:var(--red);text-decoration:line-through}.opts .sel{border-color:var(--ink)}.opts .off{opacity:.3}
@@ -61,8 +62,18 @@ const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 /* ---------- saved data: a copy in this browser, plus the private store when there is one ---------- */
 let D={w:{},log:{},auto:true,uk:false},dirty=new Set(),col=null,sync='Saved in this browser only. Make a backup now and then.';
+const idb=(()=>{let p;const open=()=>p??=new Promise((ok,no)=>{const r=indexedDB.open('word-keeper',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+  return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+let loaded=false,big=false;
 try{const x=JSON.parse(localStorage.getItem('wk1'));if(x&&x.w)D={...D,...x};dirty=new Set(JSON.parse(localStorage.getItem('wk1d'))||[])}catch(e){}
-const keep=()=>{try{localStorage.setItem('wk1',JSON.stringify(D));localStorage.setItem('wk1d',JSON.stringify([...dirty]))}catch(e){}};
+const keep=()=>{if(!loaded)return;D.t=Date.now();const s=JSON.stringify(D);let a=true;try{localStorage.setItem('wk1',s);localStorage.setItem('wk1d',JSON.stringify([...dirty]))}catch(e){a=false}
+  if(big)idb.set('D',s).catch(()=>{if(!a)toast('This phone is out of space. Your newest words are not saved.')});else if(!a)toast('This phone is out of space. Your newest words are not saved.')};
+/* both copies are read at the start and the newer one wins */
+async function loadSaved(){const take=x=>{try{x=JSON.parse(x);if(x?.w&&(x.t||0)>(D.t||0))D={...D,...x}}catch(e){}};
+  const a=idb.get('D').then(x=>{if(loaded){if(x)mergeCloud(x)}else if(x)take(x);big=true}).catch(()=>{}),b=idb.get('pack').then(x=>{if(x)setPack(x)}).catch(()=>{});
+  await Promise.race([Promise.all([a,b]),new Promise(r=>setTimeout(r,4000))]);loaded=true;
+  if(!PK&&window.claude)await get('word-smart-pack.json',1).then(setPack).catch(()=>{})}
 const id=k=>'w_'+[...k].map(c=>/[a-z0-9]/.test(c)?c:'_'+c.codePointAt(0).toString(16)+'_').join('');
 let ft,busy=false;
 const save=k=>{if(k!=='#log')D.w[k].u=Date.now();dirty.add(k);keep();clearTimeout(ft);ft=setTimeout(flush,1200);touch()};
@@ -78,7 +89,11 @@ async function connect(){try{if(!window.claude?.use)return;
   const s=await c.get();if(s.metadata?.fromCache)return;const seen=new Set();
   for(const x of s.docs){const r=x.data();if(r.log){mergeLog(r.log);continue}if(!r.k)continue;seen.add(r.k);const m=D.w[r.k];if(!m||(r.u||0)>(m.u||0)){D.w[r.k]={...r};dirty.delete(r.k)}else if(m.u>r.u)dirty.add(r.k)}
   for(const k in D.w)if(!seen.has(k))dirty.add(k);
-  col=c;sync='Saved to your Claude account and this browser.';keep();if((tab!=='practise'||!S)&&!im&&!L)draw();upgrade();flush()}catch(e){sync='Could not reach your account. Words are saved in this browser.'}}
+  col=c;sync='Saved to your Claude account and this browser.';keep();if((tab!=='practise'||!S)&&!im&&!L&&!X)draw();upgrade();flush()}catch(e){sync='Could not reach your account. Words are saved in this browser.'}}
+let PK=null,PL=[],PS=new Map();
+function setPack(t){const x=typeof t==='string'?JSON.parse(t):t;if(!x||x.pack!=='word-smart'||!Array.isArray(x.groups))throw Error('pack');const S_=v=>String(v??''),A_=v=>Array.isArray(v)?v.map(S_):[];const L_=[],M=new Map();
+  for(const [g,ls_] of x.groups)ls_.forEach((l,n)=>{const it=l.map(w=>({k:S_(w[0]),w:S_(w[1]),p:S_(w[2]),d:S_(w[3]),x:A_(w[4])[0]||'',xs:A_(w[4]),s:A_(w[5]),an:A_(w[6]),i:A_(w[7]),rl:[],n:-1,v:3}));L_.push({g:S_(g),n,it});for(const c of it)M.set(c.k,c)});
+  if(!M.size)throw Error('pack');PK=JSON.stringify(x);PL=L_;PS=M}
 const all=()=>Object.values(D.w).filter(c=>!c.x_&&!c.q),mine=()=>all().filter(c=>!c.t);
 const isDue=c=>!c.q&&c.due<=Date.now(),lists=()=>[...new Set(all().flatMap(c=>c.l||[]))].sort();
 const stage=c=>c.iv>=KNOWN?'known':c.r?'learning':'new';
@@ -89,7 +104,9 @@ const boot=get('index.json').then(x=>IX=x);boot.catch(()=>{});
 const words=get('words.txt',1).then(t=>{WL=t.split('\n');WS=new Set(WL);if(Q.value&&tab==='look'&&!cur)suggest()});words.catch(()=>{});
 get('pool.json').then(x=>POOL=x).catch(()=>{});
 const course=get('course.json').then(x=>{CO=x;if(tab==='learn'&&!L)draw()});course.catch(()=>{});
-async function entry(k){if(!IX)IX=await get('index.json');let a=0,b=IX.b.length-1;if(k<IX.b[0])return null;while(a<b){const m=a+b+1>>1;IX.b[m]<=k?a=m:b=m-1}
+const pad=e=>{e=[...e];while(e.length<7)e.push([]);e[3]=e[3].map(r=>[...r,[],[],[]].slice(0,5));return e};
+let AD={};const ADp=get('add.json').then(x=>{AD=x}).catch(()=>{});words.then(()=>ADp).then(()=>{for(const k in AD)if(!WS.has(k)){WS.add(k);WL.push(k)}}).catch(()=>{});
+async function entry(k){await ADp;if(Object.hasOwn(AD,k))return pad(AD[k]);if(!IX)IX=await get('index.json');let a=0,b=IX.b.length-1;if(k<IX.b[0])return null;while(a<b){const m=a+b+1>>1;IX.b[m]<=k?a=m:b=m-1}
   sh[a]??=get('d'+a+'.json');try{const s=await sh[a];if(!Object.hasOwn(s,k))return null;const e=[...s[k]];while(e.length<7)e.push([]);e[3]=e[3].map(r=>[...r,[],[],[]].slice(0,5));return e}catch(e){delete sh[a];throw e}}
 function bases(w){const o=[];if(Object.hasOwn(IX.exc,w))o.push(IX.exc[w]);const r=(x,y)=>w.endsWith(x)&&w.length>x.length+1&&o.push(w.slice(0,-x.length)+y);
   r('ies','y');r('ied','y');r('es','');r('s','');r('ed','');r('ed','e');r('ing','');r('ing','e');r('er','');r('er','e');r('est','');r('est','e');r('men','man');r("'s",'');
@@ -110,7 +127,7 @@ const fresh0=()=>({l:[],a:Date.now(),due:Date.now(),iv:0,e:2.5,r:0,ok:0,no:0});
 const put=(k,b,more)=>{const o=D.w[k];D.w[k]=o&&!o.x_?{...o,...b,...more}:{...(o?.bk?{bk:o.bk,bo:o.bo}:{}),...b,...fresh0(),...more};save(k)};
 function add(k,e,i=0){put(k,card(k,e,i));const c=D.w[k];if(c.q){c.q=0;c.due=Date.now()}c.t='';save(k)}
 async function upgrade(){for(const c of Object.values(D.w)){if(c.x_||c.v===3)continue;try{const e=await entry(c.k);if(!e){c.v=3;continue}const j=e[3].findIndex(s=>s[1]===c.d),b=card(c.k,e,Math.max(0,j));if(j<0){b.d=c.d;b.p=c.p;b.n=-1}Object.assign(c,b);save(c.k)}catch(x){return}}}
-async function look(w,auto,noHist){clearInterval(tick);w=w.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ');if(!w)return;const my=++run;tab='look';S=null;
+async function look(w,auto,noHist){clearInterval(tick);w=w.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ');if(!w)return;const my=++run;tab='look';S=null;X=null;
   if(cur&&!noHist)back.push(cur.k);V.innerHTML='<p class="mut">Looking up…</p>';nav();
   try{let k=w,e=await entry(w),from='';if(!e)for(const b of bases(w))if(e=await entry(b)){k=b;from=w;break}
     if(my!==run)return;
@@ -125,7 +142,7 @@ function entryHTML(c){const {k,e}=c,sv=D.w[k]&&!D.w[k].x_&&!D.w[k].q?D.w[k]:null
   return `${back.length?'<button class="lk" data-a="back">Back to '+esc(back.at(-1))+'</button>':''}
   <div class="hw">${esc(e[0])}</div>${c.from?`<p class="mut">Base form of “${esc(c.from)}”</p>`:''}
   <div class="row" style="margin:10px 0">${ipaOf([e[1],e[2]])?`<span class="ipa">/${esc(ipaOf([e[1],e[2]]))}/</span>`:''}${spk(e[0])}<button data-a="uk" aria-label="Accent: ${D.uk?'British':'American'}. Change">${D.uk?'British':'American'}</button></div>
-  <div class="box">${sv?`<div class="row sp"><strong>${c.fresh?'Saved to your words':sv.t?'In your Learn words':'In your words'} · ${stage(sv)}</strong><button data-a="rm" data-k="${esc(k)}">Remove</button></div>${sv.n===-1?'<p class="mut" style="margin-top:6px">You are learning: '+esc(sv.d)+'</p>':''}${listUI(sv)}`:`<button class="go" data-a="add" data-i="0">Save this word</button>`}</div>
+  <div class="box">${sv?`<div class="row sp"><strong>${c.fresh?'Saved to your words':sv.t?'In your Learn words':'In your words'} · ${stage(sv)}</strong><button data-a="rm" data-k="${esc(k)}">Remove</button></div>${sv.own?'<p style="margin-top:6px"><span class="mut">Your sentence:</span> '+esc(sv.own)+'</p>':''}${sv.n===-1?'<p class="mut" style="margin-top:6px">You are learning: '+esc(sv.d)+'</p>':''}${listUI(sv)}`:`<button class="go" data-a="add" data-i="0">Save this word</button>`}</div>
   ${e[3].map((s,i)=>`${s[0]!==p?`<div class="pos">${ps(p=s[0])}</div>`:''}<div class="s"><p>${esc(s[1])}</p>${s[2].map(x=>`<i>${mk(x)}</i>`).join('')}
   ${s[3].length?`<div class="ws">Similar: ${s[3].map(wb).join('')}</div>`:''}${s[4].length?`<div class="ws">Opposite: ${s[4].map(wb).join('')}</div>`:''}
   ${sv?(sv.n===i?'<p class="ws"><mark>You are learning this meaning</mark></p>':`<button class="lk" data-a="add" data-i="${i}">Learn this meaning instead</button>`):''}</div>`).join('')}
@@ -154,13 +171,45 @@ function vWords(){let a=all();if(!a.length)return '<h2>Your words</h2><p class="
 function fillW(){const b=$('#wl');if(!b)return;let a=all();a=lfOf(a);const q=wf.toLowerCase();a=a.filter(c=>c.k.includes(q)||c.d.toLowerCase().includes(q));
   a.sort(sort==='az'?(x,y)=>x.k<y.k?-1:1:sort==='hard'?(x,y)=>y.no-x.no||y.a-x.a:(x,y)=>y.a-x.a);b.innerHTML=a.slice(0,250).map(wr).join('')+(a.length>250?'<p class="mut">Showing 250. Filter to find the rest.</p>':'')||'<p class="mut" style="margin-top:12px">No saved word matches.</p>'}
 /* ---------- practice ---------- */
-const MODES={flash:['Flashcards','Turn the card and rate yourself'],mc:['Pick the meaning','Four choices'],rev:['Pick the word','From its meaning'],gapc:['Complete the sentence','Choose the missing word'],gap:['Fill in the blank','Type the missing word'],type:['Recall the word','Type it from its meaning'],syn:['Synonyms','Find the closest word'],ant:['Opposites','Find the opposite'],listen:['Listen and spell','Type what you hear'],scr:['Unscramble','Put the letters in order'],match:['Match pairs','Words and meanings'],speed:['Speed round','True or false, 60 seconds']};
-const inScope=()=>{const a=all();return !scope?a.filter(c=>!c.t):scope==='@a'?a:scope==='@c'?a.filter(c=>c.t):a.filter(c=>(c.l||[]).includes(scope))};
+const MODES={flash:['Flashcards','Turn the card and rate yourself'],mc:['Pick the meaning','Four choices'],rev:['Pick the word','From its meaning'],gapc:['Complete the sentence','Choose the missing word'],gap:['Fill in the blank','Type the missing word'],type:['Recall the word','Type it from its meaning'],syn:['Synonyms','Find the closest word'],ant:['Opposites','Find the opposite'],listen:['Listen and spell','Type what you hear'],scr:['Unscramble','Put the letters in order'],match:['Match pairs','Words and meanings'],speed:['Speed round','True or false, 60 seconds'],odd:['Odd one out','Find the word that does not belong'],same:['Same or opposite','How are the two words related?'],pair:['Word pairs','Finish the comparison'],write:['Your own sentence','Write one with each word'],test:['Mixed test','20 questions and a score']};
+const EXM=['odd','same','pair','write','test'];let X=null;
+const low=a=>a.map(z=>z.toLowerCase()),one=z=>!/\s/.test(z),rnd=a=>a[Math.random()*a.length|0],near2=c=>low([c.w,...(c.s||[]),...(c.an||[]),...(c.rl||[])]);
+const Q4=(h,y,pool,no,k,note)=>{const o=[y],bad=new Set(low([y,...no]));for(const z of pool){if(o.length>3)break;if(!bad.has(z.toLowerCase())){bad.add(z.toLowerCase());o.push(z)}}return o.length<3?null:{h,o:shuf(o),y,k,note}};
+const other=(c,I)=>shuf(I.filter(x=>x.p===c.p&&x.k!==c.k)).map(x=>x.w).concat(shuf(POOL.filter(x=>x[1]===c.p)).map(x=>x[0]));
+const mean=c=>`<b>${esc(c.w)}</b>: ${esc(c.d)}`;
+const own1=c=>{const r=c.w.toLowerCase().slice(0,5),f=a=>(a||[]).filter(z=>!z.toLowerCase().includes(r)&&z.length<26);return{...c,s:f(c.s),an:f(c.an)}};
+const MK={odd(c,I){const s=(c.s||[]).filter(one);if(s.length<2)return null;const n=near2(c),z=shuf(I.filter(x=>x.p===c.p&&one(x.w)&&x.k!==c.k&&!near2(x).some(q=>n.includes(q)))).map(x=>x.w).concat(shuf(POOL.filter(x=>x[1]===c.p&&!n.includes(x[0]))).map(x=>x[0]))[0];if(!z)return null;
+    return{h:'<p class="xq">Which word does not belong?</p>',o:shuf([c.w,...shuf(s).slice(0,2),z]),y:z,k:c.k,note:'The other three are close in meaning. '+mean(c)}},
+  same(c){const a=c.s?.length,b=c.an?.length;if(!a&&!b)return null;const same=a&&(!b||Math.random()<.5),z=rnd(same?c.s.slice(0,4):c.an.slice(0,3));return{h:`<p>Are these the same or opposite in meaning?</p><div class="hw">${esc(c.w)}</div><div class="hw">${esc(z)}</div>`,o:['Similar','Opposite'],y:same?'Similar':'Opposite',k:c.k,note:mean(c)}},
+  pair(c,I){const t=c.an?.length&&(!c.s?.length||Math.random()<.5)?'an':'s';if(!c[t]?.length)return null;const e=rnd(I.filter(x=>x.k!==c.k&&x[t]?.length&&!near2(x).some(q=>near2(c).includes(q))));if(!e)return null;const y=rnd(c[t].slice(0,2)),z=t==='s'?c.an:c.s;
+    return Q4(`<p>Finish the comparison.</p><p class="xq"><b>${esc(e.w)}</b> is to <b>${esc(rnd(e[t].slice(0,2)))}</b> as <b>${esc(c.w)}</b> is to ______</p>`,y,[...(z||[]).slice(0,1),...other(c,I)],[c.w,...c[t],...(c.rl||[])],c.k,(t==='s'?'Both pairs are similar in meaning. ':'Both pairs are opposites. ')+mean(c))},
+  mc(c,I){return Q4(`<p>What does this word mean?</p><div class="hw">${esc(c.w)}</div><p class="mut">${ps(c.p)}</p>`,c.d,shuf(I.filter(x=>x.p===c.p&&x.k!==c.k)).map(x=>x.d).concat(shuf(POOL.filter(x=>x[1]===c.p)).map(x=>x[2])),[],c.k,mean(c))},
+  rev(c,I){return Q4(`<p>Which word means this?</p><p class="xq">${esc(c.d)}</p><p class="mut">${ps(c.p)}</p>`,c.w,other(c,I),near2(c).slice(1),c.k,mean(c))},
+  gap(c,I){const g=gapOf(c,0);return g&&Q4(`<p>Which word completes the sentence?</p><p class="xq">${g.h}</p>`,c.w,other(c,I),near2(c).slice(1),c.k,mean(c))},
+  syn(c,I){return c.s?.length?Q4(`<p>Which word is closest in meaning to</p><div class="hw">${esc(c.w)}</div>`,rnd(c.s.slice(0,3)),other(c,I),near2(c),c.k,mean(c)):null},
+  ant(c,I){return c.an?.length?Q4(`<p>Which word is the opposite of</p><div class="hw">${esc(c.w)}</div>`,rnd(c.an.slice(0,2)),other(c,I),near2(c),c.k,mean(c)):null}};
+function startEx(m,I,n,title){I=I.map(own1);const src=I;let qs=[];if(!I.length)return toast('Study a lesson first, then come back.');
+  if(m==='write')qs=shuf(I.filter(c=>st(c.k))).slice(0,5).map(c=>({write:1,k:c.k}));
+  else if(m==='test'){const T=['mc','rev','gap','syn','ant','odd','gap','rev'];shuf(I).some((c,i)=>{const q=MK[T[i%8]](c,src)||MK.rev(c,src);if(q)qs.push(q);return qs.length>=n})}
+  else shuf(I).some(c=>{const q=MK[m](c,src);if(q)qs.push(q);return qs.length>=(n||12)});
+  if(!qs.length)return toast(m==='write'?'Study a lesson first, then come back.':'These words do not have enough synonyms or opposites for this one yet.');
+  X={m,title:title||MODES[m][0],qs,i:0,ok:0,miss:[],tab};draw();scrollTo(0,0)}
+let EXD=null;const exd=get('exercises.json').then(x=>{EXD=x;if(tab==='learn'&&!L&&!im&&!X)draw()});exd.catch(()=>{});
+function startFixed(m){if(!EXD)return toast('Still loading. Try again in a moment.');let qs;
+  if(m==='root')qs=shuf(EXD.roots).slice(0,15).map((r,i)=>i%2?Q4(`<p>Which root means</p><p class="xq">${esc(r[1])}</p>`,r[0],shuf(EXD.roots.filter(x=>x[1]!==r[1])).map(x=>x[0]),[],null,`<b>${esc(r[0])}</b> (${esc(r[3])}) means ${esc(r[1])}, as in ${esc(r[2])}.`):Q4(`<p>What does this root mean?</p><div class="hw">${esc(r[0])}</div><p class="mut">as in ${esc(r[2])}</p>`,r[1],shuf(EXD.roots).map(x=>x[1]),[],null,`<b>${esc(r[0])}</b> comes from ${esc(r[3])}.`));
+  else qs=shuf(EXD.conf).slice(0,15).map(c=>{const z=rnd([c[3],c[4]]),y=z.match(/¦(.+?)¦/)[1],U=/^[A-Z]/.test(y)?t=>t[0].toUpperCase()+t.slice(1):t=>t;return{h:`<p>Choose the right word.</p><p class="xq">${esc(z).replace(/¦.+?¦/,'______')}</p>`,o:[U(c[0]),U(c[1])],y,note:esc(c[2])}});
+  X={m,title:m==='root'?'Word roots':'Easily confused words',qs,i:0,ok:0,miss:[],tab};draw();scrollTo(0,0)}
+const xword=k=>D.w[k]&&!D.w[k].x_?D.w[k]:PS.get(k);
+function vEx(){const q=X.qs[X.i],n=X.qs.length;if(!q){const M=[...new Set(X.miss)].map(xword).filter(Boolean),un=M.filter(c=>!st(c.k));return X.m==='write'?`<h2>Well written</h2><p style="margin:8px 0 18px">Your sentences are saved with each word.</p><button class="go" data-a="xq">Done</button>`:`<div class="big" style="margin-top:10px">${X.ok} of ${n}</div><p style="font-size:20px;margin:6px 0 18px">${Math.round(100*X.ok/n)}% on ${esc(X.title)}</p>${M.length?`<h2>Words to look at again</h2>${M.map(wr).join('')}`:''}${un.length?`<button data-a="xadd" style="margin-top:14px">Add ${un.length===1?'this word':'these '+un.length+' words'} to my revision</button>`:''}<div class="row" style="margin-top:20px"><button class="go" data-a="xq">Done</button><button data-a="xagain">New questions</button></div>`}
+  const top=`<div class="row sp"><span class="mut">${X.i+1} of ${n} · ${esc(X.title)}</span><button class="lk" data-a="xq">Stop</button></div><div class="bar"><i style="width:${100*X.i/n}%"></i></div>`;
+  if(q.write){const c=D.w[q.k];return top+`<div style="margin:20px 0 12px"><div class="hw">${esc(c.w)}</div><p class="mut">${ps(c.p)}</p><p style="font-size:20px">${esc(c.d)}</p>${sents(c)[0]?`<p class="mut" style="margin-top:6px"><i>${mk(sents(c)[0])}</i></p>`:''}</div><form data-f="own"><label for="ow">Your sentence</label><textarea id="ow" rows="3" maxlength="300">${esc(c.own||'')}</textarea><p id="oe" role="alert" style="min-height:26px"></p><div class="row"><button class="go">Save and continue</button><button type="button" data-a="xskip">Skip</button></div></form>`}
+  const d=q.a!=null;return top+`<div style="margin:20px 0">${q.h}</div><div class="opts">${q.o.map((o,i)=>`<button data-a="xa" data-i="${i}" ${d?'disabled style="opacity:1"':''} class="${d?(o===q.y?'y':i===q.a?'n':''):''}">${esc(o)}</button>`).join('')}</div>${d?`<p style="margin-top:12px"><b>${q.o[q.a]===q.y?'Correct.':'Not this time.'}</b></p>${q.note?`<p>${q.note}</p>`:''}<button class="go" data-a="xn" id="nx" style="width:100%;margin-top:14px">Continue</button>`:''}`}
+const inScope=()=>{const a=all();return !scope?a.filter(c=>!c.t):scope==='@a'?a:scope==='@c'?a.filter(c=>c.t):scope==='@w'?a.filter(c=>PS.has(c.k)):a.filter(c=>(c.l||[]).includes(scope))};
 const sc1=(l,t)=>`<button data-a="sc" data-l="${esc(l)}" aria-pressed="${scope===l}">${esc(t)}</button>`;
 function vPrac(){if(S)return S.end?vEnd():vQ();if(scope&&scope[0]!=='@'&&!lists().includes(scope))scope='';const a=inScope(),d=a.filter(isDue).length;
   const nx=a.filter(c=>!isDue(c)).sort((x,y)=>x.due-y.due)[0];
-  return `<div class="scroll chips">${sc1('','Words I searched')}${sc1('@c','Learn section')}${sc1('@a','Everything')}${lists().map(l=>sc1(l,l)).join('')}</div>
-  ${!a.length?`<h2>No words here yet</h2><p class="mut" style="margin:10px 0">${scope==='@c'?'Study a lesson in the Learn tab and its words appear here.':'Search for a few words first. This quiz uses only the words you searched.'}</p>`:`
+  return `<div class="scroll chips">${sc1('','Words I searched')}${sc1('@c','Learn section')}${PK?sc1('@w','Word Smart'):''}${sc1('@a','Everything')}${lists().map(l=>sc1(l,l)).join('')}</div>
+  ${!a.length?`<h2>No words here yet</h2><p class="mut" style="margin:10px 0">${scope==='@c'||scope==='@w'?'Study a lesson in the Learn tab and its words appear here.':'Search for a few words first. This quiz uses only the words you searched.'}</p>`:`
   <div class="box"><div class="big">${d}</div><p style="margin:4px 0 14px">${d?'due today, in a mix of quiz types':'due now.'+(nx?' Next: '+esc(nx.w)+', '+when(nx.due)+'.':'')}</p><button class="go" data-a="start" data-m="mix" ${d?'':'disabled'}>Start daily revision</button></div>
   <h2 style="margin:28px 0 6px">Choose a quiz</h2><p class="mut" style="margin-bottom:12px">Uses ${a.length===1?'your 1 word':'your '+a.length+' words'} here, up to 15 at a time.</p>
   <div class="modes">${Object.entries(MODES).map(([m,t])=>`<button data-a="start" data-m="${m}">${t[0]}<small>${t[1]}</small></button>`).join('')}<button data-a="start" data-m="hard">Words I miss<small>Your most missed, mixed</small></button><button data-a="start" data-m="any">Surprise me<small>Every type, any word</small></button></div>`}`}
@@ -169,13 +218,13 @@ const sents=c=>(c.xs||[]).filter(x=>/¦.+?¦/.test(x));
 function gapOf(c,i=0){const a=sents(c);if(!a.length)return null;const x=a[i%a.length],m=x.match(/¦(.+?)¦/);return{h:esc(x).replace(/¦.+?¦/,'<b>______</b>').replace(/¦/g,''),a:m[1].toLowerCase()}}
 const can={gap:c=>sents(c).length,gapc:c=>sents(c).length,syn:c=>c.s?.length,ant:c=>c.an?.length,scr:c=>/^[a-z]{4,12}$/.test(c.w)};
 const okFor=(m,c)=>!can[m]||can[m](c);
-function start(m){let a=shuf(inScope());if(m==='mix')a=a.filter(isDue).sort((x,y)=>x.due-y.due).slice(0,30);else{a=a.filter(c=>okFor(m,c));if(m==='hard')a=a.filter(c=>c.no).sort((x,y)=>y.no-x.no);a=a.slice(0,m==='speed'?60:15)}
+function start(m){if(EXM.includes(m))return startEx(m,inScope(),m==='test'?20:0);let a=shuf(inScope());if(m==='mix')a=a.filter(isDue).sort((x,y)=>x.due-y.due).slice(0,30);else{a=a.filter(c=>okFor(m,c));if(m==='hard')a=a.filter(c=>c.no).sort((x,y)=>y.no-x.no);a=a.slice(0,m==='speed'?60:15)}
   if(m==='match'){a=a.slice(0,5);if(a.length<3)return toast('Matching needs at least 3 words.')}
   if(!a.length)return toast({gap:'None of these words has a sentence yet.',gapc:'None of these words has a sentence yet.',syn:'None of these words has a listed synonym.',ant:'None of these words has a listed opposite.',scr:'No suitable words here yet.',hard:'You have not missed any words yet.'}[m]||'Nothing to revise here.');
   let q=a.map(c=>c.k);if(m==='speed'){while(q.length<60)q=q.concat(shuf(a.map(c=>c.k)));S={m,q:q.slice(0,60),i:0,n:0,right:0,miss:[],re:{},c:null,until:Date.now()+6e4}}
   else S={m,q,i:0,n:a.length,miss:[],re:{},c:null};go2()}
 const go2=()=>{tab='practise';next();clearInterval(tick);if(S?.m==='speed')tick=setInterval(()=>{if(!S||S.m!=='speed'||S.end)return clearInterval(tick);const t=Math.max(0,Math.ceil((S.until-Date.now())/1e3));if($('#tm'))$('#tm').textContent=t+' s';if(!t){S.end=1;clearInterval(tick);if(tab==='practise')draw()}},250)};
-const pickKind=c=>{let ks;if(S.m==='lesson')ks=S.i<S.n?['mc','rev']:['gapc','type','syn','rev'];else if(S.m==='any')ks=Object.keys(MODES).filter(m=>m!=='match'&&m!=='speed');else ks=!c.r&&!c.no?['flash','mc']:c.r<2?['mc','rev','gapc','syn']:['type','gap','listen','scr','ant','syn','gapc'];
+const pickKind=c=>{let ks;if(S.m==='lesson')ks=S.i<S.n?['mc','rev']:['gapc','type','syn','rev'];else if(S.m==='any')ks=Object.keys(MODES).filter(m=>m!=='match'&&m!=='speed'&&!EXM.includes(m));else ks=!c.r&&!c.no?['flash','mc']:c.r<2?['mc','rev','gapc','syn']:['type','gap','listen','scr','ant','syn','gapc'];
   ks=ks.filter(m=>okFor(m,c));const o=ks.filter(m=>m!==S.lk);return shuf(o.length?o:ks)[0]||'mc'};
 function next(){S.q=S.q.filter((k,i)=>i<S.i||(D.w[k]&&!D.w[k].x_));if(S.i>=S.q.length){S.end=1;draw();return}
   const c=D.w[S.q[S.i]];if(S.m==='match'){S.c={t:'match',l:shuf(S.q),r:shuf(S.q),done:[],bad:{},sel:null};draw();return}
@@ -216,23 +265,35 @@ function vEnd(){const n=S.m==='speed'?S.n:S.n,ok=S.m==='speed'?S.right:S.n-S.mis
 const st=k=>{const c=D.w[k];return c&&!c.x_&&!c.q?c:null},bookNames=()=>[...new Set(Object.values(D.w).filter(c=>c.bk&&!c.x_).map(c=>c.bk))].sort();
 const bookKeys=b=>Object.values(D.w).filter(c=>c.bk===b&&!c.x_).sort((x,y)=>x.bo-y.bo).map(c=>c.k);
 const chunk=a=>{const o=[];for(let i=0;i<a.length;i+=10)o.push(a.slice(i,i+10));return o};
-const lrow=(i,t,ks,b)=>{const n=ks.filter(st).length,kn=ks.filter(k=>st(k)?.iv>=KNOWN).length;return `<button data-a="les" data-i="${i}" data-l="${esc(b)}"><span class="no">${i+1}</span><span>${esc(t)}<small>${esc(ks.slice(0,3).join(', '))}…</small></span><em class="tag ${kn===ks.length?'known':''}" style="font-style:normal">${n?kn===ks.length?'known':n===ks.length?'studied':n+' of '+ks.length:'new'}</em></button>`};
-function vLearn(){if(L)return vStudy();if(im)return vImport();const ks=CO.flatMap(c=>c[1].map(w=>w[0])),n=ks.filter(st).length,B=bookNames(),nx=CO.findIndex(c=>c[1].some(w=>!st(w[0])));
-  return `<h2>Learn new words</h2><p class="mut" style="margin:6px 0 14px">Study ten words, then take a short quiz. Learned words are revised separately from the words you search.</p>
-  ${CO.length?`<div class="box"><div class="big">${n} <span style="font-size:22px">of ${ks.length} words</span></div><div class="bar" style="margin:12px 0"><i style="width:${100*n/ks.length}%"></i></div>${nx>=0?`<button class="go" data-a="les" data-i="${nx}" data-l="">Study lesson ${nx+1}: ${esc(CO[nx][0])}</button>`:'<p>Every lesson studied.</p>'}</div>`:'<p class="mut">Loading lessons…</p>'}
-  <h2 style="margin:28px 0 6px">From your own book</h2><p class="mut" style="margin-bottom:12px">Using Word Smart or another vocabulary book? Paste its words and they become lessons here, with meanings, sentences and quizzes.</p>
-  ${B.map(b=>`<div class="row sp" style="margin:14px 0 8px"><strong>${esc(b)}</strong><button class="lk" data-a="rmb" data-l="${esc(b)}">Remove</button></div><div class="ls">${chunk(bookKeys(b)).map((k,i)=>lrow(i,'Lesson '+(i+1),k,b)).join('')}</div>`).join('')}
-  <button class="${B.length?'':'go'}" data-a="im" style="margin-top:12px">Add words from a book</button>
-  <h2 style="margin:32px 0 12px">Word power, 20 lessons</h2><div class="ls">${CO.map((c,i)=>lrow(i,c[0],c[1].map(w=>w[0]),'')).join('')}</div>`}
+const lrow=(i,t,ks,b,no=i)=>{const n=ks.filter(st).length,kn=ks.filter(k=>st(k)?.iv>=KNOWN).length;return `<button data-a="les" data-i="${i}" data-l="${esc(b)}"><span class="no">${no+1}</span><span>${esc(t)}<small>${esc(ks.slice(0,3).join(', '))}…</small></span><em class="tag ${kn===ks.length?'known':''}" style="font-style:normal">${n?kn===ks.length?'known':n===ks.length?'studied':n+' of '+ks.length:'new'}</em></button>`};
+let sec='wp',og=null,wsAll=false;try{sec=localStorage.getItem('wk1sec')||'wp'}catch(e){}
+const secs=()=>`<div class="scroll chips">${[['wp','Word power'],['ws','Word Smart'],['ex','Exercises'],['bk','My book lists']].map(([k,t])=>`<button data-a="sec" data-l="${k}" aria-pressed="${sec===k}">${t}</button>`).join('')}</div>`;
+const head=(n,t,btn)=>`<div class="box"><div class="big">${n} <span style="font-size:22px">of ${t} words</span></div><div class="bar" style="margin:12px 0"><i style="width:${100*n/t}%"></i></div>${btn}</div>`;
+function vLearn(){if(L)return vStudy();if(im)return vImport();return secs()+{wp:vPower,ws:vSmart,ex:vExer,bk:vBooks}[sec]()}
+function vPower(){const ks=CO.flatMap(c=>c[1].map(w=>w[0])),nx=CO.findIndex(c=>c[1].some(w=>!st(w[0])));if(!CO.length)return '<p class="mut">Loading lessons…</p>';
+  return `<h2>Word power</h2><p class="mut" style="margin:6px 0 14px">Study ten words, then take a short quiz.</p>${head(ks.filter(st).length,ks.length,nx>=0?`<button class="go" data-a="les" data-i="${nx}" data-l="">Study lesson ${nx+1}: ${esc(CO[nx][0])}</button>`:'<p>Every lesson studied.</p>')}<div class="ls">${CO.map((c,i)=>lrow(i,c[0],c[1].map(w=>w[0]),'')).join('')}</div>`}
+const wsItems=()=>[...PS.values()].filter(c=>wsAll||st(c.k)).map(c=>({...c,own:D.w[c.k]?.own}));
+function vSmart(){if(!PK)return `<h2>Word Smart</h2><p style="margin:8px 0 14px">Load your word pack once and all your Word Smart lessons, quizzes and tests appear here. It stays on this phone.</p><div class="box"><label for="pf"><strong>Choose word-smart-pack.json</strong></label><input id="pf" type="file" accept=".json,.txt,application/json,text/plain" style="margin-top:8px"></div><p class="mut">Save the file to your phone's Files app first. If online backup is on, the pack is kept in your private repository too.</p>`;
+  const n=[...PS.keys()].filter(st).length,nx=PL.findIndex(l=>l.it.some(c=>!st(c.k))),G_=[...new Set(PL.map(l=>l.g))],T=(D.tests||[]).filter(t=>t.s==='ws').slice(-3).reverse();
+  return `<h2>Word Smart</h2><p class="mut" style="margin:6px 0 14px">Ten words a lesson, in the same order as the book. The meanings and sentences here are not the book's, so the two work well side by side.</p>
+  ${head(n,PS.size,nx>=0?`<button class="go" data-a="les" data-i="${nx}" data-l="@w">Study ${esc(PL[nx].g.toLowerCase())}, lesson ${PL[nx].n+1}</button>`:'<p>Every lesson studied.</p>')}
+  <h2 style="margin:26px 0 8px">Exercises and tests</h2><div class="scroll chips"><button data-a="wsa" data-l="" aria-pressed="${!wsAll}">Words I studied</button><button data-a="wsa" data-l="1" aria-pressed="${wsAll}">All ${PS.size} words</button></div>
+  <div class="modes">${[['odd'],['same'],['pair'],['write']].map(([m])=>`<button data-a="wx" data-m="${m}">${MODES[m][0]}<small>${MODES[m][1]}</small></button>`).join('')}<button data-a="wx" data-m="test" data-i="20">Check-up test<small>20 mixed questions</small></button><button data-a="wx" data-m="test" data-i="50">Big test<small>50 mixed questions</small></button><button data-a="wsp">Flashcards and more<small>12 more quiz types</small></button></div>
+  ${T.length?`<p class="mut" style="margin-top:12px">Last tests: ${T.map(t=>`${t.ok} of ${t.n}`).join(', ')}</p>`:''}
+  <h2 style="margin:28px 0 4px">Lessons</h2>${G_.map((g,j)=>{const l=PL.map((x,i)=>[x,i]).filter(([x])=>x.g===g);return `<button data-a="og" data-i="${j}" aria-expanded="${og===j}" style="width:100%;text-align:left;margin-top:8px;display:flex;justify-content:space-between"><span>${esc(g)}</span><span class="mut">${l.filter(([x])=>x.it.every(c=>st(c.k))).length} of ${l.length}</span></button>${og===j?`<div class="ls" style="margin:10px 0 18px">${l.map(([x,i])=>lrow(i,x.it[0].w+' to '+x.it.at(-1).w,x.it.map(c=>c.k),'@w',x.n)).join('')}</div>`:''}`}).join('')}`}
+function vExer(){return `<h2>Exercises</h2><p class="mut" style="margin:6px 0 14px">Practice that does not need any saved words.</p><div class="modes"><button data-a="fx" data-m="root">Word roots<small>What bene, chron and spec mean</small></button><button data-a="fx" data-m="conf">Easily confused<small>affect or effect? its or it's?</small></button></div>
+  ${EXD?`<details style="margin-top:22px"><summary>Study the ${EXD.roots.length} roots</summary>${EXD.roots.map(r=>`<div class="s"><p><b>${esc(r[0])}</b>: ${esc(r[1])}</p><i>${esc(r[2])}</i></div>`).join('')}</details><details><summary>Study the ${EXD.conf.length} confusing pairs</summary>${EXD.conf.map(c=>`<div class="s"><p><b>${esc(c[0])}, ${esc(c[1])}</b></p><p style="font-size:16px">${esc(c[2])}</p><i>${mk(c[3])}</i><i>${mk(c[4])}</i></div>`).join('')}</details>`:''}`}
+function vBooks(){const B=bookNames();return `<h2>My book lists</h2><p class="mut" style="margin:6px 0 12px">Paste words from any vocabulary book or article and they become lessons, with meanings, sentences and quizzes.</p>
+  ${B.map(b=>`<div class="row sp" style="margin:14px 0 8px"><strong>${esc(b)}</strong><button class="lk" data-a="rmb" data-l="${esc(b)}">Remove</button></div><div class="ls">${chunk(bookKeys(b)).map((k,i)=>lrow(i,'Lesson '+(i+1),k,b)).join('')}</div>`).join('')}<button class="${B.length?'':'go'}" data-a="im" style="margin-top:12px">Add words from a book</button>`}
 function vImport(){return `<button class="lk" data-a="imx">Back to lessons</button><h2>Add words from your book</h2>${im.f?`<p style="margin:10px 0">${im.f.length?`Found ${pl(im.f.length,'word')}. Tap any you do not want.`:'None of those words is in the dictionary.'}</p><div class="row">${im.f.map((k,i)=>`<button data-a="imt" data-i="${i}" aria-pressed="${!im.off.includes(i)}" style="${im.off.includes(i)?'opacity:.4;text-decoration:line-through':''}">${esc(k)}</button>`).join('')}</div>${im.no.length?`<p class="mut" style="margin-top:14px">Not found: ${esc(im.no.slice(0,30).join(', '))}</p>`:''}<div class="row" style="margin-top:18px"><button class="go" data-a="imok" ${im.f.length>im.off.length?'':'disabled'}>Make lessons from ${im.f.length-im.off.length}</button><button data-a="im">Change the list</button></div>`
   :`<form data-f="im" style="margin-top:12px"><label for="in">Name of the book or list</label><input id="in" maxlength="40" value="${esc(im.n)}"><label for="it" style="display:block;margin-top:14px">Words, one per line or separated by commas</label><textarea id="it" rows="9" placeholder="tenacious&#10;lucid&#10;mitigate" autocapitalize="none" spellcheck="false">${esc(im.t)}</textarea><p class="mut" style="margin:8px 0 14px">On iPhone you can scan a printed list: tap inside the box, then choose Scan Text. If a line also holds a definition, only its first word is used.</p><button class="go" id="ib">Find these words</button></form>`}`}
-async function study(b,i){L={b,i,at:0,c:null};draw();scrollTo(0,0);const my=L;try{await course.catch(()=>{});const src=b?chunk(bookKeys(b))[i].map(k=>[k]):CO[i][1];
+async function study(b,i){if(b==='@w'){if(!PL[i])return;L={b,i,at:0,c:PL[i].it};draw();scrollTo(0,0);return}L={b,i,at:0,c:null};draw();scrollTo(0,0);const my=L;try{await course.catch(()=>{});const src=b?chunk(bookKeys(b))[i].map(k=>[k]):CO[i][1];
   const cs=await Promise.all(src.map(async w=>{const e=await entry(w[0]);return w[1]?ccard(w,e):{...card(w[0],e,0)}}));if(L===my){L.c=cs;draw()}}catch(e){if(L===my){L=null;draw();toast('That lesson did not load. Check your connection.')}}}
-function vStudy(){if(!L.c)return '<p class="mut">Opening the lesson…</p>';const c=L.c[L.at],n=L.c.length;return `<div class="row sp"><button class="lk" data-a="toLearn">Close</button><span class="mut">${esc(L.b||CO[L.i][0])} · ${L.at+1} of ${n}</span></div><div class="bar"><i style="width:${100*(L.at+1)/n}%"></i></div>
+function vStudy(){if(!L.c)return '<p class="mut">Opening the lesson…</p>';const c=L.c[L.at],n=L.c.length;return `<div class="row sp"><button class="lk" data-a="toLearn">Close</button><span class="mut">${esc(L.b==='@w'?PL[L.i].g+', lesson '+(PL[L.i].n+1):L.b||CO[L.i][0])} · ${L.at+1} of ${n}</span></div><div class="bar"><i style="width:${100*(L.at+1)/n}%"></i></div>
   <div class="hw" style="margin-top:20px">${esc(c.w)}</div><div class="row" style="margin:8px 0">${ipaOf(c.i)?`<span class="ipa">/${esc(ipaOf(c.i))}/</span>`:''}${spk(c.w)}</div><div class="pos" style="margin-top:8px">${ps(c.p)}</div><p style="font-size:22px;line-height:1.35">${esc(c.d)}</p>
   ${c.xs.slice(0,3).map(x=>`<div class="s"><p>${mk(x)}</p></div>`).join('')}${c.s.length?`<p class="ws" style="margin-top:12px">Similar: ${esc(c.s.join(', '))}</p>`:''}${c.an.length?`<p class="ws">Opposite: ${esc(c.an.join(', '))}</p>`:''}
   <div class="row" style="margin-top:22px;flex-wrap:nowrap"><button data-a="lp" ${L.at?'':'disabled'}>Back</button>${L.at<n-1?'<button class="go" data-a="ln" style="flex:1">Next word</button>':'<button class="go" data-a="lq" style="flex:1">Start the quiz</button>'}</div>`}
-function lessonQuiz(){const ks=L.c.map(c=>c.k);for(const c of L.c){const o=st(c.k);if(!o)put(c.k,c,{t:'c',q:0,due:Date.now(),a:Date.now()})}S={m:'lesson',q:[...shuf(ks),...shuf(ks)],i:0,n:ks.length,miss:[],re:{},c:null};L=null;go2()}
+function lessonQuiz(){const ks=L.c.map(c=>c.k);for(const c of L.c){const o=st(c.k);if(o&&L.b==='@w')put(c.k,c,{});else if(!o)put(c.k,c,{t:'c',q:0,due:Date.now(),a:Date.now()})}S={m:'lesson',q:[...shuf(ks),...shuf(ks)],i:0,n:ks.length,miss:[],re:{},c:null};L=null;go2()}
 async function findWords(n,t){im={n,t};$('#ib').disabled=true;$('#ib').textContent='Looking them up…';const f=[],no=[];
   for(const raw of t.split(/[\n,;]+/).slice(0,3000)){let x=raw.toLowerCase().replace(/[’]/g,"'").replace(/^[^a-z]+/,'').trim();if(!x)continue;const a=x.split(/\s*[(:=–—/\[]|\s-\s/)[0].replace(/[^a-z' \-].*$/,'').trim();let k=null;
     for(const y of [a,a.split(' ')[0]]){if(!y)continue;if(await entry(y)){k=y;break}for(const b of bases(y))if(await entry(b)){k=b;break}if(k)break}
@@ -252,15 +313,20 @@ function vProg(){const a=all(),n=s=>a.filter(c=>stage(c)===s).length,ok=a.reduce
   ${gUI()}<h2 style="margin-top:30px">Backup file</h2><p class="mut" style="margin:6px 0 10px">${esc(sync)}</p><p style="margin-bottom:12px">${D.bk?'Last backup: '+new Date(D.bk).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+'.':'No backup made on this device yet.'} A backup holds your searched words, lessons, lists and progress.</p>
   <div class="row">${window.claude?'':'<button class="go" data-a="bfile">Save backup file</button>'}<button class="${window.claude?'go':''}" data-a="copy">Copy backup</button><button data-a="rs">Restore</button></div>
   <h2 style="margin-top:30px">My searched words</h2><p class="mut" style="margin:6px 0 10px">A plain list of ${pl(mine().length,'word')} with meanings, to read, print or send. It cannot be restored.</p><div class="row">${window.claude?'':`<button data-a="lfile" ${mine().length?'':'disabled'}>Save word list</button>`}<button data-a="lcopy" ${mine().length?'':'disabled'}>Copy word list</button></div><div id="bk"></div>
-  <p class="mut" style="margin-top:30px;font-size:15px">Definitions: Open English WordNet 2025 and 2022 (CC BY 4.0), derived from Princeton WordNet; Wiktionary contributors, via Langle, and Wordset (CC BY-SA 4.0); Webster's 1913. Sentences: Tatoeba contributors (CC BY 2.0), some names changed, and WordNet. Related words: Moby Thesaurus. IPA: ipa-dict (MIT) and Open English WordNet. Lessons were written for this app. Audio is your device's own voice.</p>`}
+  <p class="mut" style="margin-top:30px;font-size:15px">Definitions: Open English WordNet 2025 and 2022 (CC BY 4.0), derived from Princeton WordNet; Wiktionary contributors, via Langle, and Wordset (CC BY-SA 4.0); Webster's 1913. Sentences: Tatoeba contributors (CC BY 2.0), some names changed, and WordNet. Related words: Moby Thesaurus. IPA: ipa-dict (MIT) and Open English WordNet. Lessons and exercises were written for this app. Audio is your device's own voice.</p>`}
 /* ---------- drawing and events ---------- */
 const nav=()=>{const d=all().filter(isDue).length;$('#n').innerHTML=[['look','Look up'],['words','Words'],['learn','Learn'],['practise','Practise'],['progress','Progress']].map(([k,t])=>`<button data-a="tab" data-k="${k}" ${k===tab?'aria-current="page"':''}>${t}${k==='practise'&&d?' <b>'+d+'</b>':''}</button>`).join('')};
-function draw(){V.innerHTML={look:vLook,words:vWords,learn:vLearn,practise:vPrac,progress:vProg}[tab]();if(tab==='words'){$('#so')&&($('#so').value=sort);fillW()}nav();$('#nx')?.focus({preventScroll:true})}
+function draw(){V.innerHTML=X&&X.tab===tab?vEx():{look:vLook,words:vWords,learn:vLearn,practise:vPrac,progress:vProg}[tab]();if(tab==='words'){$('#so')&&($('#so').value=sort);fillW()}nav();$('#nx')?.focus({preventScroll:true})}
 function answer(v){const c=D.w[S.c.k],g=S.c.t==='gap'?gapOf(c,S.c.x):null,n=s=>s.trim().toLowerCase().replace(/[’]/g,"'");S.c.a=v;S.c.r=!!v&&(n(v)===n(c.w)||n(v)===c.k||(g&&n(v)===g.a));grade(c,S.c.r?(S.c.h?1:2):0);draw()}
-const A={tab:d=>{if(d.k===tab&&d.k==='learn'){L=null;im=null}tab=d.k;if(!cur?.e){cur=null;Q.value=""}if(S?.end)S=null;draw();scrollTo(0,0)},look:d=>look(d.k,true),go:d=>look(d.k,false),back:()=>look(back.pop(),false,true),say:d=>say(d.k),uk:()=>{D.uk=!D.uk;keep();draw()},
+const A={sec:d=>{sec=d.l;try{localStorage.setItem('wk1sec',sec)}catch(e){}draw();scrollTo(0,0)},og:d=>{og=og===+d.i?null:+d.i;draw()},wsa:d=>{wsAll=!!d.l;draw()},wx:d=>startEx(d.m,wsItems(),+d.i||0,d.m==='test'?(+d.i===50?'the big test':'the check-up test'):''),wsp:()=>{scope='@w';tab='practise';draw();scrollTo(0,0)},fx:d=>startFixed(d.m),
+  xa:d=>{const q=X.qs[X.i];q.a=+d.i;const ok=q.o[q.a]===q.y;if(ok)X.ok++;else if(q.k)X.miss.push(q.k);log(ok);const c=q.k&&st(q.k);if(c){if(ok)c.ok++;else{c.no++;c.r=0;c.iv=0;c.e=Math.max(1.3,c.e-.2);c.due=Date.now()}c.last=Date.now();save(c.k)}draw()},
+  xn:()=>{X.i++;if(!X.qs[X.i]&&X.m==='test'){D.tests=[...(D.tests||[]),{d:Date.now(),ok:X.ok,n:X.qs.length,s:X.tab==='learn'?'ws':'p'}].slice(-30);keep()}draw();scrollTo(0,0)},xskip:()=>{X.i++;draw();scrollTo(0,0)},xq:()=>{X=null;draw();scrollTo(0,0)},
+  xagain:()=>{const x=X;X=null;if(x.m==='root'||x.m==='conf')startFixed(x.m);else startEx(x.m,x.tab==='learn'?wsItems():inScope(),x.m==='test'?x.qs.length:0,x.title)},
+  xadd:()=>{for(const k of new Set(X.miss)){const c=PS.get(k);if(c&&!st(k))put(k,c,{t:'c',q:0,due:Date.now(),a:Date.now()})}draw();nav();toast('Added to your revision')},
+  tab:d=>{if(d.k===tab&&X)X=null;if(d.k===tab&&d.k==='learn'){L=null;im=null}tab=d.k;if(!cur?.e){cur=null;Q.value=""}if(S?.end)S=null;draw();scrollTo(0,0)},look:d=>look(d.k,true),go:d=>look(d.k,false),back:()=>look(back.pop(),false,true),say:d=>say(d.k),uk:()=>{D.uk=!D.uk;keep();draw()},
   add:d=>{add(cur.k,cur.e,+d.i);draw();toast('Saved')},rm:d=>{const c=D.w[d.k];D.w[d.k]={...c,x_:1};save(d.k);if(cur)cur.fresh=false;draw();toast('Removed. Save it again to get your progress back.')},
   tl:d=>{const c=D.w[d.k],l=c.l||[];c.l=l.includes(d.l)?l.filter(x=>x!==d.l):[...l,d.l];save(d.k);draw()},lf:d=>{lf=d.l;draw()},sc:d=>{scope=d.l;draw()},start:d=>start(d.m),quit:()=>{S=null;draw()},toLearn:()=>{S=null;L=null;tab='learn';draw();scrollTo(0,0)},les:d=>study(d.l,+d.i),lp:()=>{L.at--;draw();scrollTo(0,0)},ln:()=>{L.at++;draw();scrollTo(0,0)},lq:lessonQuiz,
-  im:()=>{im={n:im?.n||'Word Smart',t:im?.t||''};draw()},imx:()=>{im=null;draw()},imt:d=>{const i=+d.i;im.off=im.off.includes(i)?im.off.filter(x=>x!==i):[...im.off,i];draw()},imok:makeBook,rmb:d=>{for(const k of bookKeys(d.l)){const c=D.w[k];if(c.q)D.w[k]={...c,x_:1,bk:''};else c.bk='';save(k)}draw();toast('Book removed. Words you studied stay in your list.')},
+  im:()=>{im={n:im?.n||'My book',t:im?.t||''};draw()},imx:()=>{im=null;draw()},imt:d=>{const i=+d.i;im.off=im.off.includes(i)?im.off.filter(x=>x!==i):[...im.off,i];draw()},imok:makeBook,rmb:d=>{for(const k of bookKeys(d.l)){const c=D.w[k];if(c.q)D.w[k]={...c,x_:1,bk:''};else c.bk='';save(k)}draw();toast('Book removed. Words you studied stay in your list.')},
   tile:d=>{const q=S.c;q.p.push(+d.i);if(q.p.length===q.l.length)answer(q.p.map(i=>q.l[i]).join(''));else draw()},undo:()=>{S.c.p.pop();draw()},
   tf:d=>{const q=S.c,c=D.w[q.k],ok=(d.g==='1')===q.z;S.n++;if(ok)S.right++;grade(c,ok?2:0,true);S.say=ok?'':c.w+' means: '+c.d;S.i++;next()},
   flip:()=>{S.c.f=1;draw()},fl:d=>{grade(D.w[S.c.k],+d.g);S.i++;next()},next:()=>{S.i++;next()},mc:d=>{const c=D.w[S.c.k];S.c.a=+d.i;S.c.r=S.c.o[+d.i]===S.c.y;grade(c,S.c.r?2:0);draw()},
@@ -279,7 +345,7 @@ async function file(name,t,bk){const f=new File([t],name,{type:'text/plain'});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
     if(bk){backed();draw()}toast(bk?'Backup made':'Word list ready')}
   catch(e){toast(e.name==='AbortError'?'Not saved.':'This phone would not save the file. Use Copy instead.')}}
-function good(k,c){if(!(c&&c.k===k&&typeof c.d==='string'&&typeof c.w==='string'&&typeof c.p==='string'&&Array.isArray(c.i)))return false;for(const f of['xs','s','an','rl'])c[f]=Array.isArray(c[f])?c[f].map(String):[];for(const f of['due','iv','r','ok','no','a','u'])c[f]=+c[f]||0;c.e=+c.e||2.5;c.l=Array.isArray(c.l)?c.l.map(String):[];return true}
+function good(k,c){if(!(c&&c.k===k&&typeof c.d==='string'&&typeof c.w==='string'&&typeof c.p==='string'&&Array.isArray(c.i)))return false;for(const f of['xs','s','an','rl'])c[f]=Array.isArray(c[f])?c[f].map(String):[];for(const f of['due','iv','r','ok','no','a','u'])c[f]=+c[f]||0;if(c.own!=null)c.own=String(c.own).slice(0,300);c.e=+c.e||2.5;c.l=Array.isArray(c.l)?c.l.map(String):[];return true}
 /* ---------- automatic online backup: one file in the person's own private GitHub repository ---------- */
 let G=null,gt,gbusy=false;try{G=JSON.parse(localStorage.getItem('wk1g'));if(G?.new)G=null}catch(e){}
 const gkeep=()=>{try{G?localStorage.setItem('wk1g',JSON.stringify(G)):localStorage.removeItem('wk1g')}catch(e){}};
@@ -292,20 +358,22 @@ async function gh(path,o={}){const get=!o.method,u='https://api.github.com/repos
 const b64=t=>{const a=new TextEncoder().encode(t);let o='';for(let i=0;i<a.length;i+=8192)o+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(o)};
 const cloudText=()=>JSON.stringify({app:'word-keeper',made:new Date().toISOString(),w:Object.fromEntries(Object.entries(D.w).map(([k,c])=>{const {rl,...x}=c;return[k,x]})),log:D.log});
 function mergeCloud(t){let x;try{x=JSON.parse(t)}catch(e){return 0}let n=0;for(const k in x?.w||{}){const c=x.w[k],m=D.w[k];if(!good(k,c))continue;if(!m||c.u>(m.u||0)){D.w[k]=c;dirty.add(k);n++}}mergeLog(x?.log);keep();return n}
-const redraw=()=>{if((tab!=='practise'||!S)&&!L&&!im&&!V.contains(document.activeElement)&&!V.querySelector('#gf form,#bk form')&&!(tab==='look'&&(cur||Q.value)))draw()};
+const redraw=()=>{if((tab!=='practise'||!S)&&!L&&!im&&!X&&!V.contains(document.activeElement)&&!V.querySelector('#gf form,#bk form')&&!(tab==='look'&&(cur||Q.value)))draw()};
 const stat=()=>{const e=$('#gs');if(e)e.textContent=gtext()};
 const gtext=()=>!G?'':gbusy?'Backing up…':G.stop?G.stop:!navigator.onLine||G.wait?'Waiting for the internet. Your newest changes are safe on this phone.':(G.at?'Backed up '+ago(G.at):'Not backed up yet')+(G.ch?'. Newest changes follow in a moment.':'.');
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?pl(m,'minute')+' ago':dk(t)===dk()?'today at '+new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'on '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long'})};
 async function online(first){if(!G||gbusy||(G.stop&&!first))return;if(!navigator.onLine){G.wait=1;gkeep();stat();return}
-  clearTimeout(gt);gbusy=true;stat();let got=0,err=null;const me=G;
+  clearTimeout(gt);gbusy=true;stat();let got=0,err=null,fl=[];const me=G;
   try{const repo=await gh('');if(G!==me)throw{gone:1};if(!repo.private)throw{pub:1};
-    for(let tries=0;;tries++){let sha=null;try{const l=await gh('/contents/');sha=(Array.isArray(l)?l:[]).find(f=>f.name==='backup.json')?.sha||null}catch(e){if(e.s!==404)throw e}
+    for(let tries=0;;tries++){let sha=null;fl=[];try{const l=await gh('/contents/');fl=Array.isArray(l)?l:[];sha=(Array.isArray(l)?l:[]).find(f=>f.name==='backup.json')?.sha||null}catch(e){if(e.s!==404)throw e}
       if(G!==me)throw{gone:1};
       if(sha&&sha!==G.sha){got+=mergeCloud(await gh('/contents/backup.json',{raw:1}));if(G!==me)throw{gone:1};if(!G.sha)G.ch=(G.ch||0)+1;G.sha=sha}
       if(sha&&!G.ch)break;const mark=G.ch||0;
       try{const r=await gh('/contents/backup.json',{method:'PUT',body:JSON.stringify({message:'Word keeper backup, '+pl(all().length,'word'),content:b64(cloudText()),...(sha?{sha}:{})})});G.sha=r.content.sha;G.ch=Math.max(0,(G.ch||0)-mark);break}
       catch(e){if((e.s===409||e.s===422)&&tries<2)continue;throw e}}
-    G.at=Date.now();G.stop='';G.wait=0;D.bk=G.at;keep()}
+    const pf=fl.some(f=>f.name==='word-smart-pack.json');if(PK&&!pf)await gh('/contents/word-smart-pack.json',{method:'PUT',body:JSON.stringify({message:'Add word pack',content:b64(PK)})}).catch(e=>{if(e.s!==409&&e.s!==422)throw e});
+    else if(!PK&&pf){try{setPack(await gh('/contents/word-smart-pack.json',{raw:1}));got++;idb.set('pack',PK).catch(()=>{})}catch(e){if(e.net||e.s)throw e}}
+    if(G!==me)throw{gone:1};G.at=Date.now();G.stop='';G.wait=0;D.bk=G.at;keep()}
   catch(e){err=e;if(e.gone){}else if(e.net){G.wait=1}else{G.wait=0;G.stop=e.pub?'Stopped: that repository is public, so anyone could read your backup. Make it private, then try again.':e.s===401?'Stopped: GitHub did not accept the token. It may have expired. Disconnect, then connect with a new one.':e.s===404?'Stopped: the repository was not found, or the token has no access to it.':e.s===403?'Stopped: the token may not save here. It needs Contents set to Read and write.':'Stopped: the backup could not be saved. Try again.'}}
   gbusy=false;if(G===me)gkeep();if(got)upgrade();stat();redraw();nav();
   if(G===me&&!err&&G.ch)plan2(3e5);if(G===me&&err?.net)plan2(3e5);return err}
@@ -326,15 +394,17 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.
   if(t==='ans'){if($('#an').value.trim())answer($('#an').value)}
   if(t==='im'){if($('#it').value.trim())findWords($('#in').value.trim()||'My book',$('#it').value).catch(()=>{im=null;draw();toast('The dictionary did not load. Check your connection.')})}
   if(t==='nl'){const v=$('#nl').value.trim();if(v&&v[0]!=='@'){const c=D.w[f.dataset.k];c.l=[...new Set([...(c.l||[]),v])];save(c.k);draw()}}
+  if(t==='own'){const c=D.w[X.qs[X.i].k],v=$('#ow').value.trim(),h=c.w.toLowerCase().slice(0,Math.max(3,Math.ceil(c.w.length*.7)));if(v.split(/\s+/).length<4)$('#oe').textContent='Write a full sentence, at least four words.';else if(!v.toLowerCase().includes(h))$('#oe').textContent='Use the word “'+c.w+'” in your sentence.';else{c.own=v;log(true);save(c.k);X.i++;draw();scrollTo(0,0)}}
   if(t==='gh')gConnect();
   if(t==='rs'){const f2=$('#bf').files[0];if(f2)f2.text().then(restore).catch(()=>toast('That file could not be read.'));else if($('#bi').value.trim())restore($('#bi').value);else toast('Choose a file or paste a backup first.')}});
-Q.addEventListener('input',()=>{tab='look';if(S?.end)S=null;L=null;im=null;cur=null;run++;suggest();nav()});
+Q.addEventListener('input',()=>{tab='look';if(S?.end)S=null;L=null;im=null;X=null;cur=null;run++;suggest();nav()});
 document.addEventListener('input',e=>{if(e.target.id==='wf'){wf=e.target.value;fillW()}});
-document.addEventListener('change',e=>{if(e.target.id==='au'){D.auto=e.target.checked;keep()}if(e.target.id==='so'){sort=e.target.value;fillW()}});
+document.addEventListener('change',e=>{if(e.target.id==='pf'){const f=e.target.files[0];if(f)f.text().then(x=>{setPack(x);idb.set('pack',PK).then(()=>toast(PS.size+' words loaded')).catch(()=>toast('Loaded, but this phone could not save it.'));touch();draw()}).catch(()=>toast('That is not the Word Smart pack.'))}
+  if(e.target.id==='au'){D.auto=e.target.checked;keep()}if(e.target.id==='so'){sort=e.target.value;fillW()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keep();flush();if(G?.ch)online()}else{if(G&&Date.now()-(G.at||0)>6e5)plan2(1500);if(tab!=='practise'||!S)nav()}});
 const go=h=>{if(h?.tab){tab=h.tab;S=h.S;scope=h.scope||'';if(h.L){study(h.L[0],h.L[1]);if(L)L.at=h.L[2]}im=h.im||null;if(S?.m==='speed')S=null}draw();boot.then(upgrade).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});if(h?.cur&&tab==='look')look(h.cur,false);connect();plan2(2500);
   const w=TRY[Math.floor((new Date(dk()+'T12:00')-0)/DAY)%TRY.length];entry(w).then(e=>{wotd=e;if(tab==='look'&&!cur&&!Q.value)draw()}).catch(()=>{})};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,S,scope,im,L:L&&[L.b,L.i,L.at],cur:cur?.e?cur.k:null}));if(hot?.ready)hot.ready(go);else go(hot?.data);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,S,scope,im,L:L&&[L.b,L.i,L.at],cur:cur?.e?cur.k:null}));const begin=h=>loadSaved().then(()=>go(h));if(hot?.ready)hot.ready(begin);else begin(hot?.data);
 if(!window.claude&&'serviceWorker'in navigator&&/^https?:/.test(location.protocol)&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
