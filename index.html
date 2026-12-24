@@ -73,7 +73,9 @@ const keep=()=>{if(!loaded)return;D.t=Date.now();const s=JSON.stringify(D);let a
 async function loadSaved(){const take=x=>{try{x=JSON.parse(x);if(x?.w&&(x.t||0)>(D.t||0))D={...D,...x}}catch(e){}};
   const a=idb.get('D').then(x=>{if(loaded){if(x)mergeCloud(x)}else if(x)take(x);big=true}).catch(()=>{}),b=idb.get('pack').then(x=>{if(x)setPack(x)}).catch(()=>{});
   await Promise.race([Promise.all([a,b]),new Promise(r=>setTimeout(r,4000))]);loaded=true;
-  if(!PK&&window.claude)await get('word-smart-pack.json',1).then(setPack).then(()=>course.catch(()=>{})).then(packFix).catch(()=>{})}
+  packIn()}
+/* the pack that comes with the app: used when the phone has none, or an older one */
+let pkErr=false;const packIn=()=>{pkErr=false;return get('word-smart-pack.json').then(async x=>{if(PK&&PV>=(+x.v||1))return;setPack(x);await course.catch(()=>{});packFix();idb.set('pack',PK).catch(()=>{});touch()}).catch(()=>{pkErr=!PK}).then(()=>{if(tab==='learn'&&!L&&!im&&!X)draw()})};
 const id=k=>'w_'+[...k].map(c=>/[a-z0-9]/.test(c)?c:'_'+c.codePointAt(0).toString(16)+'_').join('');
 let ft,busy=false;
 const save=k=>{if(k!=='#log')D.w[k].u=Date.now();dirty.add(k);keep();clearTimeout(ft);ft=setTimeout(flush,1200);touch()};
@@ -277,7 +279,7 @@ function vLearn(){if(L)return vStudy();if(im)return vImport();return secs()+{wp:
 function vPower(){const ks=CO.flatMap(c=>c[1].map(w=>w[0])),nx=CO.findIndex(c=>c[1].some(w=>!st(w[0])));if(!CO.length)return '<p class="mut">Loading lessons…</p>';
   return `<h2>Word power</h2><p class="mut" style="margin:6px 0 14px">Study ten words, then take a short quiz.</p>${head(ks.filter(st).length,ks.length,nx>=0?`<button class="go" data-a="les" data-i="${nx}" data-l="">Study lesson ${nx+1}: ${esc(CO[nx][0])}</button>`:'<p>Every lesson studied.</p>')}<div class="ls">${CO.map((c,i)=>lrow(i,c[0],c[1].map(w=>w[0]),'')).join('')}</div>`}
 const wsItems=()=>[...PS.values()].filter(c=>wsAll||st(c.k)).map(c=>({...c,own:D.w[c.k]?.own}));
-function vSmart(){if(!PK)return `<h2>Word Smart</h2><p style="margin:8px 0 14px">Load your word pack once and all your Word Smart lessons, quizzes and tests appear here. It stays on this phone.</p><div class="box"><label for="pf"><strong>Choose word-smart-pack.json</strong></label><input id="pf" type="file" accept=".json,.txt,application/json,text/plain" style="margin-top:8px"></div><p class="mut">Save the file to your phone's Files app first. If online backup is on, the pack is kept in your private repository too.</p>`;
+function vSmart(){if(!PK)return `<h2>Word Smart</h2>${pkErr?'<p style="margin:8px 0 14px">The lessons are not on this phone yet. Connect to the internet and try again. After that they work offline.</p><button class="go" data-a="pk">Try again</button>':'<p class="mut" style="margin:8px 0">Opening the lessons…</p>'}`;
   const n=[...PS.keys()].filter(st).length,nx=PL.findIndex(l=>l.it.some(c=>!st(c.k))),G_=[...new Set(PL.map(l=>l.g))],T=(D.tests||[]).filter(t=>t.s==='ws').slice(-3).reverse();
   return `<h2>Word Smart</h2><p class="mut" style="margin:6px 0 14px">Ten words a lesson, in the same order as the book. The meanings and sentences here are the app's own. Each word shows its page in the book, so you can read the two side by side.</p>
   ${head(n,PS.size,nx>=0?`<button class="go" data-a="les" data-i="${nx}" data-l="@w">Study ${esc(PL[nx].g.toLowerCase())}, lesson ${PL[nx].n+1}</button>`:'<p>Every lesson studied.</p>')}
@@ -329,7 +331,7 @@ const A={sec:d=>{sec=d.l;try{localStorage.setItem('wk1sec',sec)}catch(e){}draw()
   xadd:()=>{for(const k of new Set(X.miss)){const c=PS.get(k);if(c&&!st(k))put(k,c,{t:'c',q:0,due:Date.now(),a:Date.now()})}draw();nav();toast('Added to your revision')},
   tab:d=>{if(d.k===tab&&X)X=null;if(d.k===tab&&d.k==='learn'){L=null;im=null}tab=d.k;if(!cur?.e){cur=null;Q.value=""}if(S?.end)S=null;draw();scrollTo(0,0)},look:d=>look(d.k,true),go:d=>look(d.k,false),back:()=>look(back.pop(),false,true),say:d=>say(d.k),uk:()=>{D.uk=!D.uk;keep();draw()},
   add:d=>{add(cur.k,cur.e,+d.i);draw();toast('Saved')},rm:d=>{const c=D.w[d.k];D.w[d.k]={...c,x_:1};save(d.k);if(cur)cur.fresh=false;draw();toast('Removed. Save it again to get your progress back.')},
-  tl:d=>{const c=D.w[d.k],l=c.l||[];c.l=l.includes(d.l)?l.filter(x=>x!==d.l):[...l,d.l];save(d.k);draw()},lf:d=>{lf=d.l;draw()},sc:d=>{scope=d.l;draw()},start:d=>start(d.m),quit:()=>{S=null;draw()},toLearn:()=>{S=null;L=null;tab='learn';draw();scrollTo(0,0)},les:d=>study(d.l,+d.i),lp:()=>{L.at--;draw();scrollTo(0,0)},ln:()=>{L.at++;draw();scrollTo(0,0)},lq:lessonQuiz,
+  tl:d=>{const c=D.w[d.k],l=c.l||[];c.l=l.includes(d.l)?l.filter(x=>x!==d.l):[...l,d.l];save(d.k);draw()},lf:d=>{lf=d.l;draw()},sc:d=>{scope=d.l;draw()},start:d=>start(d.m),quit:()=>{S=null;draw()},pk:()=>{const p=packIn();draw();p.then(()=>{if(!PK)toast('Still no connection.')})},toLearn:()=>{S=null;L=null;tab='learn';draw();scrollTo(0,0)},les:d=>study(d.l,+d.i),lp:()=>{L.at--;draw();scrollTo(0,0)},ln:()=>{L.at++;draw();scrollTo(0,0)},lq:lessonQuiz,
   im:()=>{im={n:im?.n||'My book',t:im?.t||''};draw()},imx:()=>{im=null;draw()},imt:d=>{const i=+d.i;im.off=im.off.includes(i)?im.off.filter(x=>x!==i):[...im.off,i];draw()},imok:makeBook,rmb:d=>{for(const k of bookKeys(d.l)){const c=D.w[k];if(c.q)D.w[k]={...c,x_:1,bk:''};else c.bk='';save(k)}draw();toast('Book removed. Words you studied stay in your list.')},
   tile:d=>{const q=S.c;q.p.push(+d.i);if(q.p.length===q.l.length)answer(q.p.map(i=>q.l[i]).join(''));else draw()},undo:()=>{S.c.p.pop();draw()},
   tf:d=>{const q=S.c,c=D.w[q.k],ok=(d.g==='1')===q.z;S.n++;if(ok)S.right++;grade(c,ok?2:0,true);S.say=ok?'':c.w+' means: '+c.d;S.i++;next()},

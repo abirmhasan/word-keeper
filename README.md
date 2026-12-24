@@ -17,8 +17,8 @@ Your words stay on that phone unless you turn on Progress > Automatic online bac
 ## Run it on a computer
 `python3 -m http.server` in this folder, then open http://localhost:8000
 
-## Word packs
-Learn > Word Smart opens a personal word pack file that you keep yourself. Packs are not part of this repository.
+## Word Smart lessons
+Learn > Word Smart has 1,216 words in 120 lessons. They load by themselves from `word-smart-pack.json` and work offline afterwards. The words follow the order of the book Word Smart, with page numbers for readers who own it. The meanings and sentences are not from the book: they were written for this app or come from the sources below. This app is not connected with the book's author or publisher.
 
 ## What is in this repository
 | File | What it is |
@@ -26,6 +26,7 @@ Learn > Word Smart opens a personal word pack file that you keep yourself. Packs
 | `index.html` | The whole app: design, quizzes, lessons and backup |
 | `d0.json` to `d41.json`, `index.json`, `words.txt`, `add.json` | The dictionary |
 | `course.json`, `exercises.json`, `pool.json` | Lessons, roots, confusing pairs and quiz choices |
+| `word-smart-pack.json` | The Word Smart lessons |
 | `sw.js`, `manifest.json`, `icon.png` | Offline use and the Home Screen icon |
 | `source/` | The lesson and exercise text and the script that builds the dictionary |
 
