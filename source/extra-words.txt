@@ -1,0 +1,163 @@
+the|determiner|used before a noun when it is clear which one is meant|Close the door behind you.
+with|preposition|in the company of; having or using|She cut the rope with a knife.
+gonna|v|informal spelling of "going to"|It is gonna rain any minute.
+ought|v|used to say what is right or sensible|You ought to call your mother.
+amid|preposition|in the middle of; during|He stayed calm amid the noise.
+yourselves|pronoun|the plural form of "yourself"|Help yourselves to some tea.
+app|n|a small computer program, especially for a phone|This app counts your steps.
+selfie|n|a photograph you take of yourself, usually with a phone|They took a selfie on the bridge.
+bitcoin|n|a digital currency not controlled by any bank or government|He bought bitcoin and forgot the password.
+blockchain|n|a shared digital record in which each new block of data is linked to the one before, making it hard to alter|Each payment is recorded on the blockchain.
+gaslighting|n|making someone doubt their own memory or judgement in order to control them|Denying what you said yesterday is gaslighting.
+ghosting|n|suddenly ending all contact with someone without explanation|After weeks of ghosting, he sent a birthday card.
+deepfake|n|a realistic fake video, picture or recording made with artificial intelligence|The speech turned out to be a deepfake.
+hangry|a|bad-tempered because of hunger|Feed him before he gets hangry.
+woke|a|alert to social injustice; also used critically of such views|Critics called the advert too woke.
+phishing|n|tricking people online into giving away passwords or bank details|The email was a phishing attempt.
+burnout|n|exhaustion caused by too much work or stress|Two night shifts a week led to burnout.
+storytelling|n|the art or activity of telling stories|Storytelling kept the children quiet for an hour.
+gamer|n|a person who plays video games|The gamer built his own computer.
+entrepreneurship|n|the activity of starting and running businesses|The course teaches entrepreneurship.
+inbox|n|the place where received messages are kept|My inbox is full of adverts.
+login|n|the act or details used to enter a computer system|I have forgotten my login.
+username|n|the name you use to enter a website or computer|Choose a username that is easy to remember.
+hoodie|n|a sweatshirt with a hood|He pulled up his hoodie against the wind.
+standalone|a|able to work alone, without other parts|It is a standalone story, not part of a series.
+comedic|a|relating to comedy; funny|She has perfect comedic timing.
+payout|n|a large sum of money paid to someone|Farmers received a payout after the flood.
+frontline|n|the position closest to danger or direct contact|Nurses worked on the frontline of the crisis.
+opioid|n|a strong pain-relieving drug that can cause addiction|The doctor warned him about opioid dependence.
+ceasefire|n|an agreement to stop fighting|The ceasefire lasted two days.
+fiancé|n|a man engaged to be married|Her fiancé cooks better than she does.
+fiancée|n|a woman engaged to be married|He met his fiancée on a train.
+café|n|a small restaurant serving drinks and light meals|We waited in a café by the station.
+cliché|n|a phrase or idea used so often that it has lost its force|"Time heals all wounds" is a cliché.
+protégé|n|a person guided by someone more experienced|The coach's protégé broke the record.
+plugin|n|a small piece of software that adds a feature to a program|Install the plugin to block adverts.
+worldview|n|the way a person or group understands life and the world|Travel changed her worldview.
+immersive|a|seeming to surround you so that you feel completely involved|The museum has an immersive ocean room.
+webinar|n|a seminar held over the internet|Ninety people joined the webinar.
+filmmaking|n|the process of making films|He studied filmmaking in Kolkata.
+crunchy|a|making a sharp noise when bitten; firm and crisp|I like crunchy apples.
+downloadable|a|able to be copied from the internet to a device|The form is downloadable from the website.
+timeout|n|a short break in play or activity|The coach called a timeout.
+backstory|n|the events in a character's life before the story begins|The villain has a sad backstory.
+affordability|n|how easily people can pay for something|Affordability is the main problem with city housing.
+affordable|a|cheap enough for most people to buy|They promised affordable homes.
+unaffordable|a|too expensive for most people|Rent here has become unaffordable.
+carer|n|a person who looks after someone ill, old or disabled|She is the main carer for her father.
+unsustainable|a|not able to continue at the same rate|Pumping this much groundwater is unsustainable.
+sustainably|r|in a way that can continue without harming the environment|The fish are caught sustainably.
+situational|a|depending on a particular set of circumstances|His shyness is situational.
+viewership|n|the people who watch a programme, or how many they are|Viewership doubled for the final.
+seamlessly|r|smoothly, with no obvious joins or problems|The two songs blend seamlessly.
+toolkit|n|a set of tools or useful resources|The website offers a toolkit for teachers.
+exclusivity|n|the quality of being limited to a few people|The club is proud of its exclusivity.
+multidisciplinary|a|involving several subjects or kinds of expert|A multidisciplinary team studied the river.
+foundational|a|forming the base on which other things are built|Reading is a foundational skill.
+transformational|a|causing a complete change|The bridge had a transformational effect on the town.
+unsurprisingly|r|as you would expect|Unsurprisingly, the free seats went first.
+smartwatch|n|a watch that works like a small computer|Her smartwatch tracks her sleep.
+unsubscribe|v|to stop receiving regular emails or messages|Click here to unsubscribe.
+reconnect|v|to connect again, or meet someone again after a long time|We reconnected at a school reunion.
+airstrike|n|an attack by aircraft|The airstrike destroyed an empty depot.
+earbud|n|a very small earphone worn in the ear|I lost my left earbud.
+multitasking|n|doing several things at the same time|Multitasking often means doing two jobs badly.
+masterclass|n|a class given by an expert, or an excellent example of skill|Her innings was a masterclass in patience.
+helpline|n|a telephone service that gives advice|Call the helpline if your card is stolen.
+underrepresented|a|not present in large enough numbers|Women are underrepresented in the council.
+soulmate|n|a person with whom you have a deep natural understanding|He said he had found his soulmate.
+antivirus|n|software that finds and removes harmful programs|Update your antivirus before opening the file.
+relaunch|v|to start or present something again in a new form|They relaunched the magazine online.
+psychosocial|a|relating to both the mind and social life|Refugees were offered psychosocial support.
+intercultural|a|between different cultures|The festival encourages intercultural friendships.
+realignment|n|a change to a new position or arrangement|The road needs realignment.
+whiteboard|n|a smooth white board written on with special pens|She drew the plan on a whiteboard.
+heatwave|n|a period of unusually hot weather|Schools closed during the heatwave.
+unaccounted|a|not explained or found (used with "for")|Three passengers are still unaccounted for.
+adversarial|a|involving opposition or conflict|The meeting became adversarial.
+mentorship|n|guidance given by an experienced person|Under her mentorship he learned to lead.
+proactively|r|by acting before a problem happens|The bank proactively warned its customers.
+subtext|n|a meaning that is suggested but not stated|The subtext of the letter was anger.
+tween|n|a child between about eight and twelve years old|The film is aimed at tweens.
+retweet|v|to share another person's post with your own followers online|Thousands retweeted the photo.
+cashback|n|money returned to you when you buy something|The card gives two per cent cashback.
+midlife|n|the middle part of life, roughly from 45 to 65|He took up painting in midlife.
+artisanal|a|made by hand in a traditional way|They sell artisanal bread.
+carpool|v|to share car journeys with other people|We carpool to save fuel.
+refundable|a|able to be paid back|The deposit is refundable.
+underfunded|a|not given enough money|The clinic is badly underfunded.
+unmet|a|not satisfied or achieved|There is a huge unmet need for housing.
+timescale|n|the length of time in which something happens|What is the timescale for repairs?
+incrementally|r|by small steps|Prices rose incrementally.
+miscommunication|n|failure to make information clear|A miscommunication sent the parcel to Khulna.
+shockwave|n|a powerful wave of pressure, or a strong widespread reaction|News of the closure sent a shockwave through the town.
+underpinnings|n|the ideas or structures that support something|She explained the legal underpinnings of the case.
+collaboratively|r|by working together|The mural was painted collaboratively.
+equivalency|n|the state of being equal in value or meaning|They checked the equivalency of the two degrees.
+upswing|n|an improvement or increase|Tourism is on the upswing.
+veganism|n|the practice of using no animal products|His veganism began with a documentary.
+gosh|interjection|used to show mild surprise|Gosh, is it that late already?
+yikes|interjection|used to show alarm or shock|Yikes, that was close!
+yep|interjection|informal word for "yes"|Yep, I will be there.
+nah|interjection|informal word for "no"|Nah, I am staying home.
+huh|interjection|used to show surprise, confusion or a wish for agreement|Huh, I never knew that.
+hmm|interjection|used when thinking or doubting|Hmm, let me check.
+duh|interjection|used when something is thought to be obvious|Duh, the shop is closed on Friday.
+anytime|r|at whatever time you like|Call me anytime.
+outta|preposition|informal spelling of "out of"|Let's get outta here.
+legit|a|informal word for genuine or lawful|Is this website legit?
+rehab|n|treatment to recover from addiction or injury|He spent a month in rehab after the knee operation.
+uni|n|informal word for university|She starts uni in January.
+congrats|interjection|informal word for "congratulations"|Congrats on the new job!
+poo|n|informal word for solid body waste|The dog left a poo on the path.
+offline|a|not connected to the internet|The map also works offline.
+ebook|n|a book in electronic form|I read the ebook on my phone.
+gameplay|n|the way a video game is played and how it feels|The graphics are plain, but the gameplay is superb.
+crypto|n|informal word for cryptocurrency|She keeps a little of her savings in crypto.
+cyber|a|relating to computers and the internet|The ministry reported a cyber attack.
+admin|n|informal word for administration or administrator|The admin locked the chat.
+bio|n|a short description of a person|Her bio mentions three cats.
+stat|n|informal word for a statistic|One stat surprised everybody.
+crowdfunding|n|raising money from many people, usually online|The film was paid for by crowdfunding.
+upcycle|v|to turn waste into something of greater value|They upcycle old tyres into chairs.
+mansplain|v|to explain something to a woman in a condescending way|He tried to mansplain her own research to her.
+staycation|n|a holiday spent at home or nearby|We had a staycation in Cox's Bazar.
+clickbait|n|online headlines written only to make people click|The article was pure clickbait.
+binge-watch|v|to watch many episodes one after another|They binge-watched the whole series.
+paywall|n|a system that blocks a web page unless you pay|The report is behind a paywall.
+influencer|n|a person who affects what others buy or think, especially online|A food influencer praised the stall.
+chatbot|n|a computer program that talks with people|The bank's chatbot answered at midnight.
+for|preposition|intended to help or be given to; because of; during a length of time|I bought this book for you.
+that|determiner|used to point to a person or thing farther away or already mentioned|Who lives in that house?
+this|determiner|used to point to a person or thing that is near or being talked about now|This tea is too hot.
+from|preposition|starting at a place, time or source|The train from Dhaka is late.
+your|determiner|belonging to you|Is this your umbrella?
+they|pronoun|the people or things already mentioned; also a person whose gender is not stated|They moved here last year.
+what|pronoun|used to ask for information about something|What did he say?
+when|conjunction|at the time that; also used to ask about time|Call me when you arrive.
+all|determiner|every one of, or the whole of|All the shops were closed.
+their|determiner|belonging to them|They sold their car.
+her|pronoun|the object form of "she"; also belonging to her|I gave her the keys.
+which|pronoun|used to ask about or name one from a group|Which of these is yours?
+would|v|the past of "will"; used for imagined or polite statements|I would go if I had time.
+she|pronoun|the female person or animal already mentioned|She plays the violin.
+how|r|in what way; to what degree|How do you open this?
+them|pronoun|the object form of "they"|I saw them at the market.
+its|determiner|belonging to it|The cat licked its paw.
+our|determiner|belonging to us|Our flight leaves at six.
+than|conjunction|used to compare two things|She is taller than her brother.
+him|pronoun|the object form of "he"|Tell him the truth.
+into|preposition|to the inside of; to a new state|She walked into the room.
+could|v|the past of "can"; used for possibility or polite requests|Could you pass the salt?
+these|determiner|the plural of "this"|These shoes hurt.
+because|conjunction|for the reason that|We stayed in because it was raining.
+where|r|in or to what place|Where did you put my glasses?
+those|determiner|the plural of "that"|Those mangoes look ripe.
+something|pronoun|a thing that is not known or named|Something fell off the shelf.
+since|conjunction|from a time in the past until now; also because|I have lived here since I was six.
+against|preposition|opposed to; touching for support|He leaned against the wall.
+until|preposition|up to a particular time|Wait here until noon.
+and|conjunction|used to join words, phrases or sentences|Bring bread and milk.
+anything|pronoun|any thing at all, no matter what|Is there anything in the box?
+of|preposition|belonging to, made from, containing or about|She drank a cup of tea.

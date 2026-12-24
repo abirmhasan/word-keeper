@@ -1,5 +1,7 @@
 # Word keeper
 
+**Open the app: https://abirmhasan.github.io/word-keeper/**
+
 A free English-to-English dictionary (277,914 entries) with quizzes on your own words and a Learn section. Plain HTML and JavaScript: no build step, server or API key.
 
 ## Put it on your iPhone, free, using only the phone
@@ -17,6 +19,15 @@ Your words stay on that phone unless you turn on Progress > Automatic online bac
 
 ## Word packs
 Learn > Word Smart opens a personal word pack file that you keep yourself. Packs are not part of this repository.
+
+## What is in this repository
+| File | What it is |
+|---|---|
+| `index.html` | The whole app: design, quizzes, lessons and backup |
+| `d0.json` to `d41.json`, `index.json`, `words.txt`, `add.json` | The dictionary |
+| `course.json`, `exercises.json`, `pool.json` | Lessons, roots, confusing pairs and quiz choices |
+| `sw.js`, `manifest.json`, `icon.png` | Offline use and the Home Screen icon |
+| `source/` | The lesson and exercise text and the script that builds the dictionary |
 
 ## Data and licences
 - Open English WordNet 2025 and English WordNet 2022, CC BY 4.0, derived from Princeton WordNet (LICENSE-WordNet.txt)

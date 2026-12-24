@@ -1,0 +1,96 @@
+R bene|good, well|benefit, benevolent, benefactor|Latin
+R mal|bad|malice, malfunction, malnutrition|Latin
+R phil|love|philosophy, philanthropy, bibliophile|Greek
+R mis|hatred|misanthrope, misogyny|Greek
+R chron|time|chronic, chronology, synchronize|Greek
+R path|feeling, suffering|sympathy, empathy, pathetic|Greek
+R log|word, speech, study|dialogue, logic, biology|Greek
+R dict|say|dictate, predict, contradict|Latin
+R loqu|speak|eloquent, colloquial, loquacious|Latin
+R voc|call, voice|vocal, advocate, evoke|Latin
+R scrib|write|describe, manuscript, inscription|Latin
+R graph|write, draw|autograph, biography, graphic|Greek
+R spec|look, see|spectator, inspect, perspective|Latin
+R vid|see|video, evident, vision|Latin
+R aud|hear|audience, audible, auditorium|Latin
+R phon|sound|telephone, symphony, phonetic|Greek
+R cred|believe|credit, incredible, credulous|Latin
+R fid|trust, faith|confide, fidelity, infidel|Latin
+R ver|true|verify, verdict, veracity|Latin
+R sci|know|science, conscious, omniscient|Latin
+R cogn|know, learn|recognize, cognitive, incognito|Latin
+R duc|lead|conduct, introduce, induce|Latin
+R port|carry|transport, portable, import|Latin
+R mit|send|transmit, emit, mission|Latin
+R tract|pull|attract, tractor, extract|Latin
+R ject|throw|reject, eject, projectile|Latin
+R rupt|break|interrupt, erupt, bankrupt|Latin
+R struct|build|construct, structure, instruct|Latin
+R fac|make, do|factory, manufacture, facilitate|Latin
+R ced|go, yield|proceed, recede, concede|Latin
+R ven|come|convene, intervene, prevent|Latin
+R cur|run|current, occur, cursor|Latin
+R grad|step|gradual, graduate, progress|Latin
+R sequ|follow|sequence, consequence, sequel|Latin
+R ten|hold|tenant, tenacious, retain|Latin
+R cap|take, seize|capture, captive, accept|Latin
+R vert|turn|convert, reverse, divert|Latin
+R flect|bend|reflect, flexible, deflect|Latin
+R pend|hang, weigh|pendant, suspend, depend|Latin
+R viv|life|survive, vivid, revive|Latin
+R mort|death|mortal, immortal, mortuary|Latin
+R anthrop|human being|anthropology, philanthropy, misanthrope|Greek
+R dem|people|democracy, epidemic, demography|Greek
+R cracy|rule, government|democracy, aristocracy, bureaucracy|Greek
+R arch|chief, rule|monarch, anarchy, architect|Greek
+R omni|all|omnivore, omnipotent, omnibus|Latin
+R poly|many|polygon, polyglot, polytechnic|Greek
+R ambi|both|ambiguous, ambidextrous, ambivalent|Latin
+R circum|around|circumference, circumstance, circumvent|Latin
+R inter|between|international, interrupt, interval|Latin
+R sub|under|submarine, subway, subordinate|Latin
+R super|above, beyond|supervise, superior, superfluous|Latin
+R trans|across|transport, translate, transparent|Latin
+R ante|before|antecedent, anteroom|Latin
+R anti|against|antidote, antisocial, antibody|Greek
+R pac|peace|pacify, Pacific, pacifist|Latin
+R bell|war|rebel, belligerent, antebellum|Latin
+R magn|great, large|magnify, magnificent, magnitude|Latin
+R luc|light|lucid, translucent, elucidate|Latin
+R nov|new|novel, innovate, renovate|Latin
+C affect|effect|Affect is usually a verb: to influence. Effect is usually a noun: a result.|The rain did not ¦affect¦ the match.|The medicine had no ¦effect¦.
+C accept|except|Accept means to receive or agree to. Except means not including.|Please ¦accept¦ this small gift.|Everyone came ¦except¦ Rafi.
+C complement|compliment|A complement completes something. A compliment is praise.|The red scarf is a perfect ¦complement¦ to the coat.|She blushed at the ¦compliment¦.
+C principal|principle|Principal means main, or the head of a school. A principle is a rule or belief.|The ¦principal¦ opened the new library.|Refusing bribes is a matter of ¦principle¦.
+C stationary|stationery|Stationary means not moving. Stationery means paper and pens.|The lorry hit a ¦stationary¦ car.|She bought envelopes at the ¦stationery¦ shop.
+C lose|loose|Lose means to misplace or be beaten. Loose means not tight.|Do not ¦lose¦ your ticket.|One screw is ¦loose¦.
+C fewer|less|Fewer is for things you can count. Less is for things you cannot.|There are ¦fewer¦ buses on Friday.|Try to use ¦less¦ sugar.
+C imply|infer|A speaker implies; a listener infers.|Did he ¦imply¦ that I was late?|I could ¦infer¦ from her tone that she was cross.
+C disinterested|uninterested|Disinterested means fair, with nothing to gain. Uninterested means bored.|We need a ¦disinterested¦ judge.|He was ¦uninterested¦ in the lecture and fell asleep.
+C elicit|illicit|Elicit means to draw out. Illicit means illegal.|The joke failed to ¦elicit¦ a smile.|Police found ¦illicit¦ goods in the van.
+C eminent|imminent|Eminent means famous and respected. Imminent means about to happen.|An ¦eminent¦ surgeon led the team.|Dark clouds showed that rain was ¦imminent¦.
+C discreet|discrete|Discreet means careful and private. Discrete means separate.|Be ¦discreet¦; this is a secret.|The course has four ¦discrete¦ parts.
+C allusion|illusion|An allusion is an indirect mention. An illusion is a false impression.|The title is an ¦allusion¦ to a poem by Tagore.|The mirrors give an ¦illusion¦ of space.
+C flaunt|flout|Flaunt means to show off. Flout means to disobey openly.|He likes to ¦flaunt¦ his new watch.|Drivers who ¦flout¦ the law are fined.
+C historic|historical|Historic means important in history. Historical means about the past.|The treaty was a ¦historic¦ moment for both nations.|She writes ¦historical¦ novels set in 1757.
+C economic|economical|Economic means about the economy. Economical means not wasteful.|The country faces an ¦economic¦ crisis.|A bicycle is an ¦economical¦ way to travel.
+C ingenious|ingenuous|Ingenious means clever. Ingenuous means innocent and trusting.|That is an ¦ingenious¦ way to open a coconut.|Her ¦ingenuous¦ question made the crook feel guilty.
+C credible|credulous|Credible means believable. Credulous means too ready to believe.|He gave a ¦credible¦ excuse.|Only a ¦credulous¦ buyer would trust that advert.
+C adverse|averse|Adverse means unfavourable. Averse means unwilling.|The drug has few ¦adverse¦ effects.|I am not ¦averse¦ to a second cup of tea.
+C proceed|precede|Proceed means to go on. Precede means to come before.|You may ¦proceed¦ to the gate.|A short film will ¦precede¦ the talk.
+C desert|dessert|A desert is dry land. A dessert is sweet food.|Camels crossed the ¦desert¦ at night.|We had mango for ¦dessert¦.
+C advice|advise|Advice is a noun. Advise is a verb.|She gave me good ¦advice¦.|Doctors ¦advise¦ rest and water.
+C beside|besides|Beside means next to. Besides means in addition to.|Sit ¦beside¦ me.|Who else is coming ¦besides¦ your cousin?
+C continual|continuous|Continual means again and again. Continuous means without a break.|There were ¦continual¦ power cuts all week.|The machine makes a ¦continuous¦ hum that never stops.
+C respectful|respective|Respectful means showing respect. Respective means belonging to each one.|Be ¦respectful¦ to the elders.|They went back to their ¦respective¦ homes.
+C sensible|sensitive|Sensible means showing good judgement. Sensitive means easily hurt or affected.|Wear ¦sensible¦ shoes for the climb.|My teeth are ¦sensitive¦ to cold.
+C moral|morale|Moral is about right and wrong. Morale is the mood of a group.|The story has a clear ¦moral¦.|The win raised the team's ¦morale¦.
+C personal|personnel|Personal means private. Personnel means staff.|That is a ¦personal¦ question.|All ¦personnel¦ must wear a badge.
+C quiet|quite|Quiet means without noise. Quite means fairly or completely.|Keep ¦quiet¦ in the library.|The soup is ¦quite¦ hot.
+C raise|rise|You raise something. Something rises by itself.|Please ¦raise¦ your hand.|Prices ¦rise¦ before Eid.
+C then|than|Then is about time. Than is for comparing.|Wash the rice, ¦then¦ boil it.|He is older ¦than¦ his wife.
+C who's|whose|Who's means who is. Whose shows ownership.|¦Who's¦ at the door?|¦Whose¦ umbrella is this?
+C its|it's|Its shows ownership. It's means it is or it has.|The dog wagged ¦its¦ tail.|¦It's¦ raining again.
+C altogether|all together|Altogether means completely. All together means in one group.|The noise stopped ¦altogether¦.|The family was ¦all together¦ for the first time in years.
+C censor|censure|Censor means to remove forbidden parts. Censure means to criticize severely.|The state used to ¦censor¦ every newspaper.|Members voted to ¦censure¦ the chairman for lying.
+C prescribe|proscribe|Prescribe means to order as treatment. Proscribe means to forbid.|The doctor will ¦prescribe¦ a cream.|The rules ¦proscribe¦ smoking on the ferry.
