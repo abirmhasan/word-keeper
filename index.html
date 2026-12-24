@@ -65,7 +65,7 @@ try{const x=JSON.parse(localStorage.getItem('wk1'));if(x&&x.w)D={...D,...x};dirt
 const keep=()=>{try{localStorage.setItem('wk1',JSON.stringify(D));localStorage.setItem('wk1d',JSON.stringify([...dirty]))}catch(e){}};
 const id=k=>'w_'+[...k].map(c=>/[a-z0-9]/.test(c)?c:'_'+c.codePointAt(0).toString(16)+'_').join('');
 let ft,busy=false;
-const save=k=>{if(k!=='#log')D.w[k].u=Date.now();dirty.add(k);keep();clearTimeout(ft);ft=setTimeout(flush,1200)};
+const save=k=>{if(k!=='#log')D.w[k].u=Date.now();dirty.add(k);keep();clearTimeout(ft);ft=setTimeout(flush,1200);touch()};
 async function flush(){if(!col||busy)return;busy=true;
   try{for(const k of [...dirty]){dirty.delete(k);
     try{await col.doc(k==='#log'?'_log':id(k)).set(k==='#log'?{log:D.log}:JSON.parse(JSON.stringify(D.w[k])))}catch(e){dirty.add(k);throw e}}sync='Saved to your Claude account and this browser.'}
@@ -138,7 +138,7 @@ function vLook(){if(cur?.no)return `<h2>No entry for “${esc(cur.k)}”</h2><p 
   return `${d?`<div class="box row sp"><div><span class="big">${d}</span> ${d===1?'word':'words'} to revise</div><button class="go" data-a="start" data-m="mix">Start</button></div>`:''}
   ${wotd?`<p class="mut">A word to try today</p><div class="hw">${esc(wotd[0])}</div><p class="ipa" style="margin:6px 0">/${esc(ipaOf([wotd[1],wotd[2]]))}/</p><p style="font-size:20px">${esc(wotd[3][0][1])}</p>${wotd[3][0][2][0]?`<p class="mut" style="margin:6px 0 12px"><i>${mk(wotd[3][0][2][0])}</i></p>`:''}<button class="go" data-a="look" data-k="${esc(wotd[0])}">Open and save</button>`:''}
   ${r.length?`<h2 style="margin-top:34px">Recently saved</h2>${r.map(wr).join('')}`:'<p class="mut" style="margin-top:28px">Every word you search for is saved to your word list. Your quizzes only ever ask about words on that list.</p>'}
-  ${!window.claude&&mine().length>=10&&Date.now()-(D.bk||0)>14*DAY?'<div class="box row sp"><span style="flex:1">'+(D.bk?'Your last backup is over two weeks old.':'Your words are only on this phone.')+'</span><button data-a="bfile">Back up</button></div>':''}<label class="row" style="margin-top:22px"><input type="checkbox" id="au" ${D.auto?'checked':''} style="width:24px;min-height:24px"> Save words as I search</label>`}
+  ${G?.stop?'<div class="box row sp"><span style="flex:1">Online backup has stopped.</span><button data-a="tab" data-k="progress">See why</button></div>':''}${!window.claude&&!G&&mine().length>=10&&Date.now()-(D.bk||0)>14*DAY?'<div class="box row sp"><span style="flex:1">'+(D.bk?'Your last backup is over two weeks old.':'Your words are only on this phone.')+'</span><button data-a="bfile">Back up</button></div>':''}<label class="row" style="margin-top:22px"><input type="checkbox" id="au" ${D.auto?'checked':''} style="width:24px;min-height:24px"> Save words as I search</label>`}
 const sg=w=>`<li><button data-a="look" data-k="${esc(w)}">${esc(w)}</button></li>`;
 const wr=c=>`<div class="w"><button data-a="go" data-k="${esc(c.k)}"><strong>${esc(c.w)}</strong><span>${esc(c.d)}</span></button><em class="tag ${stage(c)}" style="font-style:normal">${stage(c)}</em></div>`;
 function suggest(){const q=Q.value.trim().toLowerCase();if(!q){cur=null;back=[];draw();return}if(!WL){V.innerHTML='<p class="mut">Loading suggestions…</p>';return}
@@ -249,7 +249,7 @@ function vProg(){const a=all(),n=s=>a.filter(c=>stage(c)===s).length,ok=a.reduce
   <div class="st" style="margin:22px 0"><div><b>${ok+no?Math.round(100*ok/(ok+no))+'%':'–'}</b>answers right</div><div><b>${str}</b>${str===1?'day':'days'} in a row</div><div><b>${a.filter(isDue).length}</b>due now</div></div>
   <h2>Answers in the last 14 days</h2><div class="days" role="img" aria-label="Answers per day, most in one day ${Math.max(...ds.map(d=>d[1]))}">${ds.map(([t,v])=>`<div>${v||''}<i style="height:${v/mx*76}px"></i>${t.getDate()}</div>`).join('')}</div>
   <h2 style="margin-top:30px">Words you keep missing</h2>${hard.length?hard.map(c=>`<div class="w"><button data-a="go" data-k="${esc(c.k)}"><strong>${esc(c.w)}</strong><span>${esc(c.d)}</span></button><em class="tag" style="font-style:normal">missed ${c.no}×</em></div>`).join(''):'<p class="mut">None so far. A word appears here once you miss it twice.</p>'}
-  <h2 style="margin-top:30px">Backup</h2><p class="mut" style="margin:6px 0 10px">${esc(sync)}</p><p style="margin-bottom:12px">${D.bk?'Last backup: '+new Date(D.bk).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+'.':'No backup made on this device yet.'} A backup holds your searched words, lessons, lists and progress.</p>
+  ${gUI()}<h2 style="margin-top:30px">Backup file</h2><p class="mut" style="margin:6px 0 10px">${esc(sync)}</p><p style="margin-bottom:12px">${D.bk?'Last backup: '+new Date(D.bk).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+'.':'No backup made on this device yet.'} A backup holds your searched words, lessons, lists and progress.</p>
   <div class="row">${window.claude?'':'<button class="go" data-a="bfile">Save backup file</button>'}<button class="${window.claude?'go':''}" data-a="copy">Copy backup</button><button data-a="rs">Restore</button></div>
   <h2 style="margin-top:30px">My searched words</h2><p class="mut" style="margin:6px 0 10px">A plain list of ${pl(mine().length,'word')} with meanings, to read, print or send. It cannot be restored.</p><div class="row">${window.claude?'':`<button data-a="lfile" ${mine().length?'':'disabled'}>Save word list</button>`}<button data-a="lcopy" ${mine().length?'':'disabled'}>Copy word list</button></div><div id="bk"></div>
   <p class="mut" style="margin-top:30px;font-size:15px">Definitions: Open English WordNet 2025 and 2022 (CC BY 4.0), derived from Princeton WordNet; Wiktionary contributors, via Langle, and Wordset (CC BY-SA 4.0); Webster's 1913. Sentences: Tatoeba contributors (CC BY 2.0), some names changed, and WordNet. Related words: Moby Thesaurus. IPA: ipa-dict (MIT) and Open English WordNet. Lessons were written for this app. Audio is your device's own voice.</p>`}
@@ -267,6 +267,7 @@ const A={tab:d=>{if(d.k===tab&&d.k==='learn'){L=null;im=null}tab=d.k;if(!cur?.e)
   hint:()=>{const v=$('#an').value;S.c.h=1;draw();$('#an').value=v;$('#an').focus()},dunno:()=>answer(''),
   ml:d=>{S.c.sel=d.k;draw()},mr:d=>{const q=S.c;if(!q.sel)return toast('Pick a word on the left first.');const ok=q.sel===d.k||D.w[q.sel].d===D.w[d.k].d,c=D.w[q.sel];if(ok){q.done.push(q.sel);if(!q.bad[q.sel])grade(c,2);q.sel=null;if(q.done.length===q.l.length){S.i=S.q.length;S.end=1}}else{if(!q.bad[q.sel]){q.bad[q.sel]=1;grade(c,0)}toast('Not a match. Try another meaning.')}draw()},
   copy:()=>clip(backup(),'Backup copied. Paste it into Notes to keep it.',true),lcopy:()=>clip(wordList(),'Word list copied.'),
+  gset:()=>{$('#gf').innerHTML=$('#gf').innerHTML?'':gForm()},gnow:()=>{G.ch=(G.ch||0)+1;online(true)},goff:()=>{G=null;clearTimeout(gt);gkeep();draw();toast('Disconnected. Your words and the last online backup are kept.')},
   bfile:()=>file('word-keeper-backup-'+dk()+'.txt',backup(),true),lfile:()=>file('my-searched-words-'+dk()+'.txt',wordList()),
   rs:()=>{$('#bk').innerHTML='<form data-f="rs" class="box"><label for="bf"><strong>Choose your backup file</strong></label><input id="bf" type="file" accept=".txt,.json,text/plain,application/json" style="margin:8px 0 16px"><label for="bi"><strong>Or paste a copied backup</strong></label><textarea id="bi" rows="4" style="margin-top:8px"></textarea><p class="mut" style="margin:8px 0">Restoring adds to the words you have now. It never deletes any.</p><button class="go">Restore words</button></form>';$('#bk').scrollIntoView({block:'center'})}};
 const backup=()=>JSON.stringify({app:'word-keeper',made:new Date().toISOString(),w:D.w,log:D.log});
@@ -278,19 +279,60 @@ async function file(name,t,bk){const f=new File([t],name,{type:'text/plain'});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
     if(bk){backed();draw()}toast(bk?'Backup made':'Word list ready')}
   catch(e){toast(e.name==='AbortError'?'Not saved.':'This phone would not save the file. Use Copy instead.')}}
-function restore(t){try{const x=JSON.parse(t.trim().replace(/^\uFEFF/,''));if(!x||typeof x.w!=='object')throw 0;let n=0;for(const k in x.w){const c=x.w[k];if(c&&!c.x_&&c.k===k&&typeof c.d==='string'&&typeof c.w==='string'&&typeof c.p==='string'&&Array.isArray(c.i)&&(!D.w[k]||c.u>D.w[k].u||(D.w[k].x_&&!c.x_))){for(const f of['xs','s','an','rl'])c[f]=Array.isArray(c[f])?c[f].map(String):[];for(const f of['due','iv','r','ok','no','a','u'])c[f]=+c[f]||0;c.e=+c.e||2.5;c.l=Array.isArray(c.l)?c.l.map(String):[];D.w[k]=c;dirty.add(k);if(!c.x_)n++}}
+function good(k,c){if(!(c&&c.k===k&&typeof c.d==='string'&&typeof c.w==='string'&&typeof c.p==='string'&&Array.isArray(c.i)))return false;for(const f of['xs','s','an','rl'])c[f]=Array.isArray(c[f])?c[f].map(String):[];for(const f of['due','iv','r','ok','no','a','u'])c[f]=+c[f]||0;c.e=+c.e||2.5;c.l=Array.isArray(c.l)?c.l.map(String):[];return true}
+/* ---------- automatic online backup: one file in the person's own private GitHub repository ---------- */
+let G=null,gt,gbusy=false;try{G=JSON.parse(localStorage.getItem('wk1g'));if(G?.new)G=null}catch(e){}
+const gkeep=()=>{try{G?localStorage.setItem('wk1g',JSON.stringify(G)):localStorage.removeItem('wk1g')}catch(e){}};
+const GW=()=>location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
+function touch(){if(!G)return;G.ch=(G.ch||0)+1;gkeep();plan2()}
+const plan2=(ms=20000)=>{clearTimeout(gt);if(G&&!G.stop)gt=setTimeout(online,ms)};
+async function gh(path,o={}){const get=!o.method,u='https://api.github.com/repos/'+encodeURIComponent(G.o)+'/'+encodeURIComponent(G.r)+path+(get?'?t='+Date.now():'');
+  let r;try{r=await fetch(u,{...o,cache:'no-store',headers:{Authorization:'Bearer '+G.t,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'}})}catch(e){throw{net:1}}
+  if(r.ok)return o.raw?r.text():r.json();const lim=r.status===429||(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0');throw lim||r.status>=500?{net:1}:{s:r.status}}
+const b64=t=>{const a=new TextEncoder().encode(t);let o='';for(let i=0;i<a.length;i+=8192)o+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(o)};
+const cloudText=()=>JSON.stringify({app:'word-keeper',made:new Date().toISOString(),w:Object.fromEntries(Object.entries(D.w).map(([k,c])=>{const {rl,...x}=c;return[k,x]})),log:D.log});
+function mergeCloud(t){let x;try{x=JSON.parse(t)}catch(e){return 0}let n=0;for(const k in x?.w||{}){const c=x.w[k],m=D.w[k];if(!good(k,c))continue;if(!m||c.u>(m.u||0)){D.w[k]=c;dirty.add(k);n++}}mergeLog(x?.log);keep();return n}
+const redraw=()=>{if((tab!=='practise'||!S)&&!L&&!im&&!V.contains(document.activeElement)&&!V.querySelector('#gf form,#bk form')&&!(tab==='look'&&(cur||Q.value)))draw()};
+const stat=()=>{const e=$('#gs');if(e)e.textContent=gtext()};
+const gtext=()=>!G?'':gbusy?'Backing up…':G.stop?G.stop:!navigator.onLine||G.wait?'Waiting for the internet. Your newest changes are safe on this phone.':(G.at?'Backed up '+ago(G.at):'Not backed up yet')+(G.ch?'. Newest changes follow in a moment.':'.');
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?pl(m,'minute')+' ago':dk(t)===dk()?'today at '+new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'on '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long'})};
+async function online(first){if(!G||gbusy||(G.stop&&!first))return;if(!navigator.onLine){G.wait=1;gkeep();stat();return}
+  clearTimeout(gt);gbusy=true;stat();let got=0,err=null;const me=G;
+  try{const repo=await gh('');if(G!==me)throw{gone:1};if(!repo.private)throw{pub:1};
+    for(let tries=0;;tries++){let sha=null;try{const l=await gh('/contents/');sha=(Array.isArray(l)?l:[]).find(f=>f.name==='backup.json')?.sha||null}catch(e){if(e.s!==404)throw e}
+      if(G!==me)throw{gone:1};
+      if(sha&&sha!==G.sha){got+=mergeCloud(await gh('/contents/backup.json',{raw:1}));if(G!==me)throw{gone:1};if(!G.sha)G.ch=(G.ch||0)+1;G.sha=sha}
+      if(sha&&!G.ch)break;const mark=G.ch||0;
+      try{const r=await gh('/contents/backup.json',{method:'PUT',body:JSON.stringify({message:'Word keeper backup, '+pl(all().length,'word'),content:b64(cloudText()),...(sha?{sha}:{})})});G.sha=r.content.sha;G.ch=Math.max(0,(G.ch||0)-mark);break}
+      catch(e){if((e.s===409||e.s===422)&&tries<2)continue;throw e}}
+    G.at=Date.now();G.stop='';G.wait=0;D.bk=G.at;keep()}
+  catch(e){err=e;if(e.gone){}else if(e.net){G.wait=1}else{G.wait=0;G.stop=e.pub?'Stopped: that repository is public, so anyone could read your backup. Make it private, then try again.':e.s===401?'Stopped: GitHub did not accept the token. It may have expired. Disconnect, then connect with a new one.':e.s===404?'Stopped: the repository was not found, or the token has no access to it.':e.s===403?'Stopped: the token may not save here. It needs Contents set to Read and write.':'Stopped: the backup could not be saved. Try again.'}}
+  gbusy=false;if(G===me)gkeep();if(got)upgrade();stat();redraw();nav();
+  if(G===me&&!err&&G.ch)plan2(3e5);if(G===me&&err?.net)plan2(3e5);return err}
+const gUI=()=>{if(window.claude)return '';if(G&&!G.new)return `<h2 style="margin-top:30px">Automatic online backup</h2><div class="box"><p><strong>On</strong>, to ${esc(G.o)}/${esc(G.r)}</p><p id="gs" role="status" style="margin:6px 0 14px">${esc(gtext())}</p><div class="row"><button class="go" data-a="gnow">Back up now</button><button data-a="goff">Disconnect</button></div></div>`;
+  return `<h2 style="margin-top:30px">Automatic online backup</h2><p class="mut" style="margin:6px 0 10px">Off. Turn it on and your words are saved to a private repository on your GitHub whenever you are online.</p><button data-a="gset">Set up</button><div id="gf"></div>`};
+const gForm=()=>`<form data-f="gh" class="box"><p><strong>1. Make a private repository</strong></p><p>Keep the suggested name and leave it on Private.</p><p style="margin:6px 0 16px"><a href="https://github.com/new?name=word-keeper-backup&visibility=private" target="_blank" rel="noopener" style="color:var(--rt);font-weight:600">Create it on GitHub</a></p>
+  <p><strong>2. Make a token for it</strong></p><p>Under Repository access, choose Only select repositories and pick word-keeper-backup. Contents should say Read and write.</p><p style="margin:6px 0 16px"><a href="https://github.com/settings/personal-access-tokens/new?name=Word+keeper+backup&description=Saves+my+Word+keeper+words&expires_in=365&contents=write" target="_blank" rel="noopener" style="color:var(--rt);font-weight:600">Create the token on GitHub</a></p>
+  <p style="margin-bottom:8px"><strong>3. Connect</strong></p><label for="go">GitHub username</label><input id="go" value="${esc(GW())}" autocapitalize="none" autocomplete="off" spellcheck="false"><label for="gr" style="display:block;margin-top:10px">Repository</label><input id="gr" value="word-keeper-backup" autocapitalize="none" autocomplete="off" spellcheck="false"><label for="gk" style="display:block;margin-top:10px">Token</label><input id="gk" type="password" autocomplete="off" placeholder="github_pat_…"><p class="mut" style="margin:8px 0 12px">The token stays on this phone and is sent only to GitHub. Never share it, and only use one limited to this repository.</p><button class="go" id="gb">Turn on backup</button><p id="ge" role="alert" style="margin-top:10px"></p></form>`;
+async function gConnect(){const o=$('#go').value.trim(),r=$('#gr').value.trim(),t=$('#gk').value.trim();if(!o||!r||!t){$('#ge').textContent='Fill in all three boxes.';return}
+  G={o,r,t,ch:1,new:1};$('#gb').disabled=true;$('#ge').textContent='Connecting…';const e=await online(true);
+  if(e){const m=e.net?'Could not reach GitHub. Check your connection and try again.':G?.stop.replace('Stopped: ','').replace('Disconnect, then connect with a new one.','Check that you copied all of it.')||'Could not connect.';G=null;gkeep();if($('#ge')){$('#ge').textContent=m[0].toUpperCase()+m.slice(1);$('#gb').disabled=false}return}
+  delete G.new;gkeep();draw();toast('Automatic backup is on')}
+addEventListener('online',()=>{if(G&&(G.ch||G.wait))plan2(1500)});addEventListener('offline',stat);
+function restore(t){try{const x=JSON.parse(t.trim().replace(/^\uFEFF/,''));if(!x||typeof x.w!=='object')throw 0;let n=0;for(const k in x.w){const c=x.w[k];if(!good(k,c)||c.x_)continue;if(!D.w[k]||c.u>D.w[k].u||D.w[k].x_){D.w[k]=c;dirty.add(k);n++}}
   mergeLog(x.log);save('#log');draw();upgrade();toast(n?pl(n,'word')+' restored':'Nothing to add. You already have everything in this backup.')}catch(e){toast('That is not a Word keeper backup.')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='f')return look(Q.value,true);const t=f.dataset.f;
   if(t==='ans'){if($('#an').value.trim())answer($('#an').value)}
   if(t==='im'){if($('#it').value.trim())findWords($('#in').value.trim()||'My book',$('#it').value).catch(()=>{im=null;draw();toast('The dictionary did not load. Check your connection.')})}
   if(t==='nl'){const v=$('#nl').value.trim();if(v&&v[0]!=='@'){const c=D.w[f.dataset.k];c.l=[...new Set([...(c.l||[]),v])];save(c.k);draw()}}
+  if(t==='gh')gConnect();
   if(t==='rs'){const f2=$('#bf').files[0];if(f2)f2.text().then(restore).catch(()=>toast('That file could not be read.'));else if($('#bi').value.trim())restore($('#bi').value);else toast('Choose a file or paste a backup first.')}});
 Q.addEventListener('input',()=>{tab='look';if(S?.end)S=null;L=null;im=null;cur=null;run++;suggest();nav()});
 document.addEventListener('input',e=>{if(e.target.id==='wf'){wf=e.target.value;fillW()}});
 document.addEventListener('change',e=>{if(e.target.id==='au'){D.auto=e.target.checked;keep()}if(e.target.id==='so'){sort=e.target.value;fillW()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){keep();flush()}else if(tab!=='practise'||!S)nav()});
-const go=h=>{if(h?.tab){tab=h.tab;S=h.S;scope=h.scope||'';if(h.L){study(h.L[0],h.L[1]);if(L)L.at=h.L[2]}im=h.im||null;if(S?.m==='speed')S=null}draw();boot.then(upgrade).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});if(h?.cur&&tab==='look')look(h.cur,false);connect();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keep();flush();if(G?.ch)online()}else{if(G&&Date.now()-(G.at||0)>6e5)plan2(1500);if(tab!=='practise'||!S)nav()}});
+const go=h=>{if(h?.tab){tab=h.tab;S=h.S;scope=h.scope||'';if(h.L){study(h.L[0],h.L[1]);if(L)L.at=h.L[2]}im=h.im||null;if(S?.m==='speed')S=null}draw();boot.then(upgrade).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});if(h?.cur&&tab==='look')look(h.cur,false);connect();plan2(2500);
   const w=TRY[Math.floor((new Date(dk()+'T12:00')-0)/DAY)%TRY.length];entry(w).then(e=>{wotd=e;if(tab==='look'&&!cur&&!Q.value)draw()}).catch(()=>{})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,S,scope,im,L:L&&[L.b,L.i,L.at],cur:cur?.e?cur.k:null}));if(hot?.ready)hot.ready(go);else go(hot?.data);
 if(!window.claude&&'serviceWorker'in navigator&&/^https?:/.test(location.protocol)&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});

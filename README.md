@@ -10,7 +10,7 @@ A free English-to-English dictionary (277,914 entries) with quizzes on your own 
 5. Open `https://YOUR-USERNAME.github.io/word-keeper/` in Safari. Tap Share, then Add to Home Screen.
 6. Open it from the Home Screen once and leave it open for a few minutes on Wi-Fi. It saves the dictionary (about 64 MB) for offline use.
 
-Your words stay on that phone. Use Progress > Save backup file now and then and keep the file in iCloud Drive. Progress > Restore brings it back.
+Your words stay on that phone unless you turn on Progress > Automatic online backup, which saves them to a private GitHub repository of yours. You can also save a backup file from the same screen.
 
 ## Run it on a computer
 `python3 -m http.server` in this folder, then open http://localhost:8000
