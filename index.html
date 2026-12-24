@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Word keeper</title>
+<meta name="claude:search" content="An English-to-English dictionary that saves the words you look up and quizzes you on them. Search a word for its meaning, IPA, audio, synonyms, antonyms and examples, then revise with spaced-repetition flashcards, multiple choice, gap-fill, listening, unscrambling, synonyms, matching and a speed round. A Learn tab has word lessons and turns a pasted word list from a book into lessons. Red and white dictionary look with bottom tabs. Also called a vocabulary builder, word list or flashcard app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Word keeper"><meta name="theme-color" content="#cf2a27">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171313);--ink:light-dark(#1d1414,#f6eeee);--mut:light-dark(#6a5a5a,#b9a9a9);--red:light-dark(#cf2a27,#a81f1d);--rt:light-dark(#b81f1c,#ff8f88);--soft:light-dark(#fdeae8,#2b1e1e);--line:light-dark(#ead9d7,#443333);--hi:#ffe04a;--ok:light-dark(#0b6b43,#7fe0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hw{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0}h2{font-size:24px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--soft);font-weight:600}
+button.go{background:var(--red);color:#fff}button.lk{background:none;color:var(--rt);padding:8px 4px}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 2px #1d1414}
+input,select,textarea{min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);width:100%}
+.in{max-width:720px;margin:auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.mut{color:var(--mut)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.scroll{overflow-x:auto;scrollbar-width:none}
+mark{background:var(--hi);color:#1d1414;padding:0 .15em;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding-top:max(18px,env(safe-area-inset-top))}header h1{font-size:32px;padding-bottom:12px}
+#f{display:flex;gap:8px;padding-bottom:16px}#f input{border-color:transparent;background:#fff;color:#1d1414;font-size:18px}#f button{flex:none;white-space:nowrap;background:#1d1414;color:#fff}
+#sug{list-style:none;margin:0;padding:0}#sug button{display:block;width:100%;text-align:left;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;font-weight:400}
+main{padding:22px 0 calc(100px + env(safe-area-inset-bottom))}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:3}nav .in{display:grid;grid-template-columns:repeat(5,1fr);padding-inline:4px}
+nav button{font-size:15px;position:relative;background:none;border-radius:0;padding:12px 2px;min-height:56px;color:var(--mut);border-top:4px solid transparent}nav [aria-current=page]{color:var(--rt);border-color:var(--red)}nav b{background:var(--hi);color:#1d1414;border-radius:9px;padding:0 6px;font-size:14px}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(76px + env(safe-area-inset-bottom));background:#1d1414;color:#fff;border-radius:10px;padding:10px 16px;z-index:4;max-width:calc(100vw - 32px);width:max-content}#toast:empty{display:none}
+</style>
+<header><div class="in"><h1>Word keeper</h1><form id="f" role="search"><input id="q" type="search" placeholder="Look up any English word" aria-label="Look up a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button>Look up</button></form></div></header>
+<style>
+.hw{font-size:clamp(36px,11vw,52px);font-weight:700;overflow-wrap:anywhere}.ipa{font-size:18px}
+.pos{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:19px;color:var(--rt);margin:22px 0 4px}
+.s{padding:12px 0;border-bottom:1px solid var(--line)}.s p{font-size:18px}.s i{display:block;color:var(--mut);margin-top:4px}.ws{font-size:16px;margin-top:6px}.ws button{min-height:32px;padding:2px 9px;margin:2px;font-weight:400;border-radius:7px}
+.box{background:var(--soft);border-radius:14px;padding:18px;margin:16px 0}.big{font:700 52px/1 "Source Serif 4",Georgia,serif}
+.w{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.w>button{background:none;text-align:left;padding:0;flex:1;font-weight:400}.w strong{font:600 20px "Source Serif 4",Georgia,serif;display:block}.w span{display:block;color:var(--mut);font-size:16px;line-height:1.35}
+.tag{flex:none;font-size:14px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--soft)}.tag.known{background:var(--hi);color:#1d1414}
+.chips{display:flex;gap:8px;padding:4px 0 12px}.chips button{flex:none;border-radius:22px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modes button{min-height:76px;text-align:left;line-height:1.25}.modes small{display:block;font-weight:400;margin-top:3px}
+.ls{display:grid;gap:10px}.ls button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 14px}.ls .no{font:700 30px/1 "Source Serif 4",Georgia,serif;color:var(--rt)}.ls small{display:block;font-weight:400;color:var(--mut)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.tiles button{min-width:46px;font-size:22px;padding:6px}.ans{font:600 32px "Source Serif 4",Georgia,serif;letter-spacing:.08em;text-align:center;min-height:52px;border-bottom:3px solid var(--line);overflow-wrap:anywhere}
+.card{background:var(--soft);border-radius:18px;padding:26px 20px;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:12px;margin:14px 0;text-align:center;width:100%;font-weight:400}.card .d{font-size:22px;line-height:1.35}
+.opts{display:grid;gap:10px}.opts button{text-align:left;font-weight:400;padding:12px 14px;border:2px solid transparent}.opts .y{border-color:var(--ok)}.opts .n{border-color:var(--red);text-decoration:line-through}.opts .sel{border-color:var(--ink)}.opts .off{opacity:.3}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.g4 button{padding:8px 2px}.g4 small{display:block;font-weight:400}
+.m2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:start}.m2 .opts button{font-size:15px;line-height:1.3;padding:9px 10px;overflow-wrap:anywhere}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.st b{display:block;font:700 36px/1.1 "Source Serif 4",Georgia,serif}
+.days{display:flex;align-items:end;gap:5px;height:120px;margin-top:10px}.days div{flex:1;text-align:center;font-size:13px;color:var(--mut)}.days i{display:block;background:var(--red);border-radius:4px 4px 0 0;min-height:2px}
+</style>
+<main><div class="in" id="v"><p class="mut">Opening the dictionary…</p></div></main>
+<div id="toast" role="status"></div>
+<nav aria-label="Sections"><div class="in" id="n"></div></nav>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=$('#v'),Q=$('#q');
+const DAY=864e5,POS={n:'noun',v:'verb',a:'adjective',r:'adverb','':'older dictionary, 1913'},ps=p=>POS[p]??esc(p),KNOWN=21;
+const dk=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+/* ---------- saved data: a copy in this browser, plus the private store when there is one ---------- */
+let D={w:{},log:{},auto:true,uk:false},dirty=new Set(),col=null,sync='Saved in this browser only. Make a backup now and then.';
+try{const x=JSON.parse(localStorage.getItem('wk1'));if(x&&x.w)D={...D,...x};dirty=new Set(JSON.parse(localStorage.getItem('wk1d'))||[])}catch(e){}
+const keep=()=>{try{localStorage.setItem('wk1',JSON.stringify(D));localStorage.setItem('wk1d',JSON.stringify([...dirty]))}catch(e){}};
+const id=k=>'w_'+[...k].map(c=>/[a-z0-9]/.test(c)?c:'_'+c.codePointAt(0).toString(16)+'_').join('');
+let ft,busy=false;
+const save=k=>{if(k!=='#log')D.w[k].u=Date.now();dirty.add(k);keep();clearTimeout(ft);ft=setTimeout(flush,1200)};
+async function flush(){if(!col||busy)return;busy=true;
+  try{for(const k of [...dirty]){dirty.delete(k);
+    try{await col.doc(k==='#log'?'_log':id(k)).set(k==='#log'?{log:D.log}:JSON.parse(JSON.stringify(D.w[k])))}catch(e){dirty.add(k);throw e}}sync='Saved to your Claude account and this browser.'}
+  catch(e){sync='Could not reach your account just now. Your words are safe in this browser and will be sent later.'}
+  busy=false;keep()}
+const mergeLog=l=>{for(const d in l||{}){const a=D.log[d]||[0,0],b=l[d];D.log[d]=[Math.max(a[0],+b[0]||0),Math.max(a[1],+b[1]||0)]}};
+async function connect(){try{if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const me=await user.id();if(!me)return;const c=db.collection('data/users/'+me);
+  const s=await c.get();if(s.metadata?.fromCache)return;const seen=new Set();
+  for(const x of s.docs){const r=x.data();if(r.log){mergeLog(r.log);continue}if(!r.k)continue;seen.add(r.k);const m=D.w[r.k];if(!m||(r.u||0)>(m.u||0)){D.w[r.k]={...r};dirty.delete(r.k)}else if(m.u>r.u)dirty.add(r.k)}
+  for(const k in D.w)if(!seen.has(k))dirty.add(k);
+  col=c;sync='Saved to your Claude account and this browser.';keep();if((tab!=='practise'||!S)&&!im&&!L)draw();upgrade();flush()}catch(e){sync='Could not reach your account. Words are saved in this browser.'}}
+const all=()=>Object.values(D.w).filter(c=>!c.x_&&!c.q),mine=()=>all().filter(c=>!c.t);
+const isDue=c=>!c.q&&c.due<=Date.now(),lists=()=>[...new Set(all().flatMap(c=>c.l||[]))].sort();
+const stage=c=>c.iv>=KNOWN?'known':c.r?'learning':'new';
+/* ---------- dictionary ---------- */
+let IX=null,WL=null,WS=null,POOL=[],CO=[];const sh={};
+const get=async(u,t)=>{const r=await fetch(u);if(!r.ok)throw Error(u);return t?r.text():r.json()};
+const boot=get('index.json').then(x=>IX=x);boot.catch(()=>{});
+const words=get('words.txt',1).then(t=>{WL=t.split('\n');WS=new Set(WL);if(Q.value&&tab==='look'&&!cur)suggest()});words.catch(()=>{});
+get('pool.json').then(x=>POOL=x).catch(()=>{});
+const course=get('course.json').then(x=>{CO=x;if(tab==='learn'&&!L)draw()});course.catch(()=>{});
+async function entry(k){if(!IX)IX=await get('index.json');let a=0,b=IX.b.length-1;if(k<IX.b[0])return null;while(a<b){const m=a+b+1>>1;IX.b[m]<=k?a=m:b=m-1}
+  sh[a]??=get('d'+a+'.json');try{const s=await sh[a];if(!Object.hasOwn(s,k))return null;const e=[...s[k]];while(e.length<7)e.push([]);e[3]=e[3].map(r=>[...r,[],[],[]].slice(0,5));return e}catch(e){delete sh[a];throw e}}
+function bases(w){const o=[];if(Object.hasOwn(IX.exc,w))o.push(IX.exc[w]);const r=(x,y)=>w.endsWith(x)&&w.length>x.length+1&&o.push(w.slice(0,-x.length)+y);
+  r('ies','y');r('ied','y');r('es','');r('s','');r('ed','');r('ed','e');r('ing','');r('ing','e');r('er','');r('er','e');r('est','');r('est','e');r('men','man');r("'s",'');
+  const m=w.match(/^(.*?([b-df-hj-np-tv-z]))\2(ed|ing|er|est)$/);if(m)o.push(m[1]);return o}
+function near(a){const o=[];if(!WL)return o;for(let n=0;n<WL.length;n++){const b=WL[n];if(Math.abs(a.length-b.length)>2)continue;let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(c[j]<lo)lo=c[j]}p=c;if(lo>2){p=null;break}}
+  if(p&&p[b.length]<=2)o.push([p[b.length]+n/2e5,b])}return o.sort((x,y)=>x[0]-y[0]).slice(0,6).map(x=>x[1])}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D.uk?'en-GB':'en-US';const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')===u.lang);if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){toast('This browser has no speech voice.')}};
+let tt;const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2600)};
+/* ---------- state ---------- */
+let tab='look',cur=null,back=[],S=null,lf='',sort='new',scope='',run=0,L=null,im=null,tick=0;
+const TRY='candid tenacious ephemeral lucid mitigate resilient ubiquitous pragmatic eloquent meticulous ambiguous coherent diligent futile frugal gregarious impartial inevitable novice obsolete placate prolific reticent scrutinize serene superfluous tacit vivid zealous benevolent'.split(' ');
+const uniq=a=>{const h=new Set();return a.filter(x=>{const n=x.toLowerCase().replace(/[^a-z]/g,'');return!h.has(n)&&h.add(n)})};
+const card=(k,e,i)=>{const s=e[3][i],xs=uniq([...s[2],...e[4]]).slice(0,7),an=[...s[4],...(i?[]:e[6].slice(0,3))];return{k,w:e[0],p:s[0],d:s[1],x:xs[0]||'',xs,i:[e[1],e[2]],s:s[3].slice(0,6),an,rl:e[5].slice(0,10),n:i,v:3}};
+/* a Learn-section word: our own meaning and sentence, the rest from the dictionary */
+const ccard=(c,e)=>{const [k,w,p,d,x]=c,j=Math.max(0,e[3].findIndex(s=>s[0]===p)),b=card(k,e,j);return{...b,w,p,d,x,xs:uniq([x,...b.xs]).slice(0,7),an:[...e[3][j][4],...e[6].slice(0,3)],n:-1}};
+const fresh0=()=>({l:[],a:Date.now(),due:Date.now(),iv:0,e:2.5,r:0,ok:0,no:0});
+const put=(k,b,more)=>{const o=D.w[k];D.w[k]=o&&!o.x_?{...o,...b,...more}:{...(o?.bk?{bk:o.bk,bo:o.bo}:{}),...b,...fresh0(),...more};save(k)};
+function add(k,e,i=0){put(k,card(k,e,i));const c=D.w[k];if(c.q){c.q=0;c.due=Date.now()}c.t='';save(k)}
+async function upgrade(){for(const c of Object.values(D.w)){if(c.x_||c.v===3)continue;try{const e=await entry(c.k);if(!e){c.v=3;continue}const j=e[3].findIndex(s=>s[1]===c.d),b=card(c.k,e,Math.max(0,j));if(j<0){b.d=c.d;b.p=c.p;b.n=-1}Object.assign(c,b);save(c.k)}catch(x){return}}}
+async function look(w,auto,noHist){clearInterval(tick);w=w.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ');if(!w)return;const my=++run;tab='look';S=null;
+  if(cur&&!noHist)back.push(cur.k);V.innerHTML='<p class="mut">Looking up…</p>';nav();
+  try{let k=w,e=await entry(w),from='';if(!e)for(const b of bases(w))if(e=await entry(b)){k=b;from=w;break}
+    if(my!==run)return;
+    if(!e){await words.catch(()=>{});if(my!==run)return;cur={k:w,no:near(w)};draw();return}
+    let fresh=false;if(auto&&D.auto&&!(D.w[k]&&!D.w[k].x_&&!D.w[k].q&&!D.w[k].t)){const o=D.w[k];if(o&&!o.x_&&!o.q){o.t='';save(k)}else add(k,e);fresh=true}
+    cur={k,e,from,fresh};Q.value=k;Q.blur();draw();scrollTo(0,0)}
+  catch(x){if(my===run){cur=null;V.innerHTML='<div class="box"><p>The dictionary did not load. Check your connection.</p><button class="go" data-a="look" data-k="'+esc(w)+'">Try again</button></div>'}}}
+const ipaOf=i=>D.uk?(i[1]||i[0]):(i[0]||i[1]);
+const spk=w=>`<button data-a="say" data-k="${esc(w)}" aria-label="Hear ${esc(w)}">Listen</button>`;
+const mk=t=>esc(t).replace(/¦(.*?)¦/g,'<mark>$1</mark>'),pt=t=>t.replace(/¦/g,'');
+function entryHTML(c){const {k,e}=c,sv=D.w[k]&&!D.w[k].x_&&!D.w[k].q?D.w[k]:null;let p=null;
+  return `${back.length?'<button class="lk" data-a="back">Back to '+esc(back.at(-1))+'</button>':''}
+  <div class="hw">${esc(e[0])}</div>${c.from?`<p class="mut">Base form of “${esc(c.from)}”</p>`:''}
+  <div class="row" style="margin:10px 0">${ipaOf([e[1],e[2]])?`<span class="ipa">/${esc(ipaOf([e[1],e[2]]))}/</span>`:''}${spk(e[0])}<button data-a="uk" aria-label="Accent: ${D.uk?'British':'American'}. Change">${D.uk?'British':'American'}</button></div>
+  <div class="box">${sv?`<div class="row sp"><strong>${c.fresh?'Saved to your words':sv.t?'In your Learn words':'In your words'} · ${stage(sv)}</strong><button data-a="rm" data-k="${esc(k)}">Remove</button></div>${sv.n===-1?'<p class="mut" style="margin-top:6px">You are learning: '+esc(sv.d)+'</p>':''}${listUI(sv)}`:`<button class="go" data-a="add" data-i="0">Save this word</button>`}</div>
+  ${e[3].map((s,i)=>`${s[0]!==p?`<div class="pos">${ps(p=s[0])}</div>`:''}<div class="s"><p>${esc(s[1])}</p>${s[2].map(x=>`<i>${mk(x)}</i>`).join('')}
+  ${s[3].length?`<div class="ws">Similar: ${s[3].map(wb).join('')}</div>`:''}${s[4].length?`<div class="ws">Opposite: ${s[4].map(wb).join('')}</div>`:''}
+  ${sv?(sv.n===i?'<p class="ws"><mark>You are learning this meaning</mark></p>':`<button class="lk" data-a="add" data-i="${i}">Learn this meaning instead</button>`):''}</div>`).join('')}
+  ${e[4].length?`<h2 style="margin-top:28px">In sentences</h2>${e[4].map(x=>`<div class="s"><p>${mk(x)}</p></div>`).join('')}`:''}${e[6].length?`<h2 style="margin-top:28px">More opposites</h2><div class="ws">${e[6].map(wb).join('')}</div>`:''}${e[5].length?`<h2 style="margin-top:28px">Related words</h2><p class="mut">Close in meaning, but not always interchangeable.</p><div class="ws">${e[5].map(wb).join('')}</div>`:''}`}
+const wb=w=>`<button data-a="go" data-k="${esc(w)}">${esc(w)}</button>`;
+const listUI=c=>`<div class="row" style="margin-top:8px">${lists().map(l=>`<button data-a="tl" data-k="${esc(c.k)}" data-l="${esc(l)}" aria-pressed="${(c.l||[]).includes(l)}" style="${(c.l||[]).includes(l)?'background:var(--ink);color:var(--bg)':'background:var(--bg)'}">${esc(l)}</button>`).join('')}</div><form class="row" data-f="nl" data-k="${esc(c.k)}" style="flex-wrap:nowrap;margin-top:8px"><input id="nl" placeholder="New list, e.g. IELTS" aria-label="New list name" maxlength="30"><button style="background:var(--bg)">Add</button></form>`;
+let wotd=null;
+function vLook(){if(cur?.no)return `<h2>No entry for “${esc(cur.k)}”</h2><p class="mut" style="margin:8px 0">${cur.no.length?'Did you mean one of these?':'Check the spelling and try again.'}</p><ul id="sug">${cur.no.map(sg).join('')}</ul>`;
+  if(cur)return entryHTML(cur);const d=all().filter(isDue).length,r=mine().sort((a,b)=>b.a-a.a).slice(0,5);
+  return `${d?`<div class="box row sp"><div><span class="big">${d}</span> ${d===1?'word':'words'} to revise</div><button class="go" data-a="start" data-m="mix">Start</button></div>`:''}
+  ${wotd?`<p class="mut">A word to try today</p><div class="hw">${esc(wotd[0])}</div><p class="ipa" style="margin:6px 0">/${esc(ipaOf([wotd[1],wotd[2]]))}/</p><p style="font-size:20px">${esc(wotd[3][0][1])}</p>${wotd[3][0][2][0]?`<p class="mut" style="margin:6px 0 12px"><i>${mk(wotd[3][0][2][0])}</i></p>`:''}<button class="go" data-a="look" data-k="${esc(wotd[0])}">Open and save</button>`:''}
+  ${r.length?`<h2 style="margin-top:34px">Recently saved</h2>${r.map(wr).join('')}`:'<p class="mut" style="margin-top:28px">Every word you search for is saved to your word list. Your quizzes only ever ask about words on that list.</p>'}
+  <label class="row" style="margin-top:22px"><input type="checkbox" id="au" ${D.auto?'checked':''} style="width:24px;min-height:24px"> Save words as I search</label>`}
+const sg=w=>`<li><button data-a="look" data-k="${esc(w)}">${esc(w)}</button></li>`;
+const wr=c=>`<div class="w"><button data-a="go" data-k="${esc(c.k)}"><strong>${esc(c.w)}</strong><span>${esc(c.d)}</span></button><em class="tag ${stage(c)}" style="font-style:normal">${stage(c)}</em></div>`;
+function suggest(){const q=Q.value.trim().toLowerCase();if(!q){cur=null;back=[];draw();return}if(!WL){V.innerHTML='<p class="mut">Loading suggestions…</p>';return}
+  const o=WS.has(q)?[q]:[];for(const w of WL){if(o.length>8)break;if(w!==q&&w.startsWith(q))o.push(w)}V.innerHTML=o.length?`<ul id="sug">${o.map(sg).join('')}</ul>`:'<p class="mut">No match yet. Press Look up to see close spellings.</p>'}
+let wf='';
+const lfOf=a=>lf==='@s'?a.filter(c=>!c.t):lf==='@c'?a.filter(c=>c.t):lf?a.filter(c=>(c.l||[]).includes(lf)):a;
+function vWords(){let a=all();if(!a.length)return '<h2>Your words</h2><p class="mut" style="margin:10px 0">Nothing saved yet. Look up a word and it appears here.</p>';
+  if(lf&&lf[0]!=='@'&&!lists().includes(lf))lf='';a=lfOf(a);
+  a.sort(sort==='az'?(x,y)=>x.k<y.k?-1:1:sort==='hard'?(x,y)=>y.no-x.no||y.a-x.a:(x,y)=>y.a-x.a);
+  return `<div class="row sp"><h2>${pl(a.length,'word')}</h2><select id="so" aria-label="Sort" style="width:auto"><option value="new">Newest</option><option value="az">A to Z</option><option value="hard">Most missed</option></select></div>
+  <div class="scroll chips" style="margin-top:10px"><button data-a="lf" data-l="" aria-pressed="${!lf}">All</button><button data-a="lf" data-l="@s" aria-pressed="${lf==='@s'}">Searched</button><button data-a="lf" data-l="@c" aria-pressed="${lf==='@c'}">Learn section</button>${lists().map(l=>`<button data-a="lf" data-l="${esc(l)}" aria-pressed="${lf===l}">${esc(l)}</button>`).join('')}</div>
+  <input id="wf" type="search" placeholder="Filter your words" aria-label="Filter your words" value="${esc(wf)}"><div id="wl"></div>`}
+function fillW(){const b=$('#wl');if(!b)return;let a=all();a=lfOf(a);const q=wf.toLowerCase();a=a.filter(c=>c.k.includes(q)||c.d.toLowerCase().includes(q));
+  a.sort(sort==='az'?(x,y)=>x.k<y.k?-1:1:sort==='hard'?(x,y)=>y.no-x.no||y.a-x.a:(x,y)=>y.a-x.a);b.innerHTML=a.slice(0,250).map(wr).join('')+(a.length>250?'<p class="mut">Showing 250. Filter to find the rest.</p>':'')||'<p class="mut" style="margin-top:12px">No saved word matches.</p>'}
+/* ---------- practice ---------- */
+const MODES={flash:['Flashcards','Turn the card and rate yourself'],mc:['Pick the meaning','Four choices'],rev:['Pick the word','From its meaning'],gapc:['Complete the sentence','Choose the missing word'],gap:['Fill in the blank','Type the missing word'],type:['Recall the word','Type it from its meaning'],syn:['Synonyms','Find the closest word'],ant:['Opposites','Find the opposite'],listen:['Listen and spell','Type what you hear'],scr:['Unscramble','Put the letters in order'],match:['Match pairs','Words and meanings'],speed:['Speed round','True or false, 60 seconds']};
+const inScope=()=>{const a=all();return !scope?a.filter(c=>!c.t):scope==='@a'?a:scope==='@c'?a.filter(c=>c.t):a.filter(c=>(c.l||[]).includes(scope))};
+const sc1=(l,t)=>`<button data-a="sc" data-l="${esc(l)}" aria-pressed="${scope===l}">${esc(t)}</button>`;
+function vPrac(){if(S)return S.end?vEnd():vQ();if(scope&&scope[0]!=='@'&&!lists().includes(scope))scope='';const a=inScope(),d=a.filter(isDue).length;
+  const nx=a.filter(c=>!isDue(c)).sort((x,y)=>x.due-y.due)[0];
+  return `<div class="scroll chips">${sc1('','Words I searched')}${sc1('@c','Learn section')}${sc1('@a','Everything')}${lists().map(l=>sc1(l,l)).join('')}</div>
+  ${!a.length?`<h2>No words here yet</h2><p class="mut" style="margin:10px 0">${scope==='@c'?'Study a lesson in the Learn tab and its words appear here.':'Search for a few words first. This quiz uses only the words you searched.'}</p>`:`
+  <div class="box"><div class="big">${d}</div><p style="margin:4px 0 14px">${d?'due today, in a mix of quiz types':'due now.'+(nx?' Next: '+esc(nx.w)+', '+when(nx.due)+'.':'')}</p><button class="go" data-a="start" data-m="mix" ${d?'':'disabled'}>Start daily revision</button></div>
+  <h2 style="margin:28px 0 6px">Choose a quiz</h2><p class="mut" style="margin-bottom:12px">Uses ${a.length===1?'your 1 word':'your '+a.length+' words'} here, up to 15 at a time.</p>
+  <div class="modes">${Object.entries(MODES).map(([m,t])=>`<button data-a="start" data-m="${m}">${t[0]}<small>${t[1]}</small></button>`).join('')}<button data-a="start" data-m="hard">Words I miss<small>Your most missed, mixed</small></button><button data-a="start" data-m="any">Surprise me<small>Every type, any word</small></button></div>`}`}
+const when=t=>{const n=Math.round((new Date(dk(t)+'T00:00')-new Date(dk()+'T00:00'))/DAY);return n<=0?'later today':n===1?'tomorrow':'in '+n+' days'};
+const sents=c=>(c.xs||[]).filter(x=>/¦.+?¦/.test(x));
+function gapOf(c,i=0){const a=sents(c);if(!a.length)return null;const x=a[i%a.length],m=x.match(/¦(.+?)¦/);return{h:esc(x).replace(/¦.+?¦/,'<b>______</b>').replace(/¦/g,''),a:m[1].toLowerCase()}}
+const can={gap:c=>sents(c).length,gapc:c=>sents(c).length,syn:c=>c.s?.length,ant:c=>c.an?.length,scr:c=>/^[a-z]{4,12}$/.test(c.w)};
+const okFor=(m,c)=>!can[m]||can[m](c);
+function start(m){let a=shuf(inScope());if(m==='mix')a=a.filter(isDue).sort((x,y)=>x.due-y.due).slice(0,30);else{a=a.filter(c=>okFor(m,c));if(m==='hard')a=a.filter(c=>c.no).sort((x,y)=>y.no-x.no);a=a.slice(0,m==='speed'?60:15)}
+  if(m==='match'){a=a.slice(0,5);if(a.length<3)return toast('Matching needs at least 3 words.')}
+  if(!a.length)return toast({gap:'None of these words has a sentence yet.',gapc:'None of these words has a sentence yet.',syn:'None of these words has a listed synonym.',ant:'None of these words has a listed opposite.',scr:'No suitable words here yet.',hard:'You have not missed any words yet.'}[m]||'Nothing to revise here.');
+  let q=a.map(c=>c.k);if(m==='speed'){while(q.length<60)q=q.concat(shuf(a.map(c=>c.k)));S={m,q:q.slice(0,60),i:0,n:0,right:0,miss:[],re:{},c:null,until:Date.now()+6e4}}
+  else S={m,q,i:0,n:a.length,miss:[],re:{},c:null};go2()}
+const go2=()=>{tab='practise';next();clearInterval(tick);if(S?.m==='speed')tick=setInterval(()=>{if(!S||S.m!=='speed'||S.end)return clearInterval(tick);const t=Math.max(0,Math.ceil((S.until-Date.now())/1e3));if($('#tm'))$('#tm').textContent=t+' s';if(!t){S.end=1;clearInterval(tick);if(tab==='practise')draw()}},250)};
+const pickKind=c=>{let ks;if(S.m==='lesson')ks=S.i<S.n?['mc','rev']:['gapc','type','syn','rev'];else if(S.m==='any')ks=Object.keys(MODES).filter(m=>m!=='match'&&m!=='speed');else ks=!c.r&&!c.no?['flash','mc']:c.r<2?['mc','rev','gapc','syn']:['type','gap','listen','scr','ant','syn','gapc'];
+  ks=ks.filter(m=>okFor(m,c));const o=ks.filter(m=>m!==S.lk);return shuf(o.length?o:ks)[0]||'mc'};
+function next(){S.q=S.q.filter((k,i)=>i<S.i||(D.w[k]&&!D.w[k].x_));if(S.i>=S.q.length){S.end=1;draw();return}
+  const c=D.w[S.q[S.i]];if(S.m==='match'){S.c={t:'match',l:shuf(S.q),r:shuf(S.q),done:[],bad:{},sel:null};draw();return}
+  const t=S.m==='speed'?'tf':MODES[S.m]?S.m:pickKind(c),q=S.c={t,k:c.k,x:Math.random()*8|0};S.lk=t;
+  const own=shuf(all().filter(x=>x.k!==c.k&&x.p===c.p)),P=shuf(POOL.filter(x=>x[1]===c.p&&x[0]!==c.k)).concat(shuf(POOL.filter(x=>x[0]!==c.k)));
+  const fill=(y,a,b,no=[])=>{const o=[y],bad=new Set([y,...no].map(z=>z.toLowerCase()));for(const z of [...a.slice(0,2),...b]){if(o.length>3)break;if(!bad.has(z.toLowerCase())){bad.add(z.toLowerCase());o.push(z)}}q.y=y;q.o=shuf(o)},near=[c.w,...(c.s||[]),...(c.rl||[]),...(c.an||[])];
+  if(t==='mc')fill(c.d,own.map(x=>x.d),P.map(x=>x[2]));
+  if(t==='rev'||t==='gapc')fill(c.w,own.map(x=>x.w),P.map(x=>x[0]),near.slice(1));
+  if(t==='syn')fill(shuf(c.s.slice(0,4))[0],[],P.map(x=>x[0]),near);
+  if(t==='ant')fill(shuf(c.an.slice(0,3))[0],[],P.map(x=>x[0]),near);
+  if(t==='tf'){q.z=Math.random()<.5;q.d=q.z?c.d:(own.find(x=>x.d!==c.d)&&Math.random()<.6?own.find(x=>x.d!==c.d).d:P[0]?.[2]||own[0]?.d||'');if(!q.d){q.z=true;q.d=c.d}}
+  if(t==='scr'){let l;for(let i=0;i<9;i++){l=shuf([...c.w]);if(l.join('')!==c.w)break}q.l=l;q.p=[]}
+  draw();if(t!=='tf')scrollTo(0,0);if(t==='listen')say(c.w)}
+function log(ok){const d=dk(),x=D.log[d]||[0,0];D.log[d]=[x[0]+1,x[1]+(ok?1:0)];save('#log')}
+const plan=(c,g)=>{if(!g)return 0;const r=c.r+1;return r===1?[0,1,1,3][g]:r===2?[0,2,4,7][g]:Math.min(365,Math.max(c.iv+1,Math.round(c.iv*[0,1.2,c.e,c.e*1.35][g])))};
+/* g: 0 forgot, 1 hard, 2 good, 3 easy. soft: a lucky true/false guess never lengthens the gap */
+function grade(c,g,soft){const again=S.re[c.k],due=isDue(c)||again;log(!!g);
+  if(!g){c.no++;c.r=0;c.iv=0;c.e=Math.max(1.3,c.e-.2);c.due=Date.now();if(!S.miss.includes(c.k))S.miss.push(c.k);if(S.m!=='match'&&!soft){S.re[c.k]=1;S.q.push(c.k)}}
+  else{c.ok++;if(due&&!soft){c.iv=again?1:plan(c,g);c.r=again?1:c.r+1;if(!again)c.e=Math.min(3,Math.max(1.3,c.e+[0,-.15,0,.1][g]));const d=new Date();d.setHours(3,0,0,0);c.due=+d+c.iv*DAY;delete S.re[c.k]}}
+  c.last=Date.now();save(c.k)}
+const nextB='<button class="go" data-a="next" id="nx" style="width:100%;margin-top:14px">Continue</button>';
+const full=c=>`<div class="card"><div class="hw">${esc(c.w)}</div>${ipaOf(c.i)?`<div class="ipa">/${esc(ipaOf(c.i))}/</div>`:''}<div class="mut">${ps(c.p)}</div><div class="d">${esc(c.d)}</div>${sents(c)[0]?`<div class="mut"><i>${mk(sents(c)[0])}</i></div>`:''}${c.s?.length?`<div class="mut">Similar: ${esc(c.s.slice(0,4).join(', '))}</div>`:''}</div>`;
+function vQ(){const q=S.c,c=D.w[q.k],m=q.t==='match',done=q.a!=null;
+  const top=`<div class="row sp"><span class="mut">${S.m==='speed'?'Speed round · '+S.right+' right':(m?q.done.length+' of '+q.l.length:Math.min(S.i+1,S.q.length)+' of '+S.q.length)+' · '+MODES[q.t][0]}</span>${S.m==='speed'?'<b id="tm">'+Math.max(0,Math.ceil((S.until-Date.now())/1e3))+' s</b>':''}<button class="lk" data-a="quit">Stop</button></div>${S.m==='speed'?'':`<div class="bar"><i style="width:${100*(m?q.done.length/q.l.length:S.i/S.q.length)}%"></i></div>`}`;
+  if(m)return top+`<p style="margin:14px 0">Tap a word, then its meaning.</p><div class="m2"><div class="opts">${q.l.map(k=>`<button data-a="ml" data-k="${esc(k)}" class="${q.done.includes(k)?'off':q.sel===k?'sel':''}" ${q.done.includes(k)?'disabled':''}><b>${esc(D.w[k].w)}</b></button>`).join('')}</div><div class="opts">${q.r.map(k=>`<button data-a="mr" data-k="${esc(k)}" class="${q.done.includes(k)?'off':''}" ${q.done.includes(k)?'disabled':''}>${esc(D.w[k].d)}</button>`).join('')}</div></div>`;
+  const spkc=`<div class="row" style="justify-content:center;margin-bottom:10px">${spk(c.w)}</div>`,verdict=`<p style="margin-top:12px"><b>${q.r?'Correct.':'Not this time. It will come back in this session.'}</b></p>`;
+  if(q.t==='tf')return top+`<div class="card"><div class="hw">${esc(c.w)}</div><div class="d">${esc(q.d)}</div></div><div class="modes"><button data-a="tf" data-g="1" style="text-align:center">True</button><button data-a="tf" data-g="0" style="text-align:center">False</button></div><p style="min-height:52px;margin-top:12px">${S.say?esc(S.say):''}</p>`;
+  if(q.t==='flash')return top+(q.f?full(c)+spkc+`<p class="mut" style="text-align:center;margin-bottom:8px">How well did you know it?</p><div class="g4">${['Forgot','Hard','Good','Easy'].map((t,g)=>`<button data-a="fl" data-g="${g}">${t}<small>${g?isDue(c)||S.re[c.k]?pl(S.re[c.k]?1:plan(c,g),'day'):'':'again'}</small></button>`).join('')}</div>`
+    :`<button class="card" data-a="flip"><span class="hw">${esc(c.w)}</span><span class="mut">${ps(c.p)}</span><span class="mut">Recall the meaning, then tap to turn over</span></button>${spkc}`);
+  if(q.o){const head={mc:`<div class="hw">${esc(c.w)}</div><p class="mut">${ps(c.p)}</p>`,rev:`<p style="font-size:22px;line-height:1.35">${esc(c.d)}</p><p class="mut">${ps(c.p)}</p>`,gapc:`<p style="font-size:22px;line-height:1.35">${gapOf(c,q.x)?.h}</p><p class="mut">Meaning: ${esc(c.d)}</p>`,syn:`<p>Which word is closest in meaning to</p><div class="hw">${esc(c.w)}</div><p class="mut">${esc(c.d)}</p>`,ant:`<p>Which word is the opposite of</p><div class="hw">${esc(c.w)}</div><p class="mut">${ps(c.p)}</p>`}[q.t];
+    return top+`<div style="margin:20px 0">${head}</div><div class="opts">${q.o.map((o,i)=>`<button data-a="mc" data-i="${i}" ${done?'disabled style="opacity:1"':''} class="${done?(o===q.y?'y':i===q.a?'n':''):''}">${esc(o)}</button>`).join('')}</div>${done?verdict+(q.t==='mc'?'':full(c))+nextB:''}`}
+  if(q.t==='scr')return top+`<div class="card" style="min-height:130px"><div class="d">${esc(c.d)}</div><div class="mut">${ps(c.p)}</div></div><div class="ans">${done?esc(c.w):q.p.map(i=>esc(q.l[i])).join('')||'&nbsp;'}</div>${done?verdict+full(c)+nextB:`<div class="tiles">${q.l.map((l,i)=>`<button data-a="tile" data-i="${i}" ${q.p.includes(i)?'disabled':''}>${esc(l)}</button>`).join('')}</div><div class="row"><button data-a="undo" ${q.p.length?'':'disabled'}>Undo</button><button data-a="dunno">I don't know</button></div>`}`;
+  const g=q.t==='gap'&&gapOf(c,q.x),L_=q.t==='listen';
+  return top+`<div class="card" style="min-height:180px">${L_?`<button class="go" data-a="say" data-k="${esc(c.w)}">Play the word</button>${q.h||done?`<div class="d">${esc(c.d)}</div>`:'<div class="mut">Type the word you hear</div>'}`:`<div class="d">${g?g.h:esc(c.d)}</div>`}<div class="mut">${ps(c.p)}, ${c.w.length} letters${q.h?', starts with “'+esc((g?g.a:c.w)[0])+'”':''}</div>${g?`<div class="mut">Meaning: ${esc(c.d)}</div>`:''}</div>
+  ${done?`<p><b>${q.r?'Correct.':'The answer is'} ${q.r?'':esc(g?g.a:c.w)}</b>${q.r||!q.a?'':' <span class="mut">You wrote “'+esc(q.a)+'”.</span>'}</p>${full(c)}${nextB}`:`<form data-f="ans"><input id="an" aria-label="Your answer" placeholder="Type the ${g?'missing ':''}word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="row" style="margin-top:12px"><button class="go">Check</button><button type="button" data-a="hint" ${q.h?'disabled':''}>Hint</button><button type="button" data-a="dunno">I don't know</button></div></form>`}`}
+function vEnd(){const n=S.m==='speed'?S.n:S.n,ok=S.m==='speed'?S.right:S.n-S.miss.length;return `<div class="big" style="margin-top:10px">${ok} of ${n}</div><p style="font-size:20px;margin:6px 0 18px">${S.m==='speed'?'right in 60 seconds':S.m==='lesson'?'right first time. This lesson is now in your daily revision.':'right first time'}</p>${S.miss.length?`<h2>Look at these again</h2>${S.miss.filter(k=>D.w[k]).map(k=>wr(D.w[k])).join('')}`:''}<div class="row" style="margin-top:20px"><button class="go" data-a="${S.m==='lesson'?'toLearn':'quit'}">${S.m==='lesson'?'Back to lessons':'Done'}</button>${S.m==='lesson'?'':`<button data-a="start" data-m="${S.m}">Play again</button>`}</div>`}
+/* ---------- learn: built-in lessons, and lessons made from the person's own book ---------- */
+const st=k=>{const c=D.w[k];return c&&!c.x_&&!c.q?c:null},bookNames=()=>[...new Set(Object.values(D.w).filter(c=>c.bk&&!c.x_).map(c=>c.bk))].sort();
+const bookKeys=b=>Object.values(D.w).filter(c=>c.bk===b&&!c.x_).sort((x,y)=>x.bo-y.bo).map(c=>c.k);
+const chunk=a=>{const o=[];for(let i=0;i<a.length;i+=10)o.push(a.slice(i,i+10));return o};
+const lrow=(i,t,ks,b)=>{const n=ks.filter(st).length,kn=ks.filter(k=>st(k)?.iv>=KNOWN).length;return `<button data-a="les" data-i="${i}" data-l="${esc(b)}"><span class="no">${i+1}</span><span>${esc(t)}<small>${esc(ks.slice(0,3).join(', '))}…</small></span><em class="tag ${kn===ks.length?'known':''}" style="font-style:normal">${n?kn===ks.length?'known':n===ks.length?'studied':n+' of '+ks.length:'new'}</em></button>`};
+function vLearn(){if(L)return vStudy();if(im)return vImport();const ks=CO.flatMap(c=>c[1].map(w=>w[0])),n=ks.filter(st).length,B=bookNames(),nx=CO.findIndex(c=>c[1].some(w=>!st(w[0])));
+  return `<h2>Learn new words</h2><p class="mut" style="margin:6px 0 14px">Study ten words, then take a short quiz. Learned words are revised separately from the words you search.</p>
+  ${CO.length?`<div class="box"><div class="big">${n} <span style="font-size:22px">of ${ks.length} words</span></div><div class="bar" style="margin:12px 0"><i style="width:${100*n/ks.length}%"></i></div>${nx>=0?`<button class="go" data-a="les" data-i="${nx}" data-l="">Study lesson ${nx+1}: ${esc(CO[nx][0])}</button>`:'<p>Every lesson studied.</p>'}</div>`:'<p class="mut">Loading lessons…</p>'}
+  <h2 style="margin:28px 0 6px">From your own book</h2><p class="mut" style="margin-bottom:12px">Using Word Smart or another vocabulary book? Paste its words and they become lessons here, with meanings, sentences and quizzes.</p>
+  ${B.map(b=>`<div class="row sp" style="margin:14px 0 8px"><strong>${esc(b)}</strong><button class="lk" data-a="rmb" data-l="${esc(b)}">Remove</button></div><div class="ls">${chunk(bookKeys(b)).map((k,i)=>lrow(i,'Lesson '+(i+1),k,b)).join('')}</div>`).join('')}
+  <button class="${B.length?'':'go'}" data-a="im" style="margin-top:12px">Add words from a book</button>
+  <h2 style="margin:32px 0 12px">Word power, 20 lessons</h2><div class="ls">${CO.map((c,i)=>lrow(i,c[0],c[1].map(w=>w[0]),'')).join('')}</div>`}
+function vImport(){return `<button class="lk" data-a="imx">Back to lessons</button><h2>Add words from your book</h2>${im.f?`<p style="margin:10px 0">${im.f.length?`Found ${pl(im.f.length,'word')}. Tap any you do not want.`:'None of those words is in the dictionary.'}</p><div class="row">${im.f.map((k,i)=>`<button data-a="imt" data-i="${i}" aria-pressed="${!im.off.includes(i)}" style="${im.off.includes(i)?'opacity:.4;text-decoration:line-through':''}">${esc(k)}</button>`).join('')}</div>${im.no.length?`<p class="mut" style="margin-top:14px">Not found: ${esc(im.no.slice(0,30).join(', '))}</p>`:''}<div class="row" style="margin-top:18px"><button class="go" data-a="imok" ${im.f.length>im.off.length?'':'disabled'}>Make lessons from ${im.f.length-im.off.length}</button><button data-a="im">Change the list</button></div>`
+  :`<form data-f="im" style="margin-top:12px"><label for="in">Name of the book or list</label><input id="in" maxlength="40" value="${esc(im.n)}"><label for="it" style="display:block;margin-top:14px">Words, one per line or separated by commas</label><textarea id="it" rows="9" placeholder="tenacious&#10;lucid&#10;mitigate" autocapitalize="none" spellcheck="false">${esc(im.t)}</textarea><p class="mut" style="margin:8px 0 14px">On iPhone you can scan a printed list: tap inside the box, then choose Scan Text. If a line also holds a definition, only its first word is used.</p><button class="go" id="ib">Find these words</button></form>`}`}
+async function study(b,i){L={b,i,at:0,c:null};draw();scrollTo(0,0);const my=L;try{await course.catch(()=>{});const src=b?chunk(bookKeys(b))[i].map(k=>[k]):CO[i][1];
+  const cs=await Promise.all(src.map(async w=>{const e=await entry(w[0]);return w[1]?ccard(w,e):{...card(w[0],e,0)}}));if(L===my){L.c=cs;draw()}}catch(e){if(L===my){L=null;draw();toast('That lesson did not load. Check your connection.')}}}
+function vStudy(){if(!L.c)return '<p class="mut">Opening the lesson…</p>';const c=L.c[L.at],n=L.c.length;return `<div class="row sp"><button class="lk" data-a="toLearn">Close</button><span class="mut">${esc(L.b||CO[L.i][0])} · ${L.at+1} of ${n}</span></div><div class="bar"><i style="width:${100*(L.at+1)/n}%"></i></div>
+  <div class="hw" style="margin-top:20px">${esc(c.w)}</div><div class="row" style="margin:8px 0">${ipaOf(c.i)?`<span class="ipa">/${esc(ipaOf(c.i))}/</span>`:''}${spk(c.w)}</div><div class="pos" style="margin-top:8px">${ps(c.p)}</div><p style="font-size:22px;line-height:1.35">${esc(c.d)}</p>
+  ${c.xs.slice(0,3).map(x=>`<div class="s"><p>${mk(x)}</p></div>`).join('')}${c.s.length?`<p class="ws" style="margin-top:12px">Similar: ${esc(c.s.join(', '))}</p>`:''}${c.an.length?`<p class="ws">Opposite: ${esc(c.an.join(', '))}</p>`:''}
+  <div class="row" style="margin-top:22px;flex-wrap:nowrap"><button data-a="lp" ${L.at?'':'disabled'}>Back</button>${L.at<n-1?'<button class="go" data-a="ln" style="flex:1">Next word</button>':'<button class="go" data-a="lq" style="flex:1">Start the quiz</button>'}</div>`}
+function lessonQuiz(){const ks=L.c.map(c=>c.k);for(const c of L.c){const o=st(c.k);if(!o)put(c.k,c,{t:'c',q:0,due:Date.now(),a:Date.now()})}S={m:'lesson',q:[...shuf(ks),...shuf(ks)],i:0,n:ks.length,miss:[],re:{},c:null};L=null;go2()}
+async function findWords(n,t){im={n,t};$('#ib').disabled=true;$('#ib').textContent='Looking them up…';const f=[],no=[];
+  for(const raw of t.split(/[\n,;]+/).slice(0,3000)){let x=raw.toLowerCase().replace(/[’]/g,"'").replace(/^[^a-z]+/,'').trim();if(!x)continue;const a=x.split(/\s*[(:=–—/\[]|\s-\s/)[0].replace(/[^a-z' \-].*$/,'').trim();let k=null;
+    for(const y of [a,a.split(' ')[0]]){if(!y)continue;if(await entry(y)){k=y;break}for(const b of bases(y))if(await entry(b)){k=b;break}if(k)break}
+    if(k&&k.length>1){if(!f.includes(k))f.push(k)}else no.push(raw.trim())}
+  if(!im)return;im.f=f;im.no=no;im.off=[];draw();scrollTo(0,0)}
+async function makeBook(){const b=im.n||'My book',ks=im.f.filter((k,i)=>!im.off.includes(i));let o=bookKeys(b).length;for(const k of ks){if(D.w[k]&&!D.w[k].x_){if(D.w[k].bk!==b){D.w[k].bk=b;D.w[k].bo=o++;save(k)}continue}const e=await entry(k);if(e)put(k,card(k,e,0),{t:'c',q:1,bk:b,bo:o++})}im=null;draw();scrollTo(0,0);toast('Lessons ready')}
+/* ---------- progress ---------- */
+function vProg(){const a=all(),n=s=>a.filter(c=>stage(c)===s).length,ok=a.reduce((t,c)=>t+c.ok,0),no=a.reduce((t,c)=>t+c.no,0);
+  const ds=[...Array(14)].map((_,i)=>{const t=new Date();t.setHours(12);t.setDate(t.getDate()-13+i);return[t,(D.log[dk(+t)]||[0])[0]]}),mx=Math.max(1,...ds.map(d=>d[1]));
+  let str=0;for(let t=new Date(),f=1;;f=0){t.setHours(12);if((D.log[dk(+t)]||[0])[0])str++;else if(!f)break;t.setDate(t.getDate()-1)}
+  const hard=a.filter(c=>c.no>1).sort((x,y)=>y.no-x.no).slice(0,8);
+  return `<h2>${a.length?`You know ${n('known')} of ${pl(a.length,'word')}`:'Your progress starts with your first word'}</h2>
+  <div class="box st"><div><b>${n('new')}</b>new</div><div><b>${n('learning')}</b>learning</div><div><b>${n('known')}</b>known</div></div><p class="mut">“Known” means you remembered it and its next revision is at least ${KNOWN} days later. You have ${mine().length} from searching and ${a.length-mine().length} from the Learn section.</p>
+  <div class="st" style="margin:22px 0"><div><b>${ok+no?Math.round(100*ok/(ok+no))+'%':'–'}</b>answers right</div><div><b>${str}</b>${str===1?'day':'days'} in a row</div><div><b>${a.filter(isDue).length}</b>due now</div></div>
+  <h2>Answers in the last 14 days</h2><div class="days" role="img" aria-label="Answers per day, most in one day ${Math.max(...ds.map(d=>d[1]))}">${ds.map(([t,v])=>`<div>${v||''}<i style="height:${v/mx*76}px"></i>${t.getDate()}</div>`).join('')}</div>
+  <h2 style="margin-top:30px">Words you keep missing</h2>${hard.length?hard.map(c=>`<div class="w"><button data-a="go" data-k="${esc(c.k)}"><strong>${esc(c.w)}</strong><span>${esc(c.d)}</span></button><em class="tag" style="font-style:normal">missed ${c.no}×</em></div>`).join(''):'<p class="mut">None so far. A word appears here once you miss it twice.</p>'}
+  <h2 style="margin-top:30px">Backup</h2><p class="mut" style="margin:6px 0 10px">${esc(sync)}</p><div class="row"><button data-a="copy">Copy backup</button><button data-a="rs">Restore</button></div><div id="bk"></div>
+  <p class="mut" style="margin-top:30px;font-size:15px">Definitions: Open English WordNet 2025 and 2022 (CC BY 4.0), derived from Princeton WordNet; Wiktionary contributors, via Langle, and Wordset (CC BY-SA 4.0); Webster's 1913. Sentences: Tatoeba contributors (CC BY 2.0), some names changed, and WordNet. Related words: Moby Thesaurus. IPA: ipa-dict (MIT) and Open English WordNet. Lessons were written for this app. Audio is your device's own voice.</p>`}
+/* ---------- drawing and events ---------- */
+const nav=()=>{const d=all().filter(isDue).length;$('#n').innerHTML=[['look','Look up'],['words','Words'],['learn','Learn'],['practise','Practise'],['progress','Progress']].map(([k,t])=>`<button data-a="tab" data-k="${k}" ${k===tab?'aria-current="page"':''}>${t}${k==='practise'&&d?' <b>'+d+'</b>':''}</button>`).join('')};
+function draw(){V.innerHTML={look:vLook,words:vWords,learn:vLearn,practise:vPrac,progress:vProg}[tab]();if(tab==='words'){$('#so')&&($('#so').value=sort);fillW()}nav();$('#nx')?.focus({preventScroll:true})}
+function answer(v){const c=D.w[S.c.k],g=S.c.t==='gap'?gapOf(c,S.c.x):null,n=s=>s.trim().toLowerCase().replace(/[’]/g,"'");S.c.a=v;S.c.r=!!v&&(n(v)===n(c.w)||n(v)===c.k||(g&&n(v)===g.a));grade(c,S.c.r?(S.c.h?1:2):0);draw()}
+const A={tab:d=>{if(d.k===tab&&d.k==='learn'){L=null;im=null}tab=d.k;if(!cur?.e){cur=null;Q.value=""}if(S?.end)S=null;draw();scrollTo(0,0)},look:d=>look(d.k,true),go:d=>look(d.k,false),back:()=>look(back.pop(),false,true),say:d=>say(d.k),uk:()=>{D.uk=!D.uk;keep();draw()},
+  add:d=>{add(cur.k,cur.e,+d.i);draw();toast('Saved')},rm:d=>{const c=D.w[d.k];D.w[d.k]={...c,x_:1};save(d.k);if(cur)cur.fresh=false;draw();toast('Removed. Save it again to get your progress back.')},
+  tl:d=>{const c=D.w[d.k],l=c.l||[];c.l=l.includes(d.l)?l.filter(x=>x!==d.l):[...l,d.l];save(d.k);draw()},lf:d=>{lf=d.l;draw()},sc:d=>{scope=d.l;draw()},start:d=>start(d.m),quit:()=>{S=null;draw()},toLearn:()=>{S=null;L=null;tab='learn';draw();scrollTo(0,0)},les:d=>study(d.l,+d.i),lp:()=>{L.at--;draw();scrollTo(0,0)},ln:()=>{L.at++;draw();scrollTo(0,0)},lq:lessonQuiz,
+  im:()=>{im={n:im?.n||'Word Smart',t:im?.t||''};draw()},imx:()=>{im=null;draw()},imt:d=>{const i=+d.i;im.off=im.off.includes(i)?im.off.filter(x=>x!==i):[...im.off,i];draw()},imok:makeBook,rmb:d=>{for(const k of bookKeys(d.l)){const c=D.w[k];if(c.q)D.w[k]={...c,x_:1,bk:''};else c.bk='';save(k)}draw();toast('Book removed. Words you studied stay in your list.')},
+  tile:d=>{const q=S.c;q.p.push(+d.i);if(q.p.length===q.l.length)answer(q.p.map(i=>q.l[i]).join(''));else draw()},undo:()=>{S.c.p.pop();draw()},
+  tf:d=>{const q=S.c,c=D.w[q.k],ok=(d.g==='1')===q.z;S.n++;if(ok)S.right++;grade(c,ok?2:0,true);S.say=ok?'':c.w+' means: '+c.d;S.i++;next()},
+  flip:()=>{S.c.f=1;draw()},fl:d=>{grade(D.w[S.c.k],+d.g);S.i++;next()},next:()=>{S.i++;next()},mc:d=>{const c=D.w[S.c.k];S.c.a=+d.i;S.c.r=S.c.o[+d.i]===S.c.y;grade(c,S.c.r?2:0);draw()},
+  hint:()=>{const v=$('#an').value;S.c.h=1;draw();$('#an').value=v;$('#an').focus()},dunno:()=>answer(''),
+  ml:d=>{S.c.sel=d.k;draw()},mr:d=>{const q=S.c;if(!q.sel)return toast('Pick a word on the left first.');const ok=q.sel===d.k||D.w[q.sel].d===D.w[d.k].d,c=D.w[q.sel];if(ok){q.done.push(q.sel);if(!q.bad[q.sel])grade(c,2);q.sel=null;if(q.done.length===q.l.length){S.i=S.q.length;S.end=1}}else{if(!q.bad[q.sel]){q.bad[q.sel]=1;grade(c,0)}toast('Not a match. Try another meaning.')}draw()},
+  copy:async()=>{const t=JSON.stringify({w:D.w,log:D.log});try{await navigator.clipboard.writeText(t);toast('Backup copied. Paste it into Notes to keep it.')}catch(e){$('#bk').innerHTML='<textarea id="bo" rows="4" readonly aria-label="Backup text"></textarea>';$('#bo').value=t;$('#bo').select()}},
+  rs:()=>{$('#bk').innerHTML='<form data-f="rs" style="margin-top:10px"><textarea id="bi" rows="4" placeholder="Paste your backup here" aria-label="Backup to restore"></textarea><button class="go" style="margin-top:8px">Restore words</button></form>';$('#bi').focus()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='f')return look(Q.value,true);const t=f.dataset.f;
+  if(t==='ans'){if($('#an').value.trim())answer($('#an').value)}
+  if(t==='im'){if($('#it').value.trim())findWords($('#in').value.trim()||'My book',$('#it').value).catch(()=>{im=null;draw();toast('The dictionary did not load. Check your connection.')})}
+  if(t==='nl'){const v=$('#nl').value.trim();if(v&&v[0]!=='@'){const c=D.w[f.dataset.k];c.l=[...new Set([...(c.l||[]),v])];save(c.k);draw()}}
+  if(t==='rs'){try{const x=JSON.parse($('#bi').value);let n=0;for(const k in x.w){const c=x.w[k];if(c&&c.k===k&&typeof c.d==='string'&&typeof c.w==='string'&&typeof c.p==='string'&&Array.isArray(c.i)&&(!D.w[k]||c.u>D.w[k].u)){for(const f of['xs','s','an','rl'])c[f]=Array.isArray(c[f])?c[f].map(String):[];for(const f of['due','iv','r','ok','no','a'])c[f]=+c[f]||0;c.e=+c.e||2.5;c.l=Array.isArray(c.l)?c.l.map(String):[];D.w[k]=c;dirty.add(k);n++}}mergeLog(x.log);save('#log');draw();upgrade();toast(pl(n,'word')+' restored')}catch(e){toast('That text is not a Word keeper backup.')}}});
+Q.addEventListener('input',()=>{tab='look';if(S?.end)S=null;L=null;im=null;cur=null;run++;suggest();nav()});
+document.addEventListener('input',e=>{if(e.target.id==='wf'){wf=e.target.value;fillW()}});
+document.addEventListener('change',e=>{if(e.target.id==='au'){D.auto=e.target.checked;keep()}if(e.target.id==='so'){sort=e.target.value;fillW()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keep();flush()}else if(tab!=='practise'||!S)nav()});
+const go=h=>{if(h?.tab){tab=h.tab;S=h.S;scope=h.scope||'';if(h.L){study(h.L[0],h.L[1]);if(L)L.at=h.L[2]}im=h.im||null;if(S?.m==='speed')S=null}draw();boot.then(upgrade).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});if(h?.cur&&tab==='look')look(h.cur,false);connect();
+  const w=TRY[Math.floor((new Date(dk()+'T12:00')-0)/DAY)%TRY.length];entry(w).then(e=>{wotd=e;if(tab==='look'&&!cur&&!Q.value)draw()}).catch(()=>{})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,S,scope,im,L:L&&[L.b,L.i,L.at],cur:cur?.e?cur.k:null}));if(hot?.ready)hot.ready(go);else go(hot?.data);
+if(!window.claude&&'serviceWorker'in navigator&&/^https?:/.test(location.protocol)&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>

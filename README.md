@@ -1,0 +1,26 @@
+# Word keeper
+
+A free English-to-English dictionary (277,914 entries) with quizzes on your own words and a Learn section. Plain HTML and JavaScript: no build step, server or API key.
+
+## Put it on your iPhone, free, using only the phone
+1. In the Files app, tap `word-keeper.zip` to unzip it.
+2. In Safari, sign in at github.com and create a new **public** repository called `word-keeper`.
+3. On the new repository's page tap "uploading an existing file", then "choose your files". Open the unzipped folder, select every file, and wait for the uploads to finish. Tap "Commit changes".
+4. Open Settings, then Pages. Under Branch choose `main` and `/ (root)`, then Save. Wait about two minutes.
+5. Open `https://YOUR-USERNAME.github.io/word-keeper/` in Safari. Tap Share, then Add to Home Screen.
+6. Open it from the Home Screen once and leave it open for a few minutes on Wi-Fi. It saves the dictionary (about 64 MB) for offline use.
+
+Your words stay on that phone. Use Progress > Copy backup now and then. To bring words from the Claude version, copy a backup there and restore it here.
+
+## Run it on a computer
+`python3 -m http.server` in this folder, then open http://localhost:8000
+
+## Data and licences
+- Open English WordNet 2025 and English WordNet 2022, CC BY 4.0, derived from Princeton WordNet (LICENSE-WordNet.txt)
+- English Wiktionary (en.wiktionary.org) contributors, CC BY-SA 4.0, through kaikki.org and the @langle/en-defs package; entries were selected and shortened
+- Wordset dictionary, CC BY-SA 4.0
+- Webster's Unabridged Dictionary, 1913, public domain (used only for words missing elsewhere)
+- Sentences from Tatoeba (tatoeba.org) contributors, CC BY 2.0. Repeated names were changed.
+- Moby Thesaurus, public domain
+- IPA from open-dict-data/ipa-dict, MIT
+- The Word power lessons and about 160 modern or basic entries were written for this app.

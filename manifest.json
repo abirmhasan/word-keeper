@@ -1,0 +1,1 @@
+{"name": "Word keeper", "short_name": "Word keeper", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#cf2a27", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

@@ -1,0 +1,8 @@
+// Saves the whole dictionary on the phone, so the app opens with no connection.
+const C='wk-4',F=['./','manifest.json','icon.png','index.json','words.txt','pool.json','course.json'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim().then(async()=>{for(const k of await caches.keys())if(k.startsWith('wk-')&&k!==C)await caches.delete(k);const c=await caches.open(C),n=(await (await c.match('index.json')).json()).b.length;
+  for(let i=0;i<n;i++){const u='d'+i+'.json';if(!await c.match(u))await c.add(u).catch(()=>{})}})));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const page=e.request.mode==='navigate';
+  e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(page?'./':e.request);if(h&&!page)return h;
+    try{const r=await fetch(e.request);if(r.ok||r.type==='opaque')c.put(page?'./':e.request,r.clone());return r}catch(x){if(h)return h;throw x}})())});
