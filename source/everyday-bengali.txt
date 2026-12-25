@@ -1,0 +1,1348 @@
+to|prep:দিকে, প্রতি, কাছে, -কে
+a|det:একটি, একজন
+an|det:একটি, একজন
+in|prep:মধ্যে, ভিতরে, -এ
+that|det:ওই, সেই;pron:ওটা, সেটা;conj:যে
+for|prep:জন্য, উদ্দেশ্যে, ধরে (সময়)
+you|pron:তুমি, আপনি, তোমরা, আপনারা, তুই
+it|pron:এটা, এটি, ওটা
+on|prep:উপরে, -এ
+with|prep:সঙ্গে, দিয়ে
+as|conj:যেহেতু, যেমন, যখন;prep:হিসেবে
+he|pron:সে, তিনি (পুরুষ)
+by|prep:দ্বারা, পাশে, মধ্যে (সময়)
+from|prep:থেকে, হতে
+they|pron:তারা, তাঁরা
+one|num:এক, একটি
+if|conj:যদি, কিনা
+just|r:শুধু, ঠিক, এইমাত্র;a:ন্যায্য, ন্যায়সঙ্গত
+about|prep:সম্পর্কে, নিয়ে;r:প্রায়
+up|r:উপরে, উপরের দিকে
+out|r:বাইরে
+no|r:না;det:কোনো নয়
+do|v:করা
+which|det:কোন;pron:যা, যেটি
+her|pron:তাকে (নারী);det:তার (নারী)
+time|n:সময়, বার, দফা
+get|v:পাওয়া, আনা, হওয়া
+she|pron:সে, তিনি (নারী)
+people|n:মানুষ, লোকজন, জনগণ
+new|a:নতুন
+some|det:কিছু, কয়েকটি
+now|r:এখন
+other|a:অন্য, অন্যান্য
+only|r:শুধু, কেবল, মাত্র;a:একমাত্র
+good|a:ভালো, উপকারী;n:মঙ্গল, কল্যাণ
+first|a:প্রথম;r:প্রথমে
+after|prep:পরে
+know|v:জানা, চেনা
+over|prep:উপরে, ওপর দিয়ে;a:শেষ, সমাপ্ত
+make|v:তৈরি করা, বানানো, বাধ্য করা
+these|det:এই, এগুলো
+those|det:ওই, সেগুলো
+well|r:ভালোভাবে;a:সুস্থ;n:কুয়া, কূপ
+go|v:যাওয়া
+because|conj:কারণ, কেননা
+way|n:পথ, রাস্তা, উপায়
+most|r:সবচেয়ে;a:বেশির ভাগ, অধিকাংশ
+should|v:উচিত
+even|r:এমনকি, আরও;a:সমান, জোড় (সংখ্যা)
+year|n:বছর
+right|a:সঠিক, ডান;n:অধিকার, ডান দিক
+too|r:-ও, অতিরিক্ত, খুব বেশি
+before|prep:আগে, পূর্বে
+still|r:এখনও, তবুও;a:স্থির, নিশ্চল
+never|r:কখনও না
+world|n:পৃথিবী, বিশ্ব, জগৎ
+life|n:জীবন, প্রাণ
+through|prep:মধ্য দিয়ে, মাধ্যমে
+last|a:শেষ, গত;v:টিকে থাকা, স্থায়ী হওয়া
+best|a:সবচেয়ে ভালো, সেরা
+man|n:পুরুষ, মানুষ
+love|n:ভালোবাসা, প্রেম;v:ভালোবাসা
+look|v:তাকানো, দেখা, মনে হওয়া;n:চাহনি, চেহারা
+long|a:দীর্ঘ, লম্বা;r:অনেকক্ষণ, দীর্ঘদিন
+every|det:প্রতিটি, প্রত্যেক
+both|det:উভয়, দুজনই, দুটোই
+three|num:তিন
+state|n:রাষ্ট্র, রাজ্য, অবস্থা;v:বলা, জানানো
+part|n:অংশ, ভূমিকা
+around|prep:চারপাশে, আশেপাশে;r:প্রায়
+find|v:খুঁজে পাওয়া, বুঝতে পারা
+better|a:আরও ভালো
+always|r:সবসময়, সর্বদা
+old|a:পুরোনো, বৃদ্ধ, বয়স্ক
+little|a:ছোট, সামান্য;r:একটু
+high|a:উঁচু, উচ্চ
+help|v:সাহায্য করা;n:সাহায্য
+own|a:নিজের, নিজস্ব;v:মালিক হওয়া
+during|prep:চলাকালে, সময়ে
+school|n:স্কুল, বিদ্যালয়
+house|n:বাড়ি, ঘর
+next|a:পরবর্তী, আগামী
+each|det:প্রত্যেক, প্রতিটি
+end|n:শেষ, প্রান্ত, উদ্দেশ্য;v:শেষ করা, শেষ হওয়া
+team|n:দল
+sure|a:নিশ্চিত;r:অবশ্যই
+please|r:দয়া করে, অনুগ্রহ করে;v:খুশি করা
+family|n:পরিবার
+someone|pron:কেউ একজন
+night|n:রাত
+lot|n:অনেক, প্রচুর, ভাগ্য
+few|det:অল্প কয়েকটি, খুব কম
+set|v:স্থাপন করা, রাখা, ঠিক করা;n:সেট, একগুচ্ছ;a:নির্ধারিত
+however|r:তবে, যাহোক, যতই
+done|a:সম্পন্ন, শেষ
+top|n:চূড়া, উপরিভাগ;a:শীর্ষ, সেরা
+public|a:সর্বজনীন, সরকারি;n:জনগণ
+group|n:দল, গোষ্ঠী
+government|n:সরকার
+system|n:ব্যবস্থা, পদ্ধতি
+start|v:শুরু করা, শুরু হওয়া;n:শুরু, আরম্ভ
+care|n:যত্ন, সেবা;v:যত্ন নেওয়া, পরোয়া করা
+nothing|pron:কিছুই না
+case|n:ঘটনা, ক্ষেত্র, মামলা, বাক্স
+making|n:তৈরি করা, নির্মাণ
+full|a:পূর্ণ, ভরা
+enough|det:যথেষ্ট
+support|v:সমর্থন করা, সাহায্য করা;n:সমর্থন, সহায়তা
+hard|a:শক্ত, কঠিন;r:কঠোরভাবে, জোরে
+stop|v:থামা, থামানো, বন্ধ করা;n:বিরতি, থামার জায়গা
+power|n:ক্ষমতা, শক্তি
+music|n:সংগীত, গান-বাজনা
+white|a:সাদা;n:সাদা রং
+believe|v:বিশ্বাস করা, মনে করা
+yes|inte:হ্যাঁ
+side|n:পাশ, দিক, পক্ষ
+job|n:চাকরি, কাজ
+far|a:দূরের;r:দূরে, অনেক বেশি
+service|n:সেবা, চাকরি
+run|v:দৌড়ানো, চালানো, পরিচালনা করা;n:দৌড়
+shit|n:মল, পায়খানা;inte:ধুর (অশালীন)
+season|n:ঋতু, মৌসুম
+open|a:খোলা, উন্মুক্ত;v:খোলা
+general|a:সাধারণ;n:সেনাপতি, জেনারেল
+whole|a:সম্পূর্ণ, পুরো
+together|r:একসঙ্গে, একত্রে
+law|n:আইন, নিয়ম
+following|a:নিম্নলিখিত, পরবর্তী;prep:পরে, অনুসরণে
+area|n:এলাকা, ক্ষেত্রফল
+per|prep:প্রতি
+car|n:গাড়ি
+within|prep:মধ্যে, ভিতরে
+hope|n:আশা;v:আশা করা
+health|n:স্বাস্থ্য
+young|a:তরুণ, অল্পবয়স্ক
+thanks|n:ধন্যবাদ
+post|n:পদ, খুঁটি, ডাক;v:ডাকে পাঠানো, (অনলাইনে) প্রকাশ করা
+oh|inte:ওহ, আহা
+local|a:স্থানীয়
+early|a:আগের দিকের, প্রারম্ভিক;r:তাড়াতাড়ি, আগেভাগে
+book|n:বই;v:আগাম সংরক্ষণ করা
+able|a:সক্ষম, সমর্থ
+talk|v:কথা বলা;n:কথাবার্তা, আলোচনা
+level|n:স্তর, মাত্রা;a:সমতল
+half|n:অর্ধেক;a:আধা
+fact|n:সত্য ঘটনা, তথ্য
+problem|n:সমস্যা
+pay|v:টাকা দেওয়া, পরিশোধ করা;n:বেতন, মজুরি
+guy|n:লোক, ছেলে
+food|n:খাবার, খাদ্য
+death|n:মৃত্যু
+coming|a:আসন্ন, আগামী;n:আগমন
+win|v:জেতা, জয়ী হওয়া;n:জয়
+university|n:বিশ্ববিদ্যালয়
+taking|n:গ্রহণ, নেওয়া
+several|det:কয়েকটি, বেশ কিছু
+room|n:ঘর, কক্ষ, জায়গা
+lost|a:হারানো, পথহারা
+fuck|v:যৌনসঙ্গম করা (অশালীন)
+anyone|pron:যে কেউ, কেউ
+understand|v:বোঝা, বুঝতে পারা
+saying|n:প্রবাদ, প্রচলিত কথা
+friend|n:বন্ধু
+idea|n:ধারণা, ভাবনা
+close|v:বন্ধ করা;a:কাছের, ঘনিষ্ঠ
+class|n:শ্রেণি, ক্লাস
+series|n:ধারাবাহিক, সিরিজ, সারি
+question|n:প্রশ্ন;v:প্রশ্ন করা
+move|v:নড়া, সরানো, স্থান বদলানো;n:পদক্ষেপ, চাল
+human|n:মানুষ;a:মানবিক, মানুষের
+happy|a:সুখী, খুশি
+late|a:দেরি, বিলম্বিত, প্রয়াত;r:দেরিতে
+ask|v:জিজ্ঞাসা করা, চাওয়া
+stay|v:থাকা, অবস্থান করা
+police|n:পুলিশ
+morning|n:সকাল
+light|n:আলো;a:হালকা, উজ্জ্বল;v:জ্বালানো
+turn|v:ঘোরা, ঘোরানো;n:পালা, মোড়
+third|a:তৃতীয়
+red|a:লাল;n:লাল রং
+age|n:বয়স, যুগ
+heart|n:হৃদয়, হৃৎপিণ্ড
+form|n:রূপ, আকার, ফরম;v:গঠন করা
+among|prep:মধ্যে, মাঝে
+living|a:জীবিত, জীবন্ত;n:জীবিকা
+fun|n:মজা, আনন্দ;a:মজার
+act|n:কাজ, আইন, (নাটকের) অঙ্ক;v:কাজ করা, অভিনয় করা
+quite|r:বেশ, পুরোপুরি
+near|prep:কাছে, নিকটে;a:কাছের
+front|n:সামনের দিক;a:সামনের
+final|a:শেষ, চূড়ান্ত;n:চূড়ান্ত খেলা, ফাইনাল
+education|n:শিক্ষা
+meet|v:দেখা করা, সাক্ষাৎ করা
+current|a:বর্তমান, চলতি;n:স্রোত, বিদ্যুৎপ্রবাহ
+study|v:পড়াশোনা করা, অধ্যয়ন করা;n:অধ্যয়ন, গবেষণা
+self|n:নিজ, আত্ম
+month|n:মাস
+action|n:কাজ, পদক্ষেপ
+mother|n:মা
+cost|n:খরচ, মূল্য;v:দাম হওয়া, খরচ হওয়া
+board|n:তক্তা, বোর্ড, পর্ষদ;v:(যানবাহনে) ওঠা
+wife|n:স্ত্রী, বউ
+rest|n:বিশ্রাম, বাকি অংশ;v:বিশ্রাম নেওয়া
+issue|n:বিষয়, সমস্যা, সংখ্যা (পত্রিকার);v:জারি করা
+sex|n:লিঙ্গ, যৌনসঙ্গম
+project|n:প্রকল্প
+date|n:তারিখ, খেজুর
+beautiful|a:সুন্দর
+military|a:সামরিক;n:সেনাবাহিনী
+likely|a:সম্ভাব্য;r:সম্ভবত
+common|a:সাধারণ, প্রচলিত, অভিন্ন
+view|n:দৃশ্য, মতামত;v:দেখা
+star|n:তারা, তারকা
+sense|n:বোধ, ইন্দ্রিয়, অর্থ;v:অনুভব করা
+return|v:ফেরা, ফেরত দেওয়া;n:প্রত্যাবর্তন
+private|a:ব্যক্তিগত, বেসরকারি
+player|n:খেলোয়াড়
+hold|v:ধরা, ধরে রাখা
+dead|a:মৃত
+wish|n:ইচ্ছা, কামনা;v:ইচ্ছা করা, কামনা করা
+training|n:প্রশিক্ষণ
+sorry|a:দুঃখিত
+present|a:বর্তমান, উপস্থিত;n:উপহার;v:উপস্থাপন করা
+higher|a:উচ্চতর, আরও উঁচু
+break|v:ভাঙা;n:বিরতি
+society|n:সমাজ, সমিতি
+king|n:রাজা
+guess|v:অনুমান করা;n:অনুমান, আন্দাজ
+gold|n:সোনা, স্বর্ণ
+boy|n:ছেলে, বালক
+worth|n:মূল্য;a:মূল্যবান, যোগ্য
+performance|n:কর্মদক্ষতা, পরিবেশনা
+alone|a:একা;r:একা একা
+usually|r:সাধারণত
+source|n:উৎস
+meeting|n:সভা, বৈঠক
+ground|n:মাটি, ভূমি, মাঠ
+exactly|r:ঠিক, হুবহু
+cool|a:শীতল, ঠান্ডা, দারুণ
+stuff|n:জিনিসপত্র;v:ঠেসে ভরা
+rate|n:হার, দর
+production|n:উৎপাদন, প্রযোজনা
+official|a:সরকারি, আনুষ্ঠানিক;n:কর্মকর্তা
+step|n:পদক্ষেপ, ধাপ;v:পা ফেলা
+model|n:নমুনা, মডেল, আদর্শ
+green|a:সবুজ
+feeling|n:অনুভূতি
+quality|n:গুণ, গুণমান
+property|n:সম্পত্তি, বৈশিষ্ট্য
+natural|a:প্রাকৃতিক, স্বাভাবিক
+send|v:পাঠানো
+hell|n:নরক, জাহান্নাম
+economic|a:অর্থনৈতিক
+dog|n:কুকুর
+complete|a:সম্পূর্ণ;v:সম্পূর্ণ করা, শেষ করা
+situation|n:পরিস্থিতি
+decision|n:সিদ্ধান্ত
+article|n:প্রবন্ধ, নিবন্ধ, জিনিস
+union|n:মিলন, সংঘ, ইউনিয়ন
+simply|r:শুধু, সহজভাবে
+sign|n:চিহ্ন, লক্ষণ, ইশারা;v:স্বাক্ষর করা
+race|n:জাতি, দৌড় প্রতিযোগিতা
+pick|v:বেছে নেওয়া, তোলা
+election|n:নির্বাচন
+currently|r:বর্তমানে, এখন
+choice|n:পছন্দ, বাছাই
+writing|n:লেখা, লিখন
+safe|a:নিরাপদ;n:সিন্দুক
+daughter|n:মেয়ে, কন্যা
+daily|a:দৈনিক;r:প্রতিদিন
+crazy|a:পাগল
+bed|n:বিছানা
+army|n:সেনাবাহিনী
+truth|n:সত্য
+table|n:টেবিল, সারণি
+offer|v:প্রস্তাব দেওয়া, দিতে চাওয়া;n:প্রস্তাব
+mark|n:চিহ্ন, দাগ, নম্বর;v:চিহ্নিত করা
+recent|a:সাম্প্রতিক
+minister|n:মন্ত্রী
+standard|n:মান, আদর্শ;a:আদর্শ, প্রমিত
+officer|n:কর্মকর্তা
+growth|n:বৃদ্ধি, বিকাশ
+culture|n:সংস্কৃতি
+student|n:শিক্ষার্থী, ছাত্র
+store|n:দোকান, ভান্ডার;v:জমা রাখা, সংরক্ষণ করা
+recently|r:সম্প্রতি
+conference|n:সম্মেলন
+association|n:সমিতি, সংঘ, সম্পর্ক
+travel|v:ভ্রমণ করা;n:ভ্রমণ
+quickly|r:দ্রুত, তাড়াতাড়ি
+previous|a:আগের, পূর্ববর্তী
+particular|a:বিশেষ, নির্দিষ্ট
+leading|a:প্রধান, নেতৃস্থানীয়
+individual|n:ব্যক্তি;a:ব্যক্তিগত, স্বতন্ত্র
+hi|inte:হাই, ওহে
+female|a:স্ত্রী, নারী;n:নারী, স্ত্রী প্রাণী
+certainly|r:নিশ্চয়ই, অবশ্যই
+campaign|n:প্রচারাভিযান;v:প্রচার চালানো
+beginning|n:শুরু, সূচনা
+welcome|inte:স্বাগতম;v:স্বাগত জানানো
+sell|v:বিক্রি করা, বেচা
+quick|a:দ্রুত, চটপটে
+immediately|r:সঙ্গে সঙ্গে, অবিলম্বে
+additional|a:অতিরিক্ত, বাড়তি
+sun|n:সূর্য
+statement|n:বিবৃতি, বক্তব্য
+spend|v:খরচ করা, কাটানো (সময়)
+justice|n:ন্যায়বিচার
+knowledge|n:জ্ঞান
+ability|n:ক্ষমতা, সামর্থ্য
+sister|n:বোন
+opportunity|n:সুযোগ
+lady|n:ভদ্রমহিলা
+fit|a:উপযুক্ত, সুস্থ;v:মাপমতো হওয়া, মানানো
+stupid|a:বোকা, নির্বোধ
+opinion|n:মতামত
+hurt|v:আঘাত করা, ব্যথা দেওয়া
+independent|a:স্বাধীন
+senior|a:জ্যেষ্ঠ, ঊর্ধ্বতন
+secret|n:গোপন কথা, রহস্য;a:গোপন
+organization|n:সংগঠন, প্রতিষ্ঠান
+effort|n:চেষ্টা, প্রচেষ্টা
+daughter-in-law|n:পুত্রবধূ, ছেলের বউ
+touch|v:ছোঁয়া, স্পর্শ করা;n:স্পর্শ
+dream|n:স্বপ্ন;v:স্বপ্ন দেখা
+notice|n:বিজ্ঞপ্তি, নোটিশ;v:লক্ষ্য করা, খেয়াল করা
+drink|v:পান করা;n:পানীয়
+holding|n:মালিকানাধীন জমি বা সম্পত্তি
+effective|a:কার্যকর
+sick|a:অসুস্থ
+nation|n:জাতি, রাষ্ট্র
+holy|a:পবিত্র
+equipment|n:সরঞ্জাম, যন্ত্রপাতি
+drug|n:ওষুধ, মাদক
+standing|n:মর্যাদা, অবস্থান;a:স্থায়ী, দাঁড়ানো
+queen|n:রানি
+google|v:গুগলে খোঁজা
+flight|n:উড়ান, পলায়ন
+application|n:আবেদন, প্রয়োগ, অ্যাপ
+royal|a:রাজকীয়
+religious|a:ধর্মীয়, ধার্মিক
+protection|n:সুরক্ষা, রক্ষা
+exchange|n:বিনিময়;v:বিনিময় করা
+attempt|n:চেষ্টা;v:চেষ্টা করা
+accept|v:গ্রহণ করা, মেনে নেওয়া
+wedding|n:বিয়ে, বিবাহ অনুষ্ঠান
+smart|a:চটপটে, বুদ্ধিমান, পরিপাটি
+sister-in-law|n:ভাবি, ননদ, শ্যালিকা
+owner|n:মালিক
+mostly|r:বেশির ভাগ, প্রধানত
+count|v:গণনা করা, গোনা;n:গণনা
+brand|n:ব্র্যান্ড, মার্কা
+understanding|n:বোধ, উপলব্ধি, সমঝোতা
+hearing|n:শ্রবণশক্তি, শুনানি
+faith|n:বিশ্বাস, আস্থা
+estate|n:ভূসম্পত্তি, জমিদারি
+soul|n:আত্মা
+spirit|n:আত্মা, মনোবল, চেতনা
+winner|n:বিজয়ী
+wild|a:বন্য, উদ্দাম
+handle|v:সামলানো;n:হাতল
+influence|n:প্রভাব;v:প্রভাবিত করা
+dinner|n:রাতের খাবার
+decide|v:সিদ্ধান্ত নেওয়া
+advantage|n:সুবিধা
+host|n:আয়োজক, নিমন্ত্রণকর্তা;v:আয়োজন করা
+garden|n:বাগান
+dear|a:প্রিয়
+bridge|n:সেতু
+connection|n:সংযোগ, সম্পর্ক
+violence|n:সহিংসতা
+variety|n:বৈচিত্র্য, রকম
+unique|a:অনন্য, অদ্বিতীয়
+surprise|n:বিস্ময়;v:অবাক করা
+guide|n:পথপ্রদর্শক, নির্দেশিকা;v:পথ দেখানো
+existing|a:বিদ্যমান, বর্তমান
+concerned|a:উদ্বিগ্ন, সংশ্লিষ্ট
+beauty|n:সৌন্দর্য
+wine|n:মদ, ওয়াইন
+religion|n:ধর্ম
+parliament|n:সংসদ
+mad|a:পাগল, উন্মত্ত, রাগান্বিত
+presence|n:উপস্থিতি
+exist|v:অস্তিত্ব থাকা, বিদ্যমান থাকা
+excellent|a:চমৎকার, উৎকৃষ্ট
+description|n:বর্ণনা, বিবরণ
+useful|a:উপকারী, কাজের
+massive|a:বিশাল
+hello|inte:হ্যালো, ওহে
+vice|n:পাপ, বদভ্যাস;a:উপ-, সহকারী
+mix|v:মেশানো;n:মিশ্রণ
+governor|n:গভর্নর, শাসক
+drinking|n:পান করা, মদ্যপান
+accident|n:দুর্ঘটনা
+profit|n:লাভ, মুনাফা
+intended|a:উদ্দিষ্ট, পরিকল্পিত
+fixed|a:নির্দিষ্ট, স্থির
+dick|n:পুরুষাঙ্গ (অশালীন)
+enemy|n:শত্রু
+yellow|a:হলুদ
+native|a:স্থানীয়, জন্মসূত্রে;n:স্থানীয় অধিবাসী
+honor|n:সম্মান, মর্যাদা;v:সম্মান করা
+debt|n:ঋণ, দেনা
+chair|n:চেয়ার
+behavior|n:আচরণ
+loan|n:ঋণ, ধার
+joke|n:কৌতুক, ঠাট্টা;v:ঠাট্টা করা
+increasing|a:ক্রমবর্ধমান
+hero|n:বীর, নায়ক
+connected|a:সংযুক্ত, সম্পর্কিত
+teach|v:শেখানো, পড়ানো
+squad|n:দল, স্কোয়াড
+smoke|n:ধোঁয়া;v:ধূমপান করা
+lying|n:মিথ্যা বলা;a:মিথ্যাবাদী
+lawyer|n:আইনজীবী, উকিল
+confirmed|a:নিশ্চিত
+accepted|a:স্বীকৃত, গৃহীত
+strike|v:আঘাত করা;n:ধর্মঘট
+snow|n:তুষার, বরফ;v:তুষার পড়া
+lunch|n:দুপুরের খাবার
+laugh|v:হাসা;n:হাসি
+internal|a:অভ্যন্তরীণ
+holiday|n:ছুটির দিন
+emotional|a:আবেগপূর্ণ, আবেগপ্রবণ
+candidate|n:প্রার্থী, পরীক্ষার্থী
+angry|a:রাগান্বিত, ক্রুদ্ধ
+abuse|n:অপব্যবহার, নির্যাতন, গালাগালি;v:নির্যাতন করা, অপব্যবহার করা
+task|n:কাজ, দায়িত্ব
+quiet|a:শান্ত, নীরব
+measure|n:মাপ, পরিমাপ, ব্যবস্থা;v:মাপা
+chain|n:শিকল, শৃঙ্খল
+apartment|n:ফ্ল্যাট, অ্যাপার্টমেন্ট
+fault|n:দোষ, ত্রুটি
+advance|v:এগিয়ে যাওয়া;n:অগ্রগতি, অগ্রিম
+conflict|n:সংঘাত, দ্বন্দ্ব
+affected|a:আক্রান্ত, প্রভাবিত, কৃত্রিম
+worried|a:চিন্তিত, উদ্বিগ্ন
+ministry|n:মন্ত্রণালয়
+false|a:মিথ্যা, ভুল
+usual|a:স্বাভাবিক, সচরাচর
+crisis|n:সংকট
+stream|n:স্রোত, ছোট নদী;v:প্রবাহিত হওয়া
+selection|n:নির্বাচন, বাছাই
+champion|n:চ্যাম্পিয়ন, বিজয়ী
+medium|n:মাধ্যম;a:মাঝারি
+essential|a:অপরিহার্য, অত্যাবশ্যক
+drunk|a:মাতাল
+desire|n:ইচ্ছা, আকাঙ্ক্ষা;v:চাওয়া
+bright|a:উজ্জ্বল, মেধাবী
+breakfast|n:সকালের নাস্তা
+cutting|n:কাটা;a:তীক্ষ্ণ, মর্মভেদী
+company|n:কোম্পানি, প্রতিষ্ঠান, সঙ্গ
+children|n:শিশুরা, ছেলেমেয়েরা, সন্তান
+sometimes|r:মাঝে মাঝে, কখনও কখনও
+left-hand|a:বাম দিকের
+related|a:সম্পর্কিত
+waiting|n:অপেক্ষা
+annual|a:বার্ষিক
+annually|r:বার্ষিকভাবে, প্রতিবছর
+beach|n:সমুদ্রসৈকত
+reality|n:বাস্তবতা
+purpose|n:উদ্দেশ্য
+murder|n:হত্যা, খুন;v:খুন করা
+traditional|a:ঐতিহ্যবাহী, প্রথাগত
+trouble|n:সমস্যা, ঝামেলা;v:কষ্ট দেওয়া
+setting|n:পরিবেশ, পটভূমি
+birth|n:জন্ম
+short-lived|a:ক্ষণস্থায়ী
+failure|n:ব্যর্থতা
+full-grown|a:পূর্ণবয়স্ক
+customer|n:ক্রেতা, খদ্দের
+senator|n:সিনেটর
+recovery|n:আরোগ্য, পুনরুদ্ধার
+tool|n:হাতিয়ার, যন্ত্রপাতি
+carbon|n:কার্বন, অঙ্গার
+rent-free|a:ভাড়াবিহীন
+solar|a:সৌর
+bike|n:সাইকেল, মোটরসাইকেল
+self-seeking|a:স্বার্থপর
+reputation|n:সুনাম, খ্যাতি
+gap|n:ফাঁক, ব্যবধান
+hip|n:নিতম্ব, কোমরের পাশ
+informed|a:অবগত, ওয়াকিবহাল
+curious|a:কৌতূহলী
+passion|n:তীব্র আবেগ, অনুরাগ
+android|n:মানুষের মতো রোবট, অ্যান্ড্রয়েড
+dragon|n:ড্রাগন
+searching|a:অনুসন্ধানী
+residence|n:বাসস্থান, বাসভবন
+landscape|n:ভূদৃশ্য, প্রাকৃতিক দৃশ্য
+frequency|n:পুনরাবৃত্তির হার, কম্পাঙ্ক
+grateful|a:কৃতজ্ঞ
+bull|n:ষাঁড়
+innovation|n:উদ্ভাবন
+nuts|n:বাদাম;a:পাগল
+celebration|n:উদযাপন, উৎসব
+stranger|n:অপরিচিত ব্যক্তি, আগন্তুক
+slip|v:পিছলে যাওয়া;n:ছোট ভুল, চিরকুট
+revenge|n:প্রতিশোধ
+quest|n:অনুসন্ধান, অন্বেষণ
+mechanism|n:কৌশল, প্রক্রিয়া
+acceptable|a:গ্রহণযোগ্য
+homeless|a:গৃহহীন
+instantly|r:তৎক্ষণাৎ, সঙ্গে সঙ্গে
+great-grandfather|n:প্রপিতামহ, পরদাদা
+great-grandmother|n:প্রপিতামহী, পরদাদি
+baker|n:রুটি প্রস্তুতকারক
+unity|n:ঐক্য, একতা
+continuous|a:অবিরাম, অবিচ্ছিন্ন
+generous|a:উদার, দানশীল
+dose|n:ওষুধের মাত্রা, ডোজ
+dealer|n:ব্যবসায়ী, বিক্রেতা
+bacteria|n:ব্যাকটেরিয়া, জীবাণু
+aviation|n:বিমান চলাচল
+attendance|n:উপস্থিতি, হাজিরা
+politician|n:রাজনীতিবিদ
+cattle|n:গবাদি পশু
+thunder|n:বজ্রধ্বনি, মেঘের গর্জন
+scream|v:চিৎকার করা;n:আর্তচিৎকার
+lecture|n:বক্তৃতা;v:বক্তৃতা দেওয়া
+valve|n:ভালভ, কপাটিকা
+single-minded|a:একাগ্রচিত্ত
+helicopter|n:হেলিকপ্টার
+banner|n:ব্যানার, পতাকা
+harmony|n:সম্প্রীতি, সুরসংগতি
+citizenship|n:নাগরিকত্ব
+pale|a:ফ্যাকাশে, বিবর্ণ
+basket|n:ঝুড়ি
+buzz|n:গুঞ্জন, ভনভন শব্দ;v:ভনভন করা
+threshold|n:চৌকাঠ, প্রারম্ভিক সীমা
+navigation|n:নৌচালনা, দিকনির্ণয়
+fork|n:কাঁটাচামচ
+voltage|n:ভোল্টেজ, বিভব
+consultation|n:পরামর্শ
+nude|a:নগ্ন
+kindly|r:দয়া করে, সদয়ভাবে;a:সদয়
+interstate|a:আন্তঃরাজ্য
+denial|n:অস্বীকার
+ruby|n:চুনি, রুবি
+licence|n:লাইসেন্স, অনুমতিপত্র
+license|n:লাইসেন্স, অনুমতিপত্র;v:অনুমতি দেওয়া
+configuration|n:বিন্যাস, গঠন
+certification|n:প্রত্যয়ন, সনদ দেওয়া
+amber|n:তৈলস্ফটিক, অ্যাম্বার
+countless|a:অসংখ্য
+salvation|n:মুক্তি, পরিত্রাণ
+mainland|n:মূল ভূখণ্ড
+prosecutor|n:সরকারি কৌঁসুলি
+grind|v:পেষা, গুঁড়া করা
+inability|n:অক্ষমতা
+begging|n:ভিক্ষা করা
+researcher|n:গবেষক
+cross-eyed|a:ট্যারা
+shortage|n:ঘাটতি, অভাব
+necessity|n:প্রয়োজনীয়তা
+bake|v:সেঁকা (চুলায়)
+anthem|n:সংগীত (যেমন জাতীয় সংগীত)
+mortality|n:মরণশীলতা, মৃত্যুহার
+literacy|n:সাক্ষরতা
+dome|n:গম্বুজ
+sincerely|r:আন্তরিকভাবে
+sour|a:টক
+gossip|n:পরচর্চা, গালগল্প;v:পরচর্চা করা
+fragile|a:ভঙ্গুর
+breeze|n:মৃদু বাতাস
+genesis|n:উৎপত্তি, সূচনা
+explorer|n:অভিযাত্রী
+brotherhood|n:ভ্রাতৃত্ব
+tolerate|v:সহ্য করা
+genetics|n:বংশগতিবিদ্যা, জিনতত্ত্ব
+straightforward|a:সরল, সহজ, স্পষ্ট
+nap|n:অল্প ঘুম, ভাতঘুম
+methodology|n:পদ্ধতিবিদ্যা
+despair|n:হতাশা, নিরাশা;v:হতাশ হওয়া
+eternity|n:অনন্তকাল
+coffin|n:কফিন, শবাধার
+patriotic|a:দেশপ্রেমমূলক
+patriot|n:দেশপ্রেমিক
+kindergarten|n:কিন্ডারগার্টেন, শিশুশ্রেণি
+prevalent|a:প্রচলিত, ব্যাপকভাবে বিদ্যমান
+participant|n:অংশগ্রহণকারী
+objection|n:আপত্তি
+syrup|n:সিরাপ, শিরা
+nitrogen|n:নাইট্রোজেন
+tray|n:ট্রে
+limestone|n:চুনাপাথর
+masculine|a:পুরুষালি, পুংলিঙ্গ
+instability|n:অস্থিতিশীলতা
+verification|n:যাচাই, সত্যতা নির্ণয়
+technician|n:কারিগর, প্রযুক্তিকর্মী
+offender|n:অপরাধী
+creed|n:ধর্মবিশ্বাস, মতবাদ
+apprentice|n:শিক্ষানবিশ
+rabbi|n:ইহুদি ধর্মগুরু
+purity|n:বিশুদ্ধতা, পবিত্রতা
+diplomat|n:কূটনীতিক
+rehearsal|n:মহড়া
+reel|n:রিল, নাটাই
+pandemic|n:মহামারি, অতিমারি
+jewel|n:রত্ন, মণি
+caffeine|n:ক্যাফেইন
+suppress|v:দমন করা
+manly|a:পুরুষোচিত
+dominion|n:আধিপত্য, শাসনাধীন অঞ্চল
+incompetent|a:অযোগ্য, অদক্ষ
+deception|n:প্রতারণা
+flank|n:পার্শ্বদেশ
+deficiency|n:ঘাটতি, অভাব
+compartment|n:কামরা, খোপ
+temporal|a:সময়সংক্রান্ত, পার্থিব
+seldom|r:কদাচিৎ
+inactive|a:নিষ্ক্রিয়
+wedge|n:গোঁজ, কীলক
+tally|n:হিসাব, মোট সংখ্যা
+rectangular|a:আয়তাকার
+generosity|n:উদারতা
+unseen|a:অদেখা
+slippery|a:পিচ্ছিল
+motherfucker|n:গালি (চরম অশালীন)
+hymn|n:স্তোত্র, স্তবগান
+fraudulent|a:প্রতারণামূলক
+disgust|n:ঘৃণা, বিতৃষ্ণা;v:বিতৃষ্ণা জাগানো
+proportional|a:সমানুপাতিক
+calculus|n:ক্যালকুলাস, কলনবিদ্যা
+adulthood|n:প্রাপ্তবয়স্ক অবস্থা
+superiority|n:শ্রেষ্ঠত্ব
+banquet|n:ভোজসভা
+needy|a:অভাবী
+fearful|a:ভীত, ভয়াবহ
+competence|n:দক্ষতা, যোগ্যতা
+piercing|a:তীক্ষ্ণ, মর্মভেদী
+fiery|a:জ্বলন্ত, উগ্র
+dumbass|n:গাধা, বোকা (অশালীন)
+brightness|n:উজ্জ্বলতা
+oasis|n:মরূদ্যান
+lithium|n:লিথিয়াম
+consulate|n:কনস্যুলেট, উপদূতাবাস
+plaintiff|n:বাদী, ফরিয়াদি
+outsider|n:বহিরাগত
+diarrhea|n:ডায়রিয়া, পাতলা পায়খানা
+vineyard|n:আঙুরবাগান
+nausea|n:বমি বমি ভাব
+weave|v:বোনা
+pawn|n:বোড়ে (দাবা);v:বন্ধক রাখা
+lingerie|n:মেয়েদের অন্তর্বাস
+fragrance|n:সুগন্ধ, সুবাস
+customary|a:প্রথাগত, প্রচলিত
+asphalt|n:পিচ, অ্যাসফল্ট
+lockdown|n:লকডাউন, অবরুদ্ধ অবস্থা
+beginner|n:নতুন শিক্ষার্থী
+novice|n:নবিশ, নতুন শিক্ষার্থী
+trainee|n:প্রশিক্ষণার্থী
+mediation|n:মধ্যস্থতা, সালিশ
+utilization|n:ব্যবহার, সদ্ব্যবহার
+inexperienced|a:অনভিজ্ঞ
+destroyer|n:ধ্বংসকারী, যুদ্ধজাহাজবিশেষ
+volatility|n:অস্থিরতা, পরিবর্তনশীলতা
+skyline|n:দিগন্তরেখা
+loaf|n:আস্ত পাউরুটি
+hereditary|a:বংশগত
+enlightened|a:আলোকিত, জ্ঞানদীপ্ত
+cling|v:আঁকড়ে থাকা
+astronomical|a:জ্যোতির্বিজ্ঞানসংক্রান্ত, বিপুল
+terrestrial|a:স্থলজ, পার্থিব
+unmarried|a:অবিবাহিত
+motorway|n:মহাসড়ক
+intolerance|n:অসহিষ্ণুতা
+contraction|n:সংকোচন
+imperfect|a:ত্রুটিপূর্ণ, অসম্পূর্ণ
+greasy|a:তৈলাক্ত
+linguistics|n:ভাষাবিজ্ঞান
+limp|v:খুঁড়িয়ে হাঁটা;a:নেতানো, শিথিল
+incompetence|n:অযোগ্যতা, অদক্ষতা
+triangular|a:ত্রিভুজাকার
+livelihood|n:জীবিকা
+flea|n:মাছিজাতীয় রক্তচোষা পোকা
+conservatism|n:রক্ষণশীলতা
+immortality|n:অমরত্ব
+bouquet|n:ফুলের তোড়া
+thrift|n:মিতব্যয়িতা
+barren|a:অনুর্বর, বন্ধ্যা
+abyss|n:অতল গহ্বর
+reddish|a:লালচে
+variability|n:পরিবর্তনশীলতা, তারতম্য
+misfortune|n:দুর্ভাগ্য
+inquire|v:খোঁজ নেওয়া, জিজ্ঞাসা করা
+caterpillar|n:শুঁয়োপোকা
+bodyguard|n:দেহরক্ষী
+acronym|n:আদ্যক্ষরে গঠিত শব্দ
+undone|a:অসমাপ্ত, খোলা
+undisclosed|a:অপ্রকাশিত
+porous|a:ছিদ্রযুক্ত
+constellation|n:নক্ষত্রমণ্ডল
+ambiguity|n:অস্পষ্টতা, দ্ব্যর্থকতা
+rebellious|a:বিদ্রোহী
+handshake|n:করমর্দন
+discredit|v:সুনাম নষ্ট করা, অবিশ্বাস্য প্রমাণ করা;n:দুর্নাম
+colonization|n:উপনিবেশ স্থাপন
+vie|v:প্রতিযোগিতা করা
+illumination|n:আলোকসজ্জা, আলোকিতকরণ
+affectionate|a:স্নেহশীল
+disgraceful|a:লজ্জাজনক, কলঙ্কজনক
+deficient|a:ঘাটতিযুক্ত, অপূর্ণ
+miscarriage|n:গর্ভপাত
+manifold|a:বহুবিধ
+giraffe|n:জিরাফ
+furnishings|n:আসবাবপত্র ও সাজসজ্জা
+earthly|a:পার্থিব
+woe|n:দুঃখ, দুর্দশা
+rooster|n:মোরগ
+serenity|n:প্রশান্তি
+priesthood|n:যাজকত্ব, পুরোহিতবৃত্তি
+inaccessible|a:দুর্গম, অনধিগম্য
+bathroom|n:বাথরুম, গোসলখানা
+cabinet|n:মন্ত্রিসভা, আলমারি
+bush|n:ঝোপ
+partnership|n:অংশীদারিত্ব
+earn|v:উপার্জন করা, অর্জন করা
+select|v:নির্বাচন করা, বাছাই করা
+electricity|n:বিদ্যুৎ
+dust|n:ধুলা
+layer|n:স্তর
+alliance|n:জোট, মৈত্রী
+abandoned|a:পরিত্যক্ত
+left-handed|a:বাঁহাতি
+fallen|a:পতিত
+passenger|n:যাত্রী
+guidance|n:নির্দেশনা, পথনির্দেশ
+diversity|n:বৈচিত্র্য
+petition|n:আবেদনপত্র, দরখাস্ত
+partly|r:আংশিকভাবে
+partially|r:আংশিকভাবে
+beef|n:গরুর মাংস
+rude|a:অভদ্র, রূঢ়
+distinguished|a:বিশিষ্ট, সম্মানিত
+verse|n:পদ্য, কবিতার চরণ
+proceed|v:এগিয়ে যাওয়া, চালিয়ে যাওয়া
+determination|n:দৃঢ়সংকল্প
+bubble|n:বুদবুদ
+scholarship|n:বৃত্তি, পাণ্ডিত্য
+migration|n:অভিবাসন, স্থানান্তর
+lean|v:হেলান দেওয়া, ঝোঁকা;a:চর্বিহীন, রোগা
+courtesy|n:সৌজন্য, ভদ্রতা
+consultant|n:পরামর্শক
+reminder|n:স্মরণিকা, মনে করিয়ে দেওয়া
+journalism|n:সাংবাদিকতা
+skull|n:মাথার খুলি
+disappear|v:অদৃশ্য হওয়া, মিলিয়ে যাওয়া
+diary|n:দিনলিপি, ডায়েরি
+darling|n:প্রিয়তম, আদরের জন
+shorts|n:হাফপ্যান্ট
+petty|a:তুচ্ছ, নগণ্য
+freely|r:অবাধে, স্বাধীনভাবে
+charming|a:মনোমুগ্ধকর
+shout|v:চিৎকার করা;n:চিৎকার
+ignorant|a:অজ্ঞ
+ignorance|n:অজ্ঞতা
+dried|a:শুকনো
+rider|n:আরোহী
+helmet|n:হেলমেট, শিরস্ত্রাণ
+fisher|n:জেলে
+ferry|n:ফেরি, খেয়া
+superintendent|n:তত্ত্বাবধায়ক
+madness|n:পাগলামি, উন্মত্ততা
+wit|n:বুদ্ধি, রসবোধ
+revelation|n:প্রকাশ, ঐশী বাণী
+sixteen|num:ষোলো
+fourteen|num:চৌদ্দ
+punish|v:শাস্তি দেওয়া
+gratitude|n:কৃতজ্ঞতা
+obsession|n:মোহ, বদ্ধ চিন্তা
+hospitality|n:আতিথেয়তা
+cardinal|a:প্রধান, মৌলিক;n:কার্ডিনাল (ধর্মযাজক)
+imprisonment|n:কারাদণ্ড, বন্দিত্ব
+heir|n:উত্তরাধিকারী
+swallow|v:গেলা;n:আবাবিল পাখি
+mortal|a:মরণশীল, মারাত্মক
+treason|n:রাষ্ট্রদ্রোহ
+swamp|n:জলাভূমি
+monopoly|n:একচেটিয়া অধিকার
+mat|n:মাদুর, পাপোশ
+cardiac|a:হৃৎপিণ্ডসংক্রান্ত
+niece|n:ভাতিজি, ভাগনি
+accidental|a:আকস্মিক, দুর্ঘটনাবশত
+cuisine|n:রন্ধনশৈলী
+carpenter|n:কাঠমিস্ত্রি
+wandering|a:ভ্রাম্যমাণ;n:ঘুরে বেড়ানো
+providence|n:বিধাতা, দূরদর্শিতা
+prejudice|n:কুসংস্কার, পূর্বধারণা, পক্ষপাত
+unwanted|a:অবাঞ্ছিত
+balcony|n:বারান্দা, ব্যালকনি
+embarrassment|n:বিব্রতবোধ, লজ্জা
+supper|n:রাতের হালকা খাবার
+dwelling|n:বাসস্থান
+baggage|n:মালপত্র, লাগেজ
+solitary|a:একাকী, নির্জন
+unexpectedly|r:অপ্রত্যাশিতভাবে
+lump|n:পিণ্ড, দলা
+hopeless|a:আশাহীন, নিরাশ
+greatness|n:মহত্ত্ব
+prank|n:দুষ্টুমি, তামাশা
+idle|a:অলস, বেকার
+daring|a:দুঃসাহসী;n:দুঃসাহস
+chaotic|a:বিশৃঙ্খল
+wed|v:বিয়ে করা
+stupidity|n:বোকামি
+query|n:প্রশ্ন, জিজ্ঞাসা
+deserted|a:জনশূন্য, পরিত্যক্ত
+damp|a:স্যাঁতসেঁতে, ভেজা
+moist|a:আর্দ্র, ভেজা ভেজা
+bladder|n:মূত্রথলি
+furnace|n:চুল্লি
+careless|a:অসাবধান
+went|v:গিয়েছিল (go-এর অতীত রূপ)
+morphology|n:রূপতত্ত্ব, গঠনবিদ্যা
+semantic|a:শব্দার্থসংক্রান্ত
+treatise|n:গবেষণাগ্রন্থ, নিবন্ধ
+longitudinal|a:লম্বালম্বি, দ্রাঘিমাসংক্রান্ত
+commodore|n:নৌবাহিনীর উচ্চপদস্থ কর্মকর্তা
+handheld|a:হাতে ধরা যায় এমন
+analytic|a:বিশ্লেষণমূলক
+unresolved|a:অমীমাংসিত
+transverse|a:আড়াআড়ি
+pictorial|a:সচিত্র, চিত্রময়
+yellowish|a:হলদেটে
+symmetric|a:প্রতিসম
+algebraic|a:বীজগাণিতিক
+capacitor|n:ক্যাপাসিটর, ধারক
+singularity|n:অনন্যতা, এককত্ব
+cyclic|a:চক্রাকার
+monograph|n:একক বিষয়ের গবেষণাগ্রন্থ
+polynomial|n:বহুপদী
+irradiation|n:বিকিরণ প্রয়োগ
+heterogeneous|a:বিষমজাতীয়, নানা ধরনের
+polygamy|n:বহুবিবাহ
+hepatic|a:যকৃৎসংক্রান্ত
+phenotype|n:বাহ্যিক বৈশিষ্ট্য, ফিনোটাইপ
+diffraction|n:অপবর্তন
+derivation|n:উৎপত্তি, ব্যুৎপত্তি
+unjustified|a:অন্যায্য, অযৌক্তিক
+ionization|n:আয়নীকরণ
+informatics|n:তথ্যবিজ্ঞান
+successively|r:পরপর, ক্রমান্বয়ে
+phonetic|a:ধ্বনিগত
+typography|n:মুদ্রণশৈলী
+resistor|n:রোধক, রেজিস্টর
+numeric|a:সংখ্যাগত
+synchronous|a:সমকালিক, একযোগে ঘটা
+unincorporated|a:অনিবন্ধিত, অন্তর্ভুক্ত নয় এমন
+quadratic|a:দ্বিঘাত
+orthogonal|a:লম্ব, সমকোণিক
+lexical|a:শব্দসংক্রান্ত
+endogenous|a:অন্তর্জাত
+centrifugal|a:কেন্দ্রাতিগ
+polymerase|n:পলিমারেজ (এনজাইম)
+topological|a:টপোলজিসংক্রান্ত
+unforgiving|a:ক্ষমাহীন, কঠোর
+hereinafter|r:অতঃপর, এর পরে
+amalgamated|a:একত্রিত, সংযুক্ত
+perceptual|a:প্রত্যক্ষণসংক্রান্ত
+separator|n:পৃথককারী
+unimpressed|a:অপ্রভাবিত, মুগ্ধ নয় এমন
+printable|a:মুদ্রণযোগ্য
+permeability|n:ভেদ্যতা
+constructor|n:নির্মাতা
+causality|n:কার্যকারণ সম্পর্ক
+apostasy|n:ধর্মত্যাগ, দলত্যাগ
+recessive|a:প্রচ্ছন্ন
+laterally|r:পার্শ্বিকভাবে, আড়াআড়ি
+dynamical|a:গতীয়
+inductive|a:আরোহী (যুক্তি)
+epistle|n:চিঠি, পত্র
+elliptic|a:উপবৃত্তাকার
+undetermined|a:অনির্ধারিত
+transcendence|n:অতিক্রমণ, উৎকর্ষ
+retardation|n:মন্থরতা, বিলম্ব
+geometrical|a:জ্যামিতিক
+divination|n:ভবিষ্যৎ গণনা
+refractory|a:অবাধ্য, তাপসহ
+unsubstantiated|a:প্রমাণহীন
+radiological|a:বিকিরণসংক্রান্ত
+locomotion|n:চলাচল, গমন
+humanistic|a:মানবতাবাদী
+electrochemical|a:তড়িৎ-রাসায়নিক
+bluish|a:নীলচে
+metastasis|n:দেহে রোগের বিস্তার, স্থানান্তরণ
+epithet|n:বিশেষণ, উপাধি
+flotilla|n:ছোট নৌবহর
+alluvial|a:পলিময়
+allegorical|a:রূপকধর্মী
+workbook|n:অনুশীলন বই
+unaccounted|a:হিসাববহির্ভূত
+reconstructive|a:পুনর্গঠনমূলক
+quaternary|a:চতুর্থ পর্যায়ের
+interpolation|n:মধ্যবর্তী মান নির্ণয়, প্রক্ষেপণ
+heretical|a:প্রচলিত মতবিরোধী
+subjectivity|n:ব্যক্তিনিষ্ঠতা
+reflexive|a:আত্মবাচক, স্বতঃস্ফূর্ত
+liberalization|n:উদারীকরণ
+intonation|n:স্বরভঙ্গি
+dissociation|n:বিচ্ছেদ, বিয়োজন
+contemporaneous|a:সমসাময়িক
+insoluble|a:অদ্রবণীয়, সমাধানহীন
+fragmentary|a:খণ্ডিত, অসম্পূর্ণ
+doughty|a:সাহসী, বীরোচিত
+verity|n:সত্য
+syntactic|a:বাক্যগঠনসংক্রান্ত
+historiography|n:ইতিহাসচর্চা
+ethnography|n:নৃকুলবিদ্যা
+defenceless|a:অসহায়, প্রতিরক্ষাহীন
+helical|a:প্যাঁচানো, সর্পিল
+topographical|a:ভূসংস্থানিক
+prosthesis|n:কৃত্রিম অঙ্গ
+proletarian|a:সর্বহারা শ্রেণির;n:সর্বহারা
+lingual|a:জিহ্বা বা ভাষা সংক্রান্ত
+convergent|a:এককেন্দ্রমুখী, অভিসারী
+secede|v:(দল বা রাষ্ট্র থেকে) আলাদা হয়ে যাওয়া
+paganism|n:পৌত্তলিকতা
+naturalism|n:প্রকৃতিবাদ
+ferrous|a:লৌহযুক্ত
+desalination|n:লবণমুক্তকরণ
+liberator|n:মুক্তিদাতা
+interstitial|a:মধ্যবর্তী ফাঁকসংক্রান্ত
+associative|a:সংযোগমূলক
+thereon|r:তার উপর
+refraction|n:প্রতিসরণ
+monotone|n:একঘেয়ে সুর
+intelligible|a:বোধগম্য
+hypersensitivity|n:অতিসংবেদনশীলতা
+controversially|r:বিতর্কিতভাবে
+astrological|a:জ্যোতিষশাস্ত্রীয়
+transitive|a:সকর্মক (ক্রিয়া)
+stratification|n:স্তরবিন্যাস
+indebtedness|n:ঋণগ্রস্ততা
+identically|r:হুবহু একইভাবে
+heterogeneity|n:বৈচিত্র্য, বিষমতা
+prismatic|a:প্রিজমের মতো, বর্ণিল
+mineralogy|n:খনিজবিদ্যা
+determinism|n:নিয়তিবাদ
+concomitant|a:সহগামী, আনুষঙ্গিক
+attenuated|a:দুর্বলীকৃত, ক্ষীণ
+insulator|n:অন্তরক, অপরিবাহী
+unmet|a:অপূর্ণ
+tangible|a:স্পর্শযোগ্য, বাস্তব
+philology|n:ভাষাতত্ত্ব
+ontological|a:অস্তিত্বতাত্ত্বিক
+inwardly|r:মনে মনে, ভিতরে ভিতরে
+dint|n:জোর, বল (by dint of: -এর জোরে)
+bough|n:গাছের বড় ডাল
+vicariously|r:অন্যের অভিজ্ঞতার মাধ্যমে
+unanticipated|a:অপ্রত্যাশিত
+rearrangement|n:পুনর্বিন্যাস
+promontory|n:সমুদ্রে প্রসারিত উঁচু ভূমি
+iniquity|n:অন্যায়, পাপ
+hypertrophy|n:অঙ্গের অতিবৃদ্ধি
+heuristic|a:অভিজ্ঞতাভিত্তিক সমাধানমূলক
+exogenous|a:বহির্জাত
+divinely|r:ঐশ্বরিকভাবে, অপূর্বভাবে
+unsaturated|a:অসম্পৃক্ত
+sanctified|a:পবিত্রীকৃত
+omniscient|a:সর্বজ্ঞ
+diction|n:শব্দচয়ন, উচ্চারণভঙ্গি
+carrion|n:পচা মাংস, মড়া
+waistline|n:কোমরের মাপ
+saggy|a:ঝুলে পড়া
+peasantry|n:কৃষকসমাজ
+miscommunication|n:ভুল বোঝাবুঝি
+intelligentsia|n:বুদ্ধিজীবী সমাজ
+excommunication|n:ধর্মীয় সমাজ থেকে বহিষ্কার
+tacitly|r:নীরবে, অকথিতভাবে
+stubby|a:খাটো ও মোটা
+lazily|r:অলসভাবে
+irreducible|a:আর কমানো যায় না এমন
+equalization|n:সমতাকরণ
+divisible|a:বিভাজ্য
+dialectic|n:দ্বন্দ্বতত্ত্ব
+dauntless|a:নির্ভীক, অদম্য
+congruent|a:সর্বসম, সংগতিপূর্ণ
+coagulation|n:জমাট বাঁধা
+brackish|a:ঈষৎ লোনা
+treasonous|a:রাষ্ট্রদ্রোহমূলক
+sepulchre|n:সমাধি
+prostrate|a:উপুড় হয়ে শোয়া, পর্যুদস্ত
+logarithmic|a:লগারিদমীয়
+causative|a:কারণসূচক
+bothersome|a:বিরক্তিকর, ঝামেলার
+analgesic|n:ব্যথানাশক
+rhythmically|r:ছন্দোবদ্ধভাবে
+distantly|r:দূর থেকে, দূরসম্পর্কে
+disobedient|a:অবাধ্য
+resiliency|n:সহনক্ষমতা, স্থিতিস্থাপকতা
+participle|n:ক্রিয়াজাত বিশেষণ (ব্যাকরণ)
+macroscopic|a:খালি চোখে দৃশ্যমান
+infanticide|n:শিশুহত্যা
+courtesan|n:রাজগণিকা
+unobstructed|a:বাধাহীন
+triumphal|a:বিজয়সূচক
+marshy|a:জলাভূমিময়
+malignancy|n:মারাত্মক রোগ, ক্যান্সার
+argumentation|n:যুক্তিপ্রদর্শন
+unabridged|a:অসংক্ষেপিত, পূর্ণাঙ্গ
+outgrowth|n:উপজাত ফল, বহিঃবৃদ্ধি
+flaccid|a:শিথিল, নেতানো
+elongation|n:দীর্ঘায়ন
+discontinuous|a:বিচ্ছিন্ন, ছেদযুক্ত
+crystallization|n:স্ফটিকীকরণ
+contemptuous|a:অবজ্ঞাপূর্ণ
+unaided|a:বিনা সাহায্যে, একা
+sluice|n:জলকপাট
+retinue|n:অনুচরবৃন্দ
+radiative|a:বিকিরণমূলক
+prohibitively|r:সাধ্যের বাইরে, অত্যধিক
+libertarianism|n:ব্যক্তিস্বাধীনতাবাদ
+grayish|a:ধূসরাভ
+extrinsic|a:বাহ্যিক
+astride|prep:দুই পাশে পা দিয়ে
+repulsion|n:বিকর্ষণ, বিতৃষ্ণা
+obverse|n:মুদ্রার সামনের পিঠ, বিপরীত দিক
+materialist|n:বস্তুবাদী
+lengthwise|r:লম্বালম্বিভাবে
+indemnify|v:ক্ষতিপূরণ দেওয়া
+homogeneity|n:সমজাতীয়তা
+etiology|n:রোগের কারণতত্ত্ব
+cooperatively|r:সহযোগিতাপূর্ণভাবে
+vegetarianism|n:নিরামিষভোজন
+unfilled|a:খালি, অপূর্ণ
+subordination|n:অধীনতা
+rationalism|n:যুক্তিবাদ
+oration|n:আনুষ্ঠানিক বক্তৃতা
+mechanistic|a:যান্ত্রিক
+legation|n:কূটনৈতিক মিশন
+evidentiary|a:প্রমাণসংক্রান্ত
+costal|a:পাঁজরসংক্রান্ত
+convalescent|a:আরোগ্যের পথে
+chrysalis|n:গুটিপোকা, মূককীট
+theism|n:আস্তিক্যবাদ
+predominate|v:প্রাধান্য পাওয়া
+flexion|n:ভাঁজ, বাঁকানো
+evocation|n:স্মৃতি বা অনুভূতি জাগানো
+amateurish|a:আনাড়ি, অপেশাদার
+staid|a:গম্ভীর ও সংযত
+staccato|a:কাটা কাটা (ধ্বনি)
+redirection|n:নতুন দিকে পাঠানো
+counterculture|n:প্রতিসংস্কৃতি
+admixture|n:মিশ্রণ
+saturate|v:পুরোপুরি ভেজানো, সম্পৃক্ত করা
+pacification|n:শান্তকরণ
+obstetric|a:প্রসূতিসংক্রান্ত
+infinitive|n:ক্রিয়ার মূল রূপ (ব্যাকরণ)
+heredity|n:বংশগতি
+granary|n:শস্যভান্ডার
+firmament|n:আকাশমণ্ডল
+despotic|a:স্বৈরাচারী
+unwillingly|r:অনিচ্ছায়
+unoriginal|a:মৌলিকতাহীন
+undeterred|a:অদমিত, নিরুৎসাহিত নয় এমন
+sevenfold|a:সাত গুণ
+sanctification|n:পবিত্রকরণ
+repudiation|n:প্রত্যাখ্যান
+perforation|n:ছিদ্র
+inoffensive|a:নিরীহ, ক্ষতিহীন
+extenuating|a:দোষ লঘু করে এমন
+ethnology|n:জাতিতত্ত্ব
+epistemic|a:জ্ঞানসংক্রান্ত
+undesired|a:অনাকাঙ্ক্ষিত
+tedium|n:একঘেয়েমি
+subjunctive|a:সম্ভাবনা বা ইচ্ছাসূচক (ব্যাকরণ)
+predominance|n:প্রাধান্য
+pettiness|n:ক্ষুদ্রতা, নীচতা
+outmoded|a:সেকেলে, অপ্রচলিত
+miscellany|n:বিবিধ সংগ্রহ
+irrationality|n:অযৌক্তিকতা
+individualist|n:ব্যক্তিস্বাতন্ত্র্যবাদী
+extrapolation|n:জানা তথ্য থেকে অনুমান
+efficacious|a:কার্যকর, ফলপ্রদ
+distributive|a:বণ্টনমূলক
+conformist|n:প্রচলিত রীতি মেনে চলা ব্যক্তি
+transposition|n:স্থান বিনিময়, পক্ষান্তর
+transpose|v:স্থান বদল করা
+thievery|n:চুরি
+thereupon|r:তৎক্ষণাৎ, তখন
+solemnity|n:গাম্ভীর্য
+selflessly|r:নিঃস্বার্থভাবে
+musculature|n:পেশিতন্ত্র
+marauding|a:লুটতরাজকারী
+languid|a:নিস্তেজ, আলস্যময়
+haphazardly|r:এলোমেলোভাবে
+craggy|a:এবড়োখেবড়ো, পাথুরে
+colloquium|n:আলোচনা সভা
+barbarous|a:বর্বর, অসভ্য
+axiomatic|a:স্বতঃসিদ্ধ
+unbounded|a:সীমাহীন
+unavailability|n:অপ্রাপ্যতা
+validly|r:বৈধভাবে
+unbelief|n:অবিশ্বাস
+theistic|a:আস্তিক্যবাদী
+teachable|a:শেখানো যায় এমন
+sterility|n:বন্ধ্যাত্ব, জীবাণুশূন্যতা
+polygamous|a:বহুবিবাহকারী
+meekly|r:নম্রভাবে, বিনা প্রতিবাদে
+landless|a:ভূমিহীন
+discursive|a:এলোমেলো, আলোচনামূলক
+brazier|n:কয়লার আংটা
+agglomeration|n:স্তূপ, সমাবেশ
+whither|r:কোথায়, কোন দিকে
+thither|r:সেখানে, সেদিকে
+therewith|r:তার সঙ্গে
+snobby|a:নাক-উঁচু
+sensationalism|n:চাঞ্চল্য সৃষ্টির প্রবণতা
+earthenware|n:মাটির বাসনপত্র
+disassembly|n:খুলে ফেলা, বিযুক্তকরণ
+consummation|n:পূর্ণতা, সমাপ্তি
+concisely|r:সংক্ষেপে
+separable|a:পৃথকযোগ্য
+senescence|n:বার্ধক্য, জরা
+sublimation|n:ঊর্ধ্বপাতন
+rediscovery|n:পুনরাবিষ্কার
+predestination|n:অদৃষ্টবাদ, পূর্বনির্ধারণ
+phonetically|r:ধ্বনিগতভাবে
+libertine|n:লম্পট
+housemaid|n:গৃহকর্মী, কাজের মেয়ে
+disbelieve|v:অবিশ্বাস করা
+commutative|a:বিনিময়যোগ্য
+boilerplate|n:গৎবাঁধা লেখা
+astringent|a:কষা, কঠোর
+uncoordinated|a:সমন্বয়হীন
+twee|a:অতিরিক্ত মিষ্টি বা সাজানো
+skelter|n:হুড়োহুড়ি
+hardiness|n:সহনশীলতা, কষ্টসহিষ্ণুতা
+deform|v:বিকৃত করা
+discontinuity|n:বিচ্ছিন্নতা, ছেদ
+concordance|n:সংগতি, মিল
+avarice|n:অর্থলোভ, লালসা
+wooly|a:পশমের মতো, অস্পষ্ট
+unfeasible|a:অসম্ভব, অবাস্তব
+tearfully|r:অশ্রুসিক্ত হয়ে
+sheepishly|r:লজ্জিতভাবে
+serfdom|n:ভূমিদাসপ্রথা
+overstatement|n:অতিরঞ্জন
+osmotic|a:অভিস্রবণসংক্রান্ত
+noisily|r:শোরগোল করে
+neigh|v:(ঘোড়ার) হ্রেষাধ্বনি করা
+imperceptible|a:প্রায় অদৃশ্য, বোঝা যায় না এমন
+hypertensive|a:উচ্চ রক্তচাপযুক্ত
+heraldry|n:কুলচিহ্নবিদ্যা
+expeditiously|r:দ্রুততার সঙ্গে
+embarkation|n:জাহাজে বা বিমানে আরোহণ
+disenfranchisement|n:ভোটাধিকার হরণ
+crazily|r:পাগলের মতো
+conductance|n:পরিবাহিতা
+chauvinism|n:উগ্র স্বজাত্যাভিমান
+seaward|r:সমুদ্রের দিকে
+protrusion|n:বেরিয়ে থাকা অংশ
+pecuniary|a:আর্থিক
+paralytic|a:পক্ষাঘাতগ্রস্ত
+juridical|a:বিচারসংক্রান্ত
+heritable|a:উত্তরাধিকারসূত্রে প্রাপ্য
+gladness|n:আনন্দ
+empiricism|n:অভিজ্ঞতাবাদ
+drawl|v:টেনে টেনে কথা বলা
+disjoint|a:বিচ্ছিন্ন
+coherently|r:সুসংগতভাবে
+atheistic|a:নাস্তিক্যবাদী
+unrefined|a:অপরিশোধিত, অমার্জিত
+omnipotence|n:সর্বশক্তিমত্তা
+invincibility|n:অজেয়তা
+hereto|r:এর সঙ্গে
+futurism|n:ভবিষ্যৎবাদ
+exaltation|n:উল্লাস, উচ্চ মর্যাদা
+embryology|n:ভ্রূণবিদ্যা
+disastrously|r:বিপর্যয়করভাবে
+classicism|n:ধ্রুপদি রীতি
+travelogue|n:ভ্রমণকাহিনি
+terrifyingly|r:ভীতিকরভাবে
+supranational|a:অতিরাষ্ট্রিক
+sensationalist|a:চাঞ্চল্যসৃষ্টিকারী
+recumbent|a:শায়িত
+reclassification|n:পুনঃশ্রেণীকরণ
+perdition|n:চিরন্তন ধ্বংস, নরকবাস
+overconfident|a:অতি আত্মবিশ্বাসী
+masterly|a:সুনিপুণ
+ladylike|a:ভদ্রমহিলাসুলভ
+incorruptible|a:অসৎ করা যায় না এমন
+hypersensitive|a:অতিসংবেদনশীল
+featureless|a:বৈশিষ্ট্যহীন
+fearlessness|n:নির্ভীকতা
+dissociate|v:সম্পর্ক ছিন্ন করা
+disenchantment|n:মোহভঙ্গ
+despotism|n:স্বৈরতন্ত্র
+collectivist|a:সমষ্টিবাদী
+bibliographical|a:গ্রন্থপঞ্জিসংক্রান্ত
+unscrew|v:প্যাঁচ খোলা
+unlearn|v:শেখা জিনিস ভুলে যাওয়া
+universalism|n:সর্বজনীনতাবাদ
+unaccustomed|a:অনভ্যস্ত
+tonality|n:স্বরভঙ্গি, সুরের ধরন
+synoptic|a:সংক্ষিপ্ত সামগ্রিক চিত্রমূলক
+reformatory|n:সংশোধনাগার
+philological|a:ভাষাতাত্ত্বিক
+necropolis|n:প্রাচীন সমাধিক্ষেত্র
+lucidity|n:স্বচ্ছতা, প্রাঞ্জলতা
+hypnotism|n:সম্মোহনবিদ্যা
+fossilised|a:জীবাশ্মীভূত
+formless|a:আকারহীন
+excusable|a:ক্ষমার যোগ্য
+equidistant|a:সমদূরবর্তী
+deviance|n:স্বাভাবিকতা থেকে বিচ্যুতি
+codification|n:বিধিবদ্ধকরণ
+appreciably|r:লক্ষণীয়ভাবে
+absolutism|n:নিরঙ্কুশ শাসন
+unearthly|a:অপার্থিব, ভুতুড়ে
+trigonometric|a:ত্রিকোণমিতিক
+suppressive|a:দমনমূলক
+revaluation|n:পুনর্মূল্যায়ন
+riposte|n:চটপট পাল্টা জবাব
+phoneme|n:ধ্বনিমূল
+philosophic|a:দার্শনিক
+optimistically|r:আশাবাদীভাবে
+marionette|n:সুতায় টানা পুতুল
+loyally|r:বিশ্বস্তভাবে
+harried|a:উত্ত্যক্ত, ব্যতিব্যস্ত
+fiddly|a:সূক্ষ্ম ও ঝামেলার (কাজ)
+edifying|a:শিক্ষণীয়, মন উন্নত করে এমন
+cumulatively|r:ক্রমসঞ্চিতভাবে
+congruence|n:সর্বসমতা, সামঞ্জস্য
+weightlessness|n:ওজনহীনতা
+rightist|n:ডানপন্থী
+rend|v:ছিঁড়ে ফেলা
+metrical|a:ছন্দোবদ্ধ
+malformation|n:অঙ্গবিকৃতি
+inglorious|a:লজ্জাজনক, গৌরবহীন
+infallibility|n:অভ্রান্ততা
+eschatology|n:পরকালতত্ত্ব
+empathise|v:সহমর্মিতা অনুভব করা
+dramatization|n:নাট্যরূপ
+disillusion|v:মোহভঙ্গ করা
+depressingly|r:হতাশাজনকভাবে
+ungainly|a:বেঢপ, অসুন্দর
+unadorned|a:অলংকারহীন, সাদামাটা
+supine|a:চিত হয়ে শোয়া, নিষ্ক্রিয়
+shyly|r:লাজুকভাবে
+sheepish|a:লজ্জিত, অপ্রতিভ
+returnable|a:ফেরতযোগ্য
+redoubt|n:ছোট দুর্গ
+interpretative|a:ব্যাখ্যামূলক
+inconsistently|r:অসংগতভাবে
+homesickness|n:বাড়ির জন্য মন কেমন করা
+hillock|n:টিলা
+frictional|a:ঘর্ষণজনিত
+exhibitionist|n:নিজেকে জাহির করা ব্যক্তি
+ductile|a:নমনীয়, টেনে লম্বা করা যায় এমন
+arbitral|a:সালিশি
+serf|n:ভূমিদাস
+promulgation|n:ঘোষণা, জারি
+picayune|a:তুচ্ছ
+paean|n:প্রশস্তিগান
+measurably|r:পরিমাপযোগ্যভাবে
+futurity|n:ভবিষ্যৎ
+foundling|n:কুড়িয়ে পাওয়া শিশু
+forevermore|r:চিরকাল
+elegiac|a:শোকাতুর, শোকগাথামূলক
+clairvoyance|n:অলৌকিক দৃষ্টি, দিব্যদৃষ্টি
+adulterated|a:ভেজাল মেশানো
+zealously|r:উৎসাহের সঙ্গে
+secondarily|r:গৌণভাবে
+provocatively|r:উসকানিমূলকভাবে
+malformed|a:বিকৃত গঠনের
+gradation|n:ক্রমবিন্যাস
+disaffection|n:অসন্তোষ
+asceticism|n:কৃচ্ছ্রসাধন, সন্ন্যাস
+acclamation|n:হর্ষধ্বনি, উচ্চ প্রশংসা
+wonderment|n:বিস্ময়
+winsome|a:মনোহর, মিষ্টি
+warily|r:সতর্কভাবে
+unwisely|r:অবিবেচকের মতো
+untried|a:অপরীক্ষিত
+unhygienic|a:অস্বাস্থ্যকর
+shapeless|a:আকারহীন
+oversimplification|n:অতিসরলীকরণ
+nobly|r:মহৎভাবে
+maniacally|r:উন্মাদের মতো
+lamentation|n:বিলাপ
+greedily|r:লোভীর মতো
+exfoliation|n:মৃত চামড়া বা স্তর উঠে যাওয়া
+disciplinarian|n:শৃঙ্খলা রক্ষায় কঠোর ব্যক্তি
+defeatist|n:হার মেনে নেওয়া মানসিকতার লোক
+conversant|a:সুপরিচিত, ওয়াকিবহাল
+betwixt|prep:মাঝখানে
+righteously|r:ন্যায়পরায়ণভাবে
+retrenchment|n:ব্যয়সংকোচ, ছাঁটাই
+prolongation|n:দীর্ঘায়ন
+preachy|a:উপদেশ দেওয়ার প্রবণতাযুক্ত
+polyglot|n:বহুভাষী
+personage|n:বিশিষ্ট ব্যক্তি
+pallid|a:ফ্যাকাশে
+neutralization|n:নিষ্ক্রিয়করণ, প্রশমন
+longingly|r:আকুলভাবে
+egoism|n:স্বার্থপরতা, আত্মবাদ
+dirge|n:শোকগীতি
+desiccated|a:শুকনো, জলশূন্য
+descendent|n:বংশধর
+debased|a:মানহীন, অধঃপতিত
+convalescence|n:আরোগ্যকাল
+unidentifiable|a:শনাক্ত করা যায় না এমন
+satiated|a:পরিতৃপ্ত
+sanctify|v:পবিত্র করা
+sameness|n:একঘেয়েমি, অভিন্নতা
+restatement|n:পুনর্বিবৃতি
+rapidity|n:দ্রুততা
+puerile|a:ছেলেমানুষি
+omniscience|n:সর্বজ্ঞতা
+melancholia|n:গভীর বিষাদ
+gnarled|a:গিঁটযুক্ত, বাঁকাচোরা
+dross|n:আবর্জনা, খাদ
+declination|n:অবনতি, বিষুবলম্ব
+allegiant|a:অনুগত
+acculturation|n:সংস্কৃতির আত্তীকরণ
+wakefulness|n:জাগ্রত অবস্থা
+vainly|r:বৃথা
+unsanctioned|a:অননুমোদিত
+revocable|a:প্রত্যাহারযোগ্য
+remorseless|a:অনুশোচনাহীন, নির্দয়
+persuasively|r:প্ররোচনামূলকভাবে, বিশ্বাসযোগ্যভাবে
+partiality|n:পক্ষপাত
+libelous|a:মানহানিকর
+insubstantial|a:অসার, ক্ষীণ
+expansionism|n:সম্প্রসারণবাদ
+derisive|a:উপহাসমূলক
+arbitrate|v:সালিশি করা
+apologia|n:আত্মপক্ষ সমর্থন
+unforeseeable|a:অনুমান করা যায় না এমন
+uncontroversial|a:বিতর্কহীন
+trenchant|a:তীক্ষ্ণ, জোরালো
+timidly|r:ভীরুভাবে
+rudiments|n:প্রাথমিক জ্ঞান
+quintessence|n:সারাংশ, নিখুঁত দৃষ্টান্ত
+quiescent|a:নিশ্চল, শান্ত
+niceness|n:ভালোমানুষি
+luxuriant|a:ঘন ও সতেজ (গাছপালা, চুল)
+interrogative|a:প্রশ্নসূচক
+immobility|n:অনড়তা
+explain|v:ব্যাখ্যা করা, বোঝানো
+uninhabited|a:জনবসতিহীন
+moroccan|a:মরক্কোর;n:মরক্কোর অধিবাসী
+wordsworth|n:উইলিয়াম ওয়ার্ডসওয়ার্থ (ইংরেজ কবি)
+pimp|n:যৌনকর্মের দালাল
+euphrates|n:ইউফ্রেটিস নদী, ফোরাত
+brahman|n:ব্রাহ্মণ
